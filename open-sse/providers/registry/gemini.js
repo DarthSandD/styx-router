@@ -36,6 +36,8 @@ export default {
     },
   },
   models: [
+    { id: "gemini-4-carbon", name: "Gemini 4 Carbon" },
+    { id: "gemini-4-neon", name: "Gemini 4 Neon" },
     { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen" },
     { id: "gemini-4-argon", name: "Gemini 4 Argon" },
     { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash" },
