@@ -1,6 +1,6 @@
 {
   "name": "styx-router",
-  "version": "0.5.128",
+  "version": "0.1.0",
   "description": "Styx Router web dashboard",
   "private": true,
   "engines": {
