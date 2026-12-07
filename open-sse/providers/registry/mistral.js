@@ -21,7 +21,8 @@ export default {
     },
   },
   models: [
-    { id: "mistral-large-latest", name: "Mistral Large 3" },
+    { id: "mistral-large-latest", name: "Mistral Large 4" },
+    { id: "mistral-large-4", name: "Mistral Large 4 (Pinned)" },
     { id: "codestral-latest", name: "Codestral" },
     { id: "mistral-medium-latest", name: "Mistral Medium 3" },
     { id: "mistral-embed", name: "Mistral Embed", kind: "embedding" },
