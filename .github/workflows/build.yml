@@ -34,6 +34,8 @@ jobs:
           fi
           test -d .next/standalone/.next/static && echo "standalone static assets present"
           test -f package.json && node -e "const p=require('./package.json'); if(p.name!=='styx-router'){console.error('package name is '+p.name+', expected styx-router');process.exit(1)}; console.log('package name: '+p.name)"
+      - name: Install CLI dependencies
+        run: npm --prefix cli install
       - name: Build the CLI bundle
         run: npm --prefix cli run build
       - name: Verify the CLI bundle
