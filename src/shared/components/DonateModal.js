@@ -13,6 +13,7 @@ export default function DonateModal({ isOpen, onClose }) {
 
   useEffect(() => {
     if (!isOpen || data) return;
+    if (!GITHUB_CONFIG.donateUrl) return;
     setLoading(true);
     setError("");
     fetch(GITHUB_CONFIG.donateUrl, { cache: "no-store" })
@@ -47,7 +48,7 @@ export default function DonateModal({ isOpen, onClose }) {
         <div className="flex items-center justify-between p-3 border-b border-black/5 dark:border-white/5">
           <h2 className="text-lg font-semibold text-text-main flex items-center gap-2">
             <span className="material-symbols-outlined text-pink-500">volunteer_activism</span>
-            {data?.title || "Support 9Router"}
+            {data?.title || "Support Styx Router"}
           </h2>
           <button
             onClick={onClose}
@@ -67,6 +68,20 @@ export default function DonateModal({ isOpen, onClose }) {
           )}
           {error && (
             <div className="text-red-500 py-4">Failed to load donate info: {error}</div>
+          )}
+          {!loading && !error && !data && (
+            <p className="text-text-muted text-sm mb-6 text-center">
+              Styx Router is free and open source. Support the project on GitHub —{" "}
+              <a
+                href="https://github.com/DarthSandD/styx-router"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pink-500 hover:underline"
+              >
+                DarthSandD/styx-router
+              </a>
+              .
+            </p>
           )}
           {!loading && !error && data && (
             <>
