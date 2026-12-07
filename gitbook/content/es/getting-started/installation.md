@@ -101,7 +101,7 @@ styx-router
 **Qué sucede:**
 1. El servidor inicia en `http://localhost:20128`
 2. El dashboard se abre automáticamente en el navegador
-3. Se crea el directorio de datos en `~/.9router`
+3. Se crea el directorio de datos en `~/.styx-router`
 4. API key generada automáticamente
 
 ### Login del dashboard
@@ -195,7 +195,7 @@ export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 
 # Storage
-export DATA_DIR="~/.9router"
+export DATA_DIR="~/.styx-router"
 
 # Server
 export PORT="20128"
@@ -207,11 +207,11 @@ export ENABLE_REQUEST_LOGS="false"
 
 ### Directorio de datos
 
-**Ubicación por defecto:** `~/.9router`
+**Ubicación por defecto:** `~/.styx-router`
 
 **Contenido:**
 ```
-~/.9router/
+~/.styx-router/
   ├── db.json           # Database (providers, combos, usage)
   ├── api-keys.json     # API keys
   └── logs/             # Request logs (if enabled)
@@ -408,7 +408,7 @@ docker run -d \
   -p 20128:20128 \
   -e JWT_SECRET="your-secure-secret" \
   -e INITIAL_PASSWORD="your-password" \
-  -v styx-router-data:/root/.9router \
+  -v styx-router-data:/root/.styx-router \
   --name styx-router \
   styx-router:latest
 ```
@@ -451,7 +451,7 @@ npm uninstall -g styx-router
 ### Eliminar el directorio de datos
 
 ```bash
-rm -rf ~/.9router
+rm -rf ~/.styx-router
 ```
 
 ### Eliminar la configuración

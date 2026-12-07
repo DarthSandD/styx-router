@@ -33,7 +33,7 @@ styx-router
 **默认配置:**
 - **仪表盘**: `http://localhost:3000`
 - **API Endpoint**: `http://localhost:20128/v1`
-- **数据目录**: `~/.9router`
+- **数据目录**: `~/.styx-router`
 
 ---
 
@@ -130,10 +130,10 @@ source ~/.bashrc
 
 ```bash
 # 检查权限
-ls -la ~/.9router
+ls -la ~/.styx-router
 
 # 修复权限
-chmod 755 ~/.9router
+chmod 755 ~/.styx-router
 ```
 
 ---
@@ -141,7 +141,7 @@ chmod 755 ~/.9router
 ## 📁 数据目录结构
 
 ```
-~/.9router/
+~/.styx-router/
 ├── db.json           # 主数据库(提供商、组合、设置)
 ├── logs/             # 应用日志
 └── cache/            # 临时缓存文件
@@ -151,10 +151,10 @@ chmod 755 ~/.9router
 
 ```bash
 # 备份
-cp -r ~/.9router ~/.9router.backup
+cp -r ~/.styx-router ~/.styx-router.backup
 
 # 恢复
-cp -r ~/.9router.backup ~/.9router
+cp -r ~/.styx-router.backup ~/.styx-router
 ```
 
 ---

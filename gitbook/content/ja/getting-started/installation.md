@@ -101,7 +101,7 @@ styx-router
 **何が起こるか:**
 1. サーバーが `http://localhost:20128` で起動
 2. ダッシュボードが自動的にブラウザで開く
-3. `~/.9router` にデータディレクトリが作成される
+3. `~/.styx-router` にデータディレクトリが作成される
 4. APIキーが自動生成される
 
 ### ダッシュボードログイン
@@ -195,7 +195,7 @@ export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 
 # ストレージ
-export DATA_DIR="~/.9router"
+export DATA_DIR="~/.styx-router"
 
 # サーバー
 export PORT="20128"
@@ -207,11 +207,11 @@ export ENABLE_REQUEST_LOGS="false"
 
 ### データディレクトリ
 
-**デフォルトの場所:** `~/.9router`
+**デフォルトの場所:** `~/.styx-router`
 
 **内容:**
 ```
-~/.9router/
+~/.styx-router/
   ├── db.json           # データベース (プロバイダー、コンボ、使用量)
   ├── api-keys.json     # APIキー
   └── logs/             # リクエストログ (有効化されている場合)
@@ -408,7 +408,7 @@ docker run -d \
   -p 20128:20128 \
   -e JWT_SECRET="your-secure-secret" \
   -e INITIAL_PASSWORD="your-password" \
-  -v styx-router-data:/root/.9router \
+  -v styx-router-data:/root/.styx-router \
   --name styx-router \
   styx-router:latest
 ```
@@ -451,7 +451,7 @@ npm uninstall -g styx-router
 ### データディレクトリを削除
 
 ```bash
-rm -rf ~/.9router
+rm -rf ~/.styx-router
 ```
 
 ### 設定を削除

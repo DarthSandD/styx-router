@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import NineRemotePromoModal from "./NineRemotePromoModal";
+import StyxRemotePromoModal from "./StyxRemotePromoModal";
 
-export default function NineRemoteButton() {
+export default function StyxRemoteButton() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -17,7 +17,7 @@ export default function NineRemoteButton() {
         <span className="text-xs font-medium">Remote</span>
       </button>
 
-      <NineRemotePromoModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <StyxRemotePromoModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 }

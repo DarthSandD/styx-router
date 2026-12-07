@@ -1,5 +1,5 @@
 /**
- * Recover Codex model locks invalidated by a usage reset outside 9router.
+ * Recover Codex model locks invalidated by a usage reset outside styx-router.
  *
  * A Codex usage_limit_reached response carries resets_at, and the local model
  * lock keeps that deadline. A reset credit consumed in the Codex app (or any

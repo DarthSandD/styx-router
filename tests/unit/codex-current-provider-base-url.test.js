@@ -4,12 +4,12 @@ import { getCurrentCodexProviderBaseUrl, getCurrentCodexProviderSettings } from 
 describe("Codex current provider base URL", () => {
   it("uses the base URL from the configured model provider, not an earlier provider", () => {
     const config = `model = "gpt-5"
-model_provider = "9router"
+model_provider = "styx-router"
 
 [model_providers.omniroute]
 base_url = "https://omniroute.example/v1"
 
-[model_providers.9router]
+[model_providers.styx-router]
 base_url = "http://127.0.0.1:20128/v1"
 `;
 
@@ -17,7 +17,7 @@ base_url = "http://127.0.0.1:20128/v1"
   });
 
   it("reads the active provider URL and bearer key when another provider appears first", () => {
-    const config = `model_provider = "9router"
+    const config = `model_provider = "styx-router"
 
 [model_providers.omniroute]
 base_url = "https://omniroute.example/v1"
@@ -25,16 +25,16 @@ base_url = "https://omniroute.example/v1"
 [model_providers.omniroute.http_headers]
 Authorization = "Bearer placeholder-omniroute-key"
 
-[model_providers.9router]
-base_url = "https://9router.example/v1/"
+[model_providers.styx-router]
+base_url = "https://styx-router.example/v1/"
 
-[model_providers.9router.http_headers]
-Authorization = "Bearer placeholder-9router-key"
+[model_providers.styx-router.http_headers]
+Authorization = "Bearer placeholder-styx-router-key"
 `;
 
     expect(getCurrentCodexProviderSettings(config)).toEqual({
-      baseUrl: "https://9router.example/v1/",
-      apiKey: "placeholder-9router-key",
+      baseUrl: "https://styx-router.example/v1/",
+      apiKey: "placeholder-styx-router-key",
     });
   });
 

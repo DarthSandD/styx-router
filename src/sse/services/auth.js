@@ -32,7 +32,7 @@ export async function getProviderCredentials(provider, excludeConnectionIds = nu
   const providerId = resolveProviderId(provider);
   if (!credentials?.allRateLimited || providerId !== "codex") return credentials;
 
-  // A Codex usage limit can be reset outside 9router (for example a reset
+  // A Codex usage limit can be reset outside styx-router (for example a reset
   // credit consumed in the Codex app). The model lock only stores the old
   // resets_at, so ask the live usage endpoint before reporting the account as
   // still limited, then select again with the recovered connections.

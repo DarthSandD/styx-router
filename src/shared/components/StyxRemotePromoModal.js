@@ -15,9 +15,9 @@ const BULLETS = [
   { icon: "devices", text: "Works on any device" },
 ];
 
-const NINE_REMOTE_URL = "https://9remote.cc";
+const STYX_REMOTE_URL = "https://9remote.cc";
 
-export default function NineRemotePromoModal({ isOpen, onClose }) {
+export default function StyxRemotePromoModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = "hidden";
@@ -85,7 +85,7 @@ export default function NineRemotePromoModal({ isOpen, onClose }) {
 
           {/* CTA */}
           <button
-            onClick={() => window.open(NINE_REMOTE_URL, "_blank")}
+            onClick={() => window.open(STYX_REMOTE_URL, "_blank")}
             className="w-full py-3 flex items-center justify-center gap-2 text-sm font-semibold text-white rounded-[10px] bg-primary hover:bg-primary-hover shadow-[var(--shadow-warm)] active:scale-[0.98] transition-all"
           >
             <span className="material-symbols-outlined text-base">open_in_new</span>

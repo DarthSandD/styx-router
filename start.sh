@@ -1,4 +1,4 @@
-docker stop 9router
-docker rm 9router
-docker build -t 9router .
-docker run -d --name 9router -p 20128:20128 --env-file .env -v 9router-data:/app/data 9router
+docker stop styx-router
+docker rm styx-router
+docker build -t styx-router .
+docker run -d --name styx-router -p 20128:20128 --env-file .env -v styx-router-data:/app/data styx-router

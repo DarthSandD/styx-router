@@ -13,7 +13,7 @@ export class MissingDisplayError extends Error {
   constructor(detail) {
     super(detail ? `${MISSING_DISPLAY_MESSAGE} (${detail})` : MISSING_DISPLAY_MESSAGE);
     this.name = "MissingDisplayError";
-    this.code = "NINER_NO_DISPLAY";
+    this.code = "STYX_NO_DISPLAY";
   }
 }
 

@@ -237,7 +237,7 @@ npm run deploy:cloudflare
 
 **環境変数:**
 - `JWT_SECRET` - **本番環境で必ず変更!**
-- `DATA_DIR` - データベース保存パス(デフォルト: `~/.9router`)
+- `DATA_DIR` - データベース保存パス(デフォルト: `~/.styx-router`)
 - `INITIAL_PASSWORD` - ダッシュボードログイン(デフォルト: `123456`)
 - `NODE_ENV` - デプロイ時は`production`に設定
 
@@ -250,7 +250,7 @@ npm run deploy:cloudflare
 **はい、Styx Routerはセキュリティとプライバシーを優先します:**
 
 **ローカルストレージ:**
-- すべてのデータは`~/.9router`(またはカスタム`DATA_DIR`)にローカル保存
+- すべてのデータは`~/.styx-router`(またはカスタム`DATA_DIR`)にローカル保存
 - Styx Routerサーバーへのデータ送信なし
 - OAuthトークンはJWTで暗号化
 
@@ -319,7 +319,7 @@ styx-router --version
 
 **破壊的変更:**
 - [CHANGELOG.md](https://github.com/DarthSandD/styx-router/blob/main/CHANGELOG.md)を確認
-- メジャー更新前に`~/.9router`をバックアップ
+- メジャー更新前に`~/.styx-router`をバックアップ
 - メジャーバージョンの移行ガイドを確認
 
 ---

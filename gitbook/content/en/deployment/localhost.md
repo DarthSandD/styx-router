@@ -33,7 +33,7 @@ The dashboard will automatically open in your browser at `http://localhost:3000`
 **Default Configuration:**
 - **Dashboard**: `http://localhost:3000`
 - **API Endpoint**: `http://localhost:20128/v1`
-- **Data Directory**: `~/.9router`
+- **Data Directory**: `~/.styx-router`
 
 ---
 
@@ -130,10 +130,10 @@ If the data directory is not accessible:
 
 ```bash
 # Check permissions
-ls -la ~/.9router
+ls -la ~/.styx-router
 
 # Fix permissions
-chmod 755 ~/.9router
+chmod 755 ~/.styx-router
 ```
 
 ---
@@ -141,7 +141,7 @@ chmod 755 ~/.9router
 ## 📁 Data Directory Structure
 
 ```
-~/.9router/
+~/.styx-router/
 ├── db.json           # Main database (providers, combos, settings)
 ├── logs/             # Application logs
 └── cache/            # Temporary cache files
@@ -151,10 +151,10 @@ chmod 755 ~/.9router
 
 ```bash
 # Backup
-cp -r ~/.9router ~/.9router.backup
+cp -r ~/.styx-router ~/.styx-router.backup
 
 # Restore
-cp -r ~/.9router.backup ~/.9router
+cp -r ~/.styx-router.backup ~/.styx-router
 ```
 
 ---

@@ -101,7 +101,7 @@ styx-router
 **Điều gì xảy ra:**
 1. Server khởi động tại `http://localhost:20128`
 2. Dashboard tự động mở trong browser
-3. Data directory được tạo tại `~/.9router`
+3. Data directory được tạo tại `~/.styx-router`
 4. API key được tạo tự động
 
 ### Đăng nhập Dashboard
@@ -195,7 +195,7 @@ export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 
 # Storage
-export DATA_DIR="~/.9router"
+export DATA_DIR="~/.styx-router"
 
 # Server
 export PORT="20128"
@@ -207,11 +207,11 @@ export ENABLE_REQUEST_LOGS="false"
 
 ### Data Directory
 
-**Vị trí mặc định:** `~/.9router`
+**Vị trí mặc định:** `~/.styx-router`
 
 **Nội dung:**
 ```
-~/.9router/
+~/.styx-router/
   ├── db.json           # Database (providers, combos, usage)
   ├── api-keys.json     # API keys
   └── logs/             # Request logs (if enabled)
@@ -408,7 +408,7 @@ docker run -d \
   -p 20128:20128 \
   -e JWT_SECRET="your-secure-secret" \
   -e INITIAL_PASSWORD="your-password" \
-  -v styx-router-data:/root/.9router \
+  -v styx-router-data:/root/.styx-router \
   --name styx-router \
   styx-router:latest
 ```
@@ -451,7 +451,7 @@ npm uninstall -g styx-router
 ### Xóa Data Directory
 
 ```bash
-rm -rf ~/.9router
+rm -rf ~/.styx-router
 ```
 
 ### Xóa Cấu hình

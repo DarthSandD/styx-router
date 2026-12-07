@@ -237,7 +237,7 @@ npm run deploy:cloudflare
 
 **环境变量:**
 - `JWT_SECRET` - **生产环境必须修改!**
-- `DATA_DIR` - 数据库存储路径(默认:`~/.9router`)
+- `DATA_DIR` - 数据库存储路径(默认:`~/.styx-router`)
 - `INITIAL_PASSWORD` - 仪表盘登录(默认:`123456`)
 - `NODE_ENV` - 部署时设为 `production`
 
@@ -250,7 +250,7 @@ npm run deploy:cloudflare
 **是的,Styx Router 优先考虑安全和隐私:**
 
 **本地存储:**
-- 所有数据存储在本地 `~/.9router`(或自定义 `DATA_DIR`)
+- 所有数据存储在本地 `~/.styx-router`(或自定义 `DATA_DIR`)
 - 不会发送数据到 Styx Router 服务器
 - OAuth tokens 使用 JWT 加密
 
@@ -319,7 +319,7 @@ styx-router --version
 
 **破坏性变更:**
 - 查看 [CHANGELOG.md](https://github.com/DarthSandD/styx-router/blob/main/CHANGELOG.md)
-- 大版本更新前备份 `~/.9router`
+- 大版本更新前备份 `~/.styx-router`
 - 阅读大版本的迁移指南
 
 ---

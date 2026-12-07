@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../images/9router.png?1" alt="Styx Router Dashboard" width="800"/>
+  <img src="../images/styx-router.png?1" alt="Styx Router Dashboard" width="800"/>
 
   # Styx Router - Router AI Gratis
 

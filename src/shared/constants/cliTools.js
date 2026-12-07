@@ -140,26 +140,26 @@ export const CLI_TOOLS = {
     name: "GitHub Copilot",
     image: "/providers/copilot.png",
     color: "#1F6FEB",
-    description: "GitHub Copilot in VS Code via 9Router extension",
+    description: "GitHub Copilot in VS Code via Styx Router extension",
     configType: "guide",
-    docsUrl: "https://marketplace.visualstudio.com/items?itemName=hotrungnhan.9router-for-github-copilot",
+    docsUrl: "https://marketplace.visualstudio.com/items?itemName=hotrungnhan.styx-router-for-github-copilot",
     guideSteps: [
       {
         step: 1,
         title: "Install Extension",
-        desc: "In VS Code, open Extensions (Ctrl+Shift+X or Cmd+Shift+X), search for '9Router for Github Copilot' and click Install.",
+        desc: "In VS Code, open Extensions (Ctrl+Shift+X or Cmd+Shift+X), search for 'StyxRouter for Github Copilot' and click Install.",
       },
       {
         step: 2,
         title: "Configure Server",
-        desc: "Press Cmd+Shift+P (or Ctrl+Shift+P), run '9Router: Configure Server', then enter your Server URL and API Key:",
+        desc: "Press Cmd+Shift+P (or Ctrl+Shift+P), run 'StyxRouter: Configure Server', then enter your Server URL and API Key:",
         value: "{{baseUrl}}",
         copyable: true,
       },
       {
         step: 3,
         title: "Select Model in Copilot Chat",
-        desc: "Open Copilot Chat, click the model picker at the bottom → 'Manage Models...' → check the 9Router models to use.",
+        desc: "Open Copilot Chat, click the model picker at the bottom → 'Manage Models...' → check the StyxRouter models to use.",
       },
     ],
   },
@@ -410,7 +410,7 @@ amp --model "{{model}}"
       },
       {
         type: "info",
-        text: "Configure 9router as an OpenAI-compatible provider to route all jcode requests through 9router's optimization layer."
+        text: "Configure styx-router as an OpenAI-compatible provider to route all jcode requests through styx-router's optimization layer."
       },
       {
         type: "warning",
@@ -436,11 +436,11 @@ amp --model "{{model}}"
     notes: [
       {
         type: "info",
-        text: "Grok Build uses ~/.grok/config.toml. Styx Router writes a [model.9router] custom model and sets it as the default.",
+        text: "Grok Build uses ~/.grok/config.toml. Styx Router writes a [model.styx-router] custom model and sets it as the default.",
       },
       {
         type: "info",
-        text: "After Apply, run grok (or /model 9router) to use the routed model. Switch back anytime with /model grok-build.",
+        text: "After Apply, run grok (or /model styx-router) to use the routed model. Switch back anytime with /model grok-build.",
       },
       {
         type: "warning",
@@ -524,7 +524,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
     notes: [
       {
         type: "info",
-        text: "Pi uses ~/.pi/agent/models.json. Styx Router is configured under providers.9router as an OpenAI-compatible endpoint.",
+        text: "Pi uses ~/.pi/agent/models.json. Styx Router is configured under providers.styx-router as an OpenAI-compatible endpoint.",
       },
     ],
   },

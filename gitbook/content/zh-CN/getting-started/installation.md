@@ -101,7 +101,7 @@ styx-router
 **发生了什么:**
 1. 服务器启动在 `http://localhost:20128`
 2. 仪表盘在浏览器中自动打开
-3. 数据目录创建在 `~/.9router`
+3. 数据目录创建在 `~/.styx-router`
 4. API key 自动生成
 
 ### 仪表盘登录
@@ -195,7 +195,7 @@ export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 
 # Storage
-export DATA_DIR="~/.9router"
+export DATA_DIR="~/.styx-router"
 
 # Server
 export PORT="20128"
@@ -207,11 +207,11 @@ export ENABLE_REQUEST_LOGS="false"
 
 ### 数据目录
 
-**默认位置:** `~/.9router`
+**默认位置:** `~/.styx-router`
 
 **内容:**
 ```
-~/.9router/
+~/.styx-router/
   ├── db.json           # 数据库(提供商、组合、使用)
   ├── api-keys.json     # API keys
   └── logs/             # 请求日志(若启用)
@@ -408,7 +408,7 @@ docker run -d \
   -p 20128:20128 \
   -e JWT_SECRET="your-secure-secret" \
   -e INITIAL_PASSWORD="your-password" \
-  -v styx-router-data:/root/.9router \
+  -v styx-router-data:/root/.styx-router \
   --name styx-router \
   styx-router:latest
 ```
@@ -451,7 +451,7 @@ npm uninstall -g styx-router
 ### 移除数据目录
 
 ```bash
-rm -rf ~/.9router
+rm -rf ~/.styx-router
 ```
 
 ### 移除配置
