@@ -966,7 +966,7 @@ function CapacityAdapterCap({ cap, entry, onChange, activeProviders, getCaps }) 
           </label>
           <Button
             icon="add"
-            variant="ghost"
+            variant="primary"
             size="sm"
             onClick={() => setShowModelSelect(true)}
             disabled={!enabled}
@@ -1335,10 +1335,10 @@ function ComboFormModal({ isOpen, combo, onClose, onSave, activeProviders, kindF
             </DndContext>
             )}
 
-            {/* Add Model button */}
+            {/* Add Model button — primary action, cyan fill with ink text */}
             <button
               onClick={() => setShowModelSelect(true)}
-              className="w-full mt-2 py-2 border border-dashed border-black/10 dark:border-white/10 rounded-lg text-xs text-primary font-medium hover:text-primary hover:border-primary/50 transition-colors flex items-center justify-center gap-1"
+              className="w-full mt-2 py-2.5 rounded-lg text-xs text-on-primary font-semibold bg-primary hover:bg-primary-hover transition-colors flex items-center justify-center gap-1.5 shadow-sm"
             >
               <span className="material-symbols-outlined text-[16px]">add</span>
               Add Model
