@@ -1,6 +1,6 @@
 # はじめに
 
-9Routerを5分で起動し、AIリクエストをインテリジェントにルーティングし始めましょう。
+Styx Routerを5分で起動し、AIリクエストをインテリジェントにルーティングし始めましょう。
 
 ---
 
@@ -9,15 +9,17 @@
 ### 1. インストール
 
 ```bash
-npm install -g 9router
+npm install -g styx-router
 ```
+
+> **Note:** the `styx-router` npm package is not published yet. Until it is, run from source (see below).
 
 **要件:** Node.js 20+ ([インストール詳細](getting-started/installation.md))
 
 ### 2. 起動
 
 ```bash
-9router
+styx-router
 ```
 
 🎉 **ダッシュボードが自動的に開きます** (`http://localhost:20128`)
@@ -43,7 +45,7 @@ Dashboard → Providers → Connect [Provider]
 **例: Claude Code**
 1. 「Connect Claude Code」をクリック
 2. Claudeアカウントでログイン
-3. 9Routerを認可
+3. Styx Routerを認可
 4. ✅ 完了! モデルを使用: `cc/claude-opus-4-5-20251101`
 
 #### オプションB: APIキー(低価格プロバイダー)
@@ -83,14 +85,14 @@ Dashboard → Providers → Connect [Free Provider]
 
 ## 4. CLIツールで使用
 
-コーディングツールを9Routerに向けます:
+コーディングツールをStyx Routerに向けます:
 
 ### Cursor IDE
 
 ```
 Settings → Models → Advanced:
   OpenAI API Base URL: http://localhost:20128/v1
-  OpenAI API Key: [9routerダッシュボードから取得]
+  OpenAI API Key: [styx-routerダッシュボードから取得]
   Model: cc/claude-opus-4-5-20251101
 ```
 
@@ -101,7 +103,7 @@ Settings → Models → Advanced:
 ```json
 {
   "anthropic_api_base": "http://localhost:20128/v1",
-  "anthropic_api_key": "your-9router-api-key"
+  "anthropic_api_key": "your-styx-router-api-key"
 }
 ```
 
@@ -118,7 +120,7 @@ Model: cc/claude-opus-4-5-20251101
 
 ```bash
 export OPENAI_BASE_URL="http://localhost:20128"
-export OPENAI_API_KEY="your-9router-api-key"
+export OPENAI_API_KEY="your-styx-router-api-key"
 
 codex "your prompt"
 ```
@@ -242,6 +244,5 @@ CLIで使用: premium-coding
 
 ## ヘルプが必要?
 
-- **ウェブサイト**: [9router.com](https://9router.com)
-- **GitHub**: [github.com/decolua/9router](https://github.com/decolua/9router)
-- **Issues**: [github.com/decolua/9router/issues](https://github.com/decolua/9router/issues)
+- **GitHub**: [github.com/DarthSandD/styx-router](https://github.com/DarthSandD/styx-router)
+- **Issues**: [github.com/DarthSandD/styx-router/issues](https://github.com/DarthSandD/styx-router/issues)

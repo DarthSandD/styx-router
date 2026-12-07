@@ -1,6 +1,6 @@
 # Cài đặt
 
-Hướng dẫn cài đặt chi tiết cho 9Router với mẹo troubleshooting.
+Hướng dẫn cài đặt chi tiết cho Styx Router với mẹo troubleshooting.
 
 ---
 
@@ -31,37 +31,39 @@ npm --version
 
 ### Cách 1: Cài Global (Khuyên dùng)
 
-Cài 9Router toàn cục để dùng ở bất kỳ đâu:
+Cài Styx Router toàn cục để dùng ở bất kỳ đâu:
 
 ```bash
-npm install -g 9router
+npm install -g styx-router
 ```
 
-**Khởi động 9Router:**
+> **Note:** the `styx-router` npm package is not published yet. Until it is, run from source (see below).
+
+**Khởi động Styx Router:**
 
 ```bash
-9router
+styx-router
 ```
 
 **Lợi ích:**
 - ✅ Chạy từ mọi thư mục
-- ✅ Lệnh đơn giản: `9router`
-- ✅ Auto-update với `npm update -g 9router`
+- ✅ Lệnh đơn giản: `styx-router`
+- ✅ Auto-update với `npm update -g styx-router`
 
 ### Cách 2: Cài Local
 
 Cài trong project cụ thể:
 
 ```bash
-mkdir my-9router
-cd my-9router
-npm install 9router
+mkdir my-styx-router
+cd my-styx-router
+npm install styx-router
 ```
 
-**Khởi động 9Router:**
+**Khởi động Styx Router:**
 
 ```bash
-npx 9router
+npx styx-router
 ```
 
 **Lợi ích:**
@@ -74,8 +76,8 @@ npx 9router
 Clone và build từ GitHub:
 
 ```bash
-git clone https://github.com/decolua/9router.git
-cd 9router/app
+git clone https://github.com/DarthSandD/styx-router.git
+cd styx-router/app
 npm install
 npm run build
 npm start
@@ -93,7 +95,7 @@ npm start
 ### Khởi động Server
 
 ```bash
-9router
+styx-router
 ```
 
 **Điều gì xảy ra:**
@@ -219,7 +221,7 @@ export ENABLE_REQUEST_LOGS="false"
 
 ```bash
 export DATA_DIR="/custom/path"
-9router
+styx-router
 ```
 
 ### Cấu hình Port
@@ -230,13 +232,13 @@ export DATA_DIR="/custom/path"
 
 ```bash
 export PORT="3000"
-9router
+styx-router
 ```
 
 **Hoặc dùng command line:**
 
 ```bash
-9router --port 3000
+styx-router --port 3000
 ```
 
 ---
@@ -263,14 +265,14 @@ kill -9 <PID>
 **Giải pháp 2: Dùng port khác**
 
 ```bash
-9router --port 3000
+styx-router --port 3000
 ```
 
 ### Permission Denied
 
 **Lỗi:**
 ```
-Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/9router'
+Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/styx-router'
 ```
 
 **Giải pháp: Dùng sudo (không khuyến nghị) hoặc fix npm permissions**
@@ -283,7 +285,7 @@ echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 
 # Then install again
-npm install -g 9router
+npm install -g styx-router
 ```
 
 ### Node.js Phiên bản quá cũ
@@ -345,23 +347,23 @@ Dashboard → Provider → Disconnect → Reconnect
 
 ### Sử dụng RAM cao
 
-**Vấn đề:** 9Router dùng quá nhiều RAM
+**Vấn đề:** Styx Router dùng quá nhiều RAM
 
 **Giải pháp: Khởi động lại server**
 
 ```bash
 # Stop
-pkill -f 9router
+pkill -f styx-router
 
 # Start
-9router
+styx-router
 ```
 
 **Hoặc dùng PM2 để auto-restart:**
 
 ```bash
 npm install -g pm2
-pm2 start 9router --name 9router
+pm2 start styx-router --name styx-router
 pm2 save
 ```
 
@@ -372,8 +374,8 @@ pm2 save
 ### Phát triển cục bộ
 
 ```bash
-npm install -g 9router
-9router
+npm install -g styx-router
+styx-router
 ```
 
 **Use case:** Code cá nhân, testing
@@ -382,7 +384,7 @@ npm install -g 9router
 
 ```bash
 # Install
-npm install -g 9router
+npm install -g styx-router
 
 # Configure
 export JWT_SECRET="your-secure-secret"
@@ -391,7 +393,7 @@ export NODE_ENV="production"
 
 # Start with PM2
 npm install -g pm2
-pm2 start 9router --name 9router
+pm2 start styx-router --name styx-router
 pm2 save
 pm2 startup
 ```
@@ -401,15 +403,14 @@ pm2 startup
 ### Docker
 
 ```bash
-docker pull 9router/9router:latest
 
 docker run -d \
   -p 20128:20128 \
   -e JWT_SECRET="your-secure-secret" \
   -e INITIAL_PASSWORD="your-password" \
-  -v 9router-data:/root/.9router \
-  --name 9router \
-  9router/9router:latest
+  -v styx-router-data:/root/.9router \
+  --name styx-router \
+  styx-router:latest
 ```
 
 **Use case:** Containerized deployment, Kubernetes
@@ -444,7 +445,7 @@ server {
 ### Gỡ Global Installation
 
 ```bash
-npm uninstall -g 9router
+npm uninstall -g styx-router
 ```
 
 ### Xóa Data Directory
@@ -458,7 +459,7 @@ rm -rf ~/.9router
 ```bash
 # Remove environment variables from shell config
 nano ~/.bashrc  # or ~/.zshrc
-# Delete 9router-related exports
+# Delete styx-router-related exports
 ```
 
 ---
@@ -473,6 +474,5 @@ nano ~/.bashrc  # or ~/.zshrc
 
 ## Cần trợ giúp?
 
-- **Website**: [9router.com](https://9router.com)
-- **GitHub**: [github.com/decolua/9router](https://github.com/decolua/9router)
-- **Issues**: [github.com/decolua/9router/issues](https://github.com/decolua/9router/issues)
+- **GitHub**: [github.com/DarthSandD/styx-router](https://github.com/DarthSandD/styx-router)
+- **Issues**: [github.com/DarthSandD/styx-router/issues](https://github.com/DarthSandD/styx-router/issues)

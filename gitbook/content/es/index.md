@@ -1,14 +1,14 @@
-# Bienvenido a 9Router
+# Bienvenido a Styx Router
 
 **Usa Claude, Codex, Gemini GRATIS • Alternativas ultra-baratas desde $0.20/1M tokens**
 
-9Router es un router de modelos de IA que maximiza el valor de tus suscripciones y minimiza los costos mediante enrutamiento inteligente y fallback automático.
+Styx Router es un router de modelos de IA que maximiza el valor de tus suscripciones y minimiza los costos mediante enrutamiento inteligente y fallback automático.
 
 ---
 
-## ¿Qué es 9Router?
+## ¿Qué es Styx Router?
 
-9Router es un proxy inteligente que se sitúa entre tus herramientas de codificación (Cursor, Cline, Claude Desktop) y los proveedores de IA. Enruta automáticamente las solicitudes al mejor modelo disponible según la cuota, el costo y la disponibilidad.
+Styx Router es un proxy inteligente que se sitúa entre tus herramientas de codificación (Cursor, Cline, Claude Desktop) y los proveedores de IA. Enruta automáticamente las solicitudes al mejor modelo disponible según la cuota, el costo y la disponibilidad.
 
 **Deja de desperdiciar dinero:**
 - ❌ La cuota de suscripción expira sin usar cada mes
@@ -66,7 +66,7 @@ Total: $5.20/mes vs $2000 en ChatGPT API!
 
 ---
 
-## ¿Por qué elegir 9Router?
+## ¿Por qué elegir Styx Router?
 
 ### Maximiza tus suscripciones
 
@@ -105,11 +105,13 @@ Comienza en 2 minutos:
 
 ```bash
 # Instala globalmente
-npm install -g 9router
+npm install -g styx-router
 
 # Inicia (el dashboard se abre automáticamente)
-9router
+styx-router
 ```
+
+> **Note:** the `styx-router` npm package is not published yet. Until it is, run from source (see below).
 
 🎉 **Se abre el dashboard** → Conecta proveedores → ¡Empieza a codificar!
 
@@ -143,7 +145,7 @@ Model: cc/claude-opus-4-5-20251101
 
 ### Para codificación móvil/remota
 
-- Usa el despliegue en la nube (https://9router.com)
+- Usa el despliegue en la nube (http://localhost:20128)
 - Accede desde iPad, teléfono, donde sea
 - Sin limitaciones de localhost
 - Red edge de Cloudflare (300+ ubicaciones)

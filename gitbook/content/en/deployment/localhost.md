@@ -1,16 +1,18 @@
 # 🏠 Localhost Deployment
 
-Run 9Router on your local machine for development and personal use.
+Run Styx Router on your local machine for development and personal use.
 
 ---
 
 ## 📦 Installation
 
-Install 9Router globally via npm:
+Install Styx Router globally via npm:
 
 ```bash
-npm install -g 9router
+npm install -g styx-router
 ```
+
+> **Note:** the `styx-router` npm package is not published yet. Until it is, run from source (see below).
 
 **Requirements:**
 - Node.js 20 or higher
@@ -20,10 +22,10 @@ npm install -g 9router
 
 ## 🚀 Starting the Server
 
-Start 9Router with a single command:
+Start Styx Router with a single command:
 
 ```bash
-9router
+styx-router
 ```
 
 The dashboard will automatically open in your browser at `http://localhost:3000`
@@ -42,7 +44,7 @@ The dashboard will automatically open in your browser at `http://localhost:3000`
 Set a custom data directory using environment variable:
 
 ```bash
-DATA_DIR=/path/to/data 9router
+DATA_DIR=/path/to/data styx-router
 ```
 
 ### Custom Port
@@ -53,10 +55,10 @@ The API port (20128) and dashboard port (3000) are configured in the application
 
 ## 🛑 Stopping the Server
 
-Press `Ctrl+C` in the terminal where 9Router is running.
+Press `Ctrl+C` in the terminal where Styx Router is running.
 
 ```bash
-# In the terminal running 9router
+# In the terminal running styx-router
 ^C  # Press Ctrl+C
 ```
 
@@ -69,25 +71,25 @@ The server will gracefully shut down and save all data.
 Simply run the start command again:
 
 ```bash
-9router
+styx-router
 ```
 
 All your configurations, API keys, and combos are preserved in the data directory.
 
 ---
 
-## 📊 Updating 9Router
+## 📊 Updating Styx Router
 
 Update to the latest version:
 
 ```bash
-npm update -g 9router
+npm update -g styx-router
 ```
 
 Check your current version:
 
 ```bash
-npm list -g 9router
+npm list -g styx-router
 ```
 
 ---
@@ -113,7 +115,7 @@ If you encounter permission errors during installation:
 
 ```bash
 # Use sudo (not recommended)
-sudo npm install -g 9router
+sudo npm install -g styx-router
 
 # Or fix npm permissions (recommended)
 mkdir ~/.npm-global

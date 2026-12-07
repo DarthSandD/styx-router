@@ -1,6 +1,6 @@
 # Docker
 
-Run 9Router in a container. Published image: [`decolua/9router`](https://hub.docker.com/r/decolua/9router) — multi-platform `linux/amd64` + `linux/arm64`.
+Run Styx Router in a container. No published image exists yet — build the image from source (see [Build image locally](#build-image-locally-test)) and run it as below.
 
 ---
 
@@ -13,8 +13,8 @@ docker run -d \
   -p 20128:20128 \
   -v "$HOME/.9router:/app/data" \
   -e DATA_DIR=/app/data \
-  --name 9router \
-  decolua/9router:latest
+  --name styx-router \
+  styx-router:latest
 ```
 
 App listens on port `20128`. Open: http://localhost:20128
@@ -22,10 +22,10 @@ App listens on port `20128`. Open: http://localhost:20128
 ## Manage container
 
 ```bash
-docker logs -f 9router        # view logs
-docker stop 9router           # stop
-docker start 9router          # start again
-docker rm -f 9router          # remove
+docker logs -f styx-router        # view logs
+docker stop styx-router           # stop
+docker start styx-router          # start again
+docker rm -f styx-router          # remove
 ```
 
 ## Data persistence
@@ -60,18 +60,18 @@ docker run -d \
   -e PORT=20128 \
   -e HOSTNAME=0.0.0.0 \
   -e DEBUG=true \
-  --name 9router \
-  decolua/9router:latest
+  --name styx-router \
+  styx-router:latest
 ```
 
 ## Optional Headroom sidecar
 
-The 9Router image does not bundle Python or Headroom. To use Headroom in Docker, run it as a separate service and point 9Router at that proxy:
+The Styx Router image does not bundle Python or Headroom. To use Headroom in Docker, run it as a separate service and point Styx Router at that proxy:
 
 ```yaml
 services:
-  9router:
-    image: decolua/9router:latest
+  styx-router:
+    image: styx-router:latest
     ports:
       - "20128:20128"
     volumes:
@@ -95,15 +95,15 @@ If Headroom runs on the Docker host instead of as a sidecar, use `http://host.do
 ## Update to latest
 
 ```bash
-docker pull decolua/9router:latest
-docker rm -f 9router
+docker build -t styx-router .
+docker rm -f styx-router
 # re-run the quick start command
 ```
 
-To pin a specific version instead of following `latest`, use a numbered image tag:
+To pin a specific version instead of following `latest`, build a numbered image tag:
 
 ```bash
-docker pull decolua/9router:0.5.81
+docker build -t styx-router:0.1.0 .
 ```
 
 ---
@@ -113,12 +113,12 @@ docker pull decolua/9router:0.5.81
 ## Build image locally (test)
 
 ```bash
-docker build -t 9router .
+docker build -t styx-router .
 
 docker run --rm -p 20128:20128 \
   -v "$HOME/.9router:/app/data" \
   -e DATA_DIR=/app/data \
-  9router
+  styx-router
 ```
 
 The Dockerfile uses the official Alpine and npm registries by default. Regional mirrors can be supplied when needed:
@@ -127,15 +127,15 @@ The Dockerfile uses the official Alpine and npm registries by default. Regional 
 docker build \
   --build-arg ALPINE_MIRROR=mirrors.aliyun.com \
   --build-arg NPM_REGISTRY=https://registry.npmmirror.com/ \
-  -t 9router .
+  -t styx-router .
 ```
 
 ## Publish (automatic via CI)
 
 Push a Docker-safe semver git tag `vX.Y.Z` (or a prerelease such as `vX.Y.Z-rc.1`) → GitHub Actions builds `linux/amd64` and `linux/arm64` on native runners, health-checks each platform image, verifies the resulting manifest and `/api/health`, then publishes:
 
-- `ghcr.io/decolua/9router:X.Y.Z` + `:latest`
-- `decolua/9router:X.Y.Z` + `:latest`
+- `ghcr.io/DarthSandD/styx-router:X.Y.Z` + `:latest`
+- `DarthSandD/styx-router:X.Y.Z` + `:latest`
 
 The `v` prefix is used only for the git tag; image tags omit it. A stable tag push promotes `latest`, but a prerelease tag such as `vX.Y.Z-rc.1` publishes only its numbered image by default. Prereleases require an explicit manual `promote_latest` opt-in. Promotion happens only after both native platform builds, both platform health checks, manifest inspection, and the resolved-manifest smoke test succeed. A failed or timed-out platform build therefore cannot move `latest`.
 
@@ -146,27 +146,27 @@ The workflow rejects SemVer build metadata such as `v1.2.3+build.7` because the 
 node scripts/release.js "Release title" "Notes"
 
 # Or manually
-git tag v0.5.81 && git push origin v0.5.81
+git tag v0.1.0 && git push origin v0.1.0
 ```
 
-To republish an existing tag, run the `Build and Push Docker Image` workflow manually and provide the exact tag, for example `v0.5.81`, in the `release_tag` input. Manual runs publish the numbered tag but leave `latest` unchanged by default:
+To republish an existing tag, run the `Build and Push Docker Image` workflow manually and provide the exact tag, for example `v0.1.0`, in the `release_tag` input. Manual runs publish the numbered tag but leave `latest` unchanged by default:
 
 ```text
-release_tag:     v0.5.81
+release_tag:     v0.1.0
 promote_latest:  false
 ```
 
 The `promote_latest` checkbox is an explicit opt-in for changing `latest`. Use it when a deliberate rollback or recovery should make that version the current default:
 
 ```text
-release_tag:     v0.5.75
+release_tag:     v0.1.0
 promote_latest:  true
 ```
 
 Numbered image tags are mutable because a republish can replace their manifest. For a deployment that must be immutable, pin the image digest instead:
 
 ```bash
-docker pull decolua/9router@sha256:<verified-digest>
+# docker pull styx-router@sha256:<verified-digest>  # pin by digest once an image is published
 ```
 
 The release workflow runs `/api/health` on each native `amd64` and `arm64` platform image before it uploads the digest artifact or assembles the multi-platform manifest. It then runs a second health check against the resolved version manifest before any requested `latest` promotion.
@@ -175,12 +175,12 @@ During recovery, the selected tag remains the application source while the Docke
 
 The workflow is tag-driven. Creating a git tag does not automatically create a GitHub Release, so the Releases page and the published package/image tags can be at different versions unless a maintainer creates a release separately.
 
-The upstream repository needs these repository secrets for Docker Hub publishing:
+This repository needs these repository secrets for Docker Hub publishing:
 
 - `DOCKERHUB_USERNAME`
 - `DOCKERHUB_TOKEN`
 
-GHCR publishing uses the workflow's `GITHUB_TOKEN` with package write permission. Forks can publish to their own GHCR namespace, but Docker Hub publication is restricted to the upstream `decolua/9router` repository.
+GHCR publishing uses the workflow's `GITHUB_TOKEN` with package write permission. This fork publishes to its own GHCR namespace (`ghcr.io/DarthSandD/styx-router`); Docker Hub publication is not set up for Styx Router.
 
 The optional repository variables `ALPINE_MIRROR` and `NPM_REGISTRY` can override the default package mirrors used by the CI Docker build.
 

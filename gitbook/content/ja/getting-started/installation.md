@@ -1,6 +1,6 @@
 # インストール
 
-トラブルシューティングのヒント付きの9Router詳細インストールガイド。
+トラブルシューティングのヒント付きのStyx Router詳細インストールガイド。
 
 ---
 
@@ -31,37 +31,39 @@ npm --version
 
 ### 方法1: グローバルインストール (推奨)
 
-どこからでも使用できるように9Routerをグローバルインストール:
+どこからでも使用できるようにStyx Routerをグローバルインストール:
 
 ```bash
-npm install -g 9router
+npm install -g styx-router
 ```
 
-**9Routerを起動:**
+> **Note:** the `styx-router` npm package is not published yet. Until it is, run from source (see below).
+
+**Styx Routerを起動:**
 
 ```bash
-9router
+styx-router
 ```
 
 **利点:**
 - ✅ どのディレクトリからでも実行
-- ✅ シンプルなコマンド: `9router`
-- ✅ `npm update -g 9router` で自動更新
+- ✅ シンプルなコマンド: `styx-router`
+- ✅ `npm update -g styx-router` で自動更新
 
 ### 方法2: ローカルインストール
 
 特定のプロジェクトにインストール:
 
 ```bash
-mkdir my-9router
-cd my-9router
-npm install 9router
+mkdir my-styx-router
+cd my-styx-router
+npm install styx-router
 ```
 
-**9Routerを起動:**
+**Styx Routerを起動:**
 
 ```bash
-npx 9router
+npx styx-router
 ```
 
 **利点:**
@@ -74,8 +76,8 @@ npx 9router
 GitHubからクローンしてビルド:
 
 ```bash
-git clone https://github.com/decolua/9router.git
-cd 9router/app
+git clone https://github.com/DarthSandD/styx-router.git
+cd styx-router/app
 npm install
 npm run build
 npm start
@@ -93,7 +95,7 @@ npm start
 ### サーバーを起動
 
 ```bash
-9router
+styx-router
 ```
 
 **何が起こるか:**
@@ -219,7 +221,7 @@ export ENABLE_REQUEST_LOGS="false"
 
 ```bash
 export DATA_DIR="/custom/path"
-9router
+styx-router
 ```
 
 ### ポート設定
@@ -230,13 +232,13 @@ export DATA_DIR="/custom/path"
 
 ```bash
 export PORT="3000"
-9router
+styx-router
 ```
 
 **またはコマンドラインで:**
 
 ```bash
-9router --port 3000
+styx-router --port 3000
 ```
 
 ---
@@ -263,14 +265,14 @@ kill -9 <PID>
 **解決策2: 別のポートを使用**
 
 ```bash
-9router --port 3000
+styx-router --port 3000
 ```
 
 ### Permission Denied
 
 **エラー:**
 ```
-Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/9router'
+Error: EACCES: permission denied, mkdir '/usr/local/lib/node_modules/styx-router'
 ```
 
 **解決策: sudoを使用 (非推奨) またはnpm権限を修正**
@@ -283,7 +285,7 @@ echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 
 # 再度インストール
-npm install -g 9router
+npm install -g styx-router
 ```
 
 ### Node.jsバージョンが古すぎる
@@ -345,23 +347,23 @@ Dashboard → Provider → Disconnect → Reconnect
 
 ### 高メモリ使用量
 
-**問題:** 9RouterがRAMを使いすぎている
+**問題:** Styx RouterがRAMを使いすぎている
 
 **解決策: サーバーを再起動**
 
 ```bash
 # 停止
-pkill -f 9router
+pkill -f styx-router
 
 # 起動
-9router
+styx-router
 ```
 
 **または自動再起動にPM2を使用:**
 
 ```bash
 npm install -g pm2
-pm2 start 9router --name 9router
+pm2 start styx-router --name styx-router
 pm2 save
 ```
 
@@ -372,8 +374,8 @@ pm2 save
 ### ローカル開発
 
 ```bash
-npm install -g 9router
-9router
+npm install -g styx-router
+styx-router
 ```
 
 **ユースケース:** 個人コーディング、テスト
@@ -382,7 +384,7 @@ npm install -g 9router
 
 ```bash
 # インストール
-npm install -g 9router
+npm install -g styx-router
 
 # 設定
 export JWT_SECRET="your-secure-secret"
@@ -391,7 +393,7 @@ export NODE_ENV="production"
 
 # PM2で起動
 npm install -g pm2
-pm2 start 9router --name 9router
+pm2 start styx-router --name styx-router
 pm2 save
 pm2 startup
 ```
@@ -401,15 +403,14 @@ pm2 startup
 ### Docker
 
 ```bash
-docker pull 9router/9router:latest
 
 docker run -d \
   -p 20128:20128 \
   -e JWT_SECRET="your-secure-secret" \
   -e INITIAL_PASSWORD="your-password" \
-  -v 9router-data:/root/.9router \
-  --name 9router \
-  9router/9router:latest
+  -v styx-router-data:/root/.9router \
+  --name styx-router \
+  styx-router:latest
 ```
 
 **ユースケース:** コンテナデプロイ、Kubernetes
@@ -444,7 +445,7 @@ server {
 ### グローバルインストールを削除
 
 ```bash
-npm uninstall -g 9router
+npm uninstall -g styx-router
 ```
 
 ### データディレクトリを削除
@@ -458,7 +459,7 @@ rm -rf ~/.9router
 ```bash
 # シェル設定から環境変数を削除
 nano ~/.bashrc  # または ~/.zshrc
-# 9router関連のエクスポートを削除
+# styx-router関連のエクスポートを削除
 ```
 
 ---
@@ -473,6 +474,5 @@ nano ~/.bashrc  # または ~/.zshrc
 
 ## ヘルプが必要?
 
-- **ウェブサイト**: [9router.com](https://9router.com)
-- **GitHub**: [github.com/decolua/9router](https://github.com/decolua/9router)
-- **Issues**: [github.com/decolua/9router/issues](https://github.com/decolua/9router/issues)
+- **GitHub**: [github.com/DarthSandD/styx-router](https://github.com/DarthSandD/styx-router)
+- **Issues**: [github.com/DarthSandD/styx-router/issues](https://github.com/DarthSandD/styx-router/issues)
