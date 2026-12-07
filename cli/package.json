@@ -1,9 +1,9 @@
 {
-  "name": "9router",
+  "name": "styx-router",
   "version": "0.5.128",
-  "description": "9Router CLI - Start and manage 9Router server",
+  "description": "Styx Router CLI - Start and manage Styx Router server",
   "bin": {
-    "9router": "./cli.js"
+    "styx-router": "./cli.js"
   },
   "files": [
     "cli.js",
