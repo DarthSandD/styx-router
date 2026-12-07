@@ -59,6 +59,7 @@ export default {
     { id: "auto", name: "Auto" },
     { id: "qwen4-max", name: "Qwen4 Max" },
     { id: "qwen4-max-preview", name: "Qwen4 Max Preview" },
+    { id: "qwen4-35b-a3b", name: "Qwen4 35B A3B" },
     { id: "qwen3.8-max", name: "Qwen3.8 Max" },
     { id: "qwen3.8-flash", name: "Qwen3.8 Flash" },
     { id: "qwen3.7-max", name: "Qwen3.7 Max" },
