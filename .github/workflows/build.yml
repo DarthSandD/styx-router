@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the web app
+        run: npm run build
+      - name: Verify the standalone output
+        run: |
+          test -f .next/BUILD_ID || (echo "::error::.next/BUILD_ID missing" && exit 1)
+          echo "BUILD_ID: $(cat .next/BUILD_ID)"
+          if [ -f .next/standalone/server.js ]; then
+            echo "standalone server.js present"
+          elif [ -d .next/standalone/app ]; then
+            echo "standalone app/ present"
+          else
+            echo "::error::Next.js standalone output not found under .next/standalone"
+            exit 1
+          fi
+          test -d .next/standalone/.next/static && echo "standalone static assets present"
+          test -f package.json && node -e "const p=require('./package.json'); if(p.name!=='styx-router'){console.error('package name is '+p.name+', expected styx-router');process.exit(1)}; console.log('package name: '+p.name)"
+      - name: Build the CLI bundle
+        run: npm --prefix cli run build
+      - name: Verify the CLI bundle
+        run: |
+          test -f cli/app/custom-server.js || (echo "::error::cli/app/custom-server.js missing" && exit 1)
+          echo "cli/app/custom-server.js present"
+          ls cli/app/ | head -20
+          if [ -f cli/app/dot-next-cli-build/BUILD_ID ]; then echo "cli/app/dot-next-cli-build/BUILD_ID present"; else echo "note: cli/app/dot-next-cli-build/BUILD_ID not present (check bundle layout)"; fi
