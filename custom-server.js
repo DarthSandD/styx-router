@@ -12,7 +12,7 @@ const origCreate = http.createServer.bind(http);
 // so the request-detail header sanitizer redacts it too.
 const PEER_TOKEN = crypto.randomBytes(24).toString("hex");
 process.env.STYX_ROUTER_PEER_TOKEN = PEER_TOKEN;
-// Backwards-compatible alias for 9Router migrants: publish the same
+// Backwards-compatible alias for upstream migrants: publish the same
 // per-process secret under the old name so readers checking
 // NINEROUTER_PEER_TOKEN still match.
 process.env.NINEROUTER_PEER_TOKEN = PEER_TOKEN;
