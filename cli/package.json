@@ -2,6 +2,9 @@
   "name": "styx-router",
   "version": "0.1.0",
   "description": "Styx Router CLI - Start and manage Styx Router server",
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "styx-router": "./cli.js"
   },
