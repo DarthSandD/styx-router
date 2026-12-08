@@ -26,6 +26,11 @@ export default {
     { id: "claude-opus-5-5", name: "Claude Opus 5.5" },
     { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5" },
     { id: "claude-haiku-5-5", name: "Claude Haiku 5.5" },
+    // Legacy IDs kept for existing combos / enabledModels entries that
+    // reference them (dropped in the rebrand; restored for parity).
+    { id: "claude-sonnet-4-20250514", name: "Claude Sonnet 4 (legacy)" },
+    { id: "claude-opus-4-20250514", name: "Claude Opus 4 (legacy)" },
+    { id: "claude-3-5-sonnet-20241022", name: "Claude Sonnet 3.5 (legacy)" },
   ],
   serviceKinds: ["llm","imageToText"],
 };
