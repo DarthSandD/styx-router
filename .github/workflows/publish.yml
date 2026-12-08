@@ -1,0 +1,67 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only check and pack, do not publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag must match package version
+        if: github.event_name == 'push'
+        run: |
+          version="v$(node -p "require('./cli/package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match cli/package.json version $version" >&2
+            exit 1
+          fi
+
+      - name: Install root dependencies
+        run: npm install
+
+      - name: Install CLI dependencies
+        run: npm --prefix cli install
+
+      - name: Build CLI bundle
+        run: npm --prefix cli run build
+
+      - name: Pack check
+        working-directory: cli
+        run: npm pack --dry-run
+
+      - name: Publish to npm
+        if: github.event_name == 'push' || inputs.dry_run == false
+        working-directory: cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --title "styx-router ${GITHUB_REF_NAME#v}" --generate-notes --verify-tag
