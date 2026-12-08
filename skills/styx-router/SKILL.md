@@ -46,13 +46,13 @@ When the user needs a specific capability, fetch that skill's `SKILL.md` from it
 
 | Capability | Raw URL |
 |---|---|
-| Chat / code-gen | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-chat/SKILL.md |
-| Image generation | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-image/SKILL.md |
-| Text-to-speech | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-tts/SKILL.md |
-| Speech-to-text | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-stt/SKILL.md |
-| Embeddings | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-embeddings/SKILL.md |
-| Web search | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-web-search/SKILL.md |
-| Web fetch (URL → markdown) | https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router-web-fetch/SKILL.md |
+| Chat / code-gen | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-chat/SKILL.md |
+| Image generation | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-image/SKILL.md |
+| Text-to-speech | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-tts/SKILL.md |
+| Speech-to-text | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-stt/SKILL.md |
+| Embeddings | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-embeddings/SKILL.md |
+| Web search | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-web-search/SKILL.md |
+| Web fetch (URL → markdown) | https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router-web-fetch/SKILL.md |
 
 ## Errors
 

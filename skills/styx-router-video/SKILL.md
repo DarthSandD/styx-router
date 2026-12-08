@@ -5,7 +5,7 @@ description: Generate videos via Styx Router /v1/videos/generations using xAI Gr
 
 # Styx Router — Video Generation (xAI Grok Imagine)
 
-Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
+Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 
 Requires a connected **xAI account** in the Styx Router dashboard — either **Grok Build OAuth** (SuperGrok / X Premium+ subscription sign-in) or a direct **xAI API key** from console.x.ai. The two are separate auth types with separate billing; the dashboard shows which one each connection uses.
 

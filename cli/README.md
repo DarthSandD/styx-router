@@ -6,13 +6,13 @@
 
 [![npm](https://img.shields.io/npm/v/styx-router.svg)](https://www.npmjs.com/package/styx-router)
 [![Downloads](https://img.shields.io/npm/dm/styx-router.svg)](https://www.npmjs.com/package/styx-router)
-[![Docker Pulls](https://img.shields.io/docker/pulls/decolua/styx-router.svg?logo=docker&label=Docker%20pulls)](https://hub.docker.com/r/decolua/styx-router)
-[![GHCR](https://img.shields.io/badge/GHCR-DarthSandD%2Fstyx-router-blue?logo=github)](https://github.com/decolua/styx-router/pkgs/container/styx-router)
-[![License](https://img.shields.io/npm/l/styx-router.svg)](https://github.com/decolua/styx-router/blob/main/LICENSE)
+[![Docker Pulls](https://img.shields.io/docker/pulls/darthsandd/styx-router.svg?logo=docker&label=Docker%20pulls)](https://hub.docker.com/r/darthsandd/styx-router)
+[![GHCR](https://img.shields.io/badge/GHCR-DarthSandD%2Fstyx-router-blue?logo=github)](https://github.com/DarthSandD/styx-router/pkgs/container/styx-router)
+[![License](https://img.shields.io/npm/l/styx-router.svg)](https://github.com/DarthSandD/styx-router/blob/main/LICENSE)
 
 <a href="https://trendshift.io/repositories/22628" target="_blank"><img src="https://trendshift.io/api/badge/repositories/22628" alt="DarthSandD%2Fstyx-router | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
-[🌐 Website](http://localhost:20128) • [📖 Full Docs](https://github.com/decolua/styx-router)
+[🌐 Website](http://localhost:20128) • [📖 Full Docs](https://github.com/DarthSandD/styx-router)
 
 ---
 
@@ -52,10 +52,10 @@ npx styx-router
 ```bash
 docker run -d --name styx-router -p 20128:20128 \
   -v "$HOME/.styx-router:/app/data" -e DATA_DIR=/app/data \
-  decolua/styx-router:latest
+  darthsandd/styx-router:latest
 ```
 
-Published images: [Docker Hub](https://hub.docker.com/r/decolua/styx-router) • [GHCR](https://github.com/decolua/styx-router/pkgs/container/styx-router) (multi-platform amd64/arm64).
+Published images: [Docker Hub](https://hub.docker.com/r/darthsandd/styx-router) • [GHCR](https://github.com/DarthSandD/styx-router/pkgs/container/styx-router) (multi-platform amd64/arm64).
 
 🎉 Dashboard opens at `http://localhost:20128`
 
@@ -200,8 +200,8 @@ Any tool supporting OpenAI/Claude-compatible API works.
 
 Full docs, advanced setup, video tutorials & development guide:
 
-- **GitHub**: https://github.com/decolua/styx-router
-- **Full README**: https://github.com/decolua/styx-router/blob/master/README.md
+- **GitHub**: https://github.com/DarthSandD/styx-router
+- **Full README**: https://github.com/DarthSandD/styx-router/blob/master/README.md
 - **Website**: http://localhost:20128
 
 ---

@@ -5,7 +5,7 @@ description: Web and X search via Styx Router /v1/search using Tavily / Exa / Br
 
 # Styx Router — Web Search
 
-Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
+Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 
 ## Discover
 

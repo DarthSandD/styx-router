@@ -1257,7 +1257,7 @@ Tài liệu tham khảo kiến trúc đầy đủ: [`docs/ARCHITECTURE.md`](../d
 
 ## 📧 Hỗ trợ
 
-- **GitHub**: [github.com/decolua/9](https://github.com/DarthSandD/styx-router)
+- **GitHub**: [github.com/DarthSandD/styx-router](https://github.com/DarthSandD/styx-router)
 - **Issues**: [github.com/DarthSandD/styx-router/issues](https://github.com/DarthSandD/styx-router/issues)
 
 ---

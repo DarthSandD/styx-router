@@ -1,6 +1,6 @@
 services:
   styx-router:
-    image: decolua/styx-router:latest
+    image: darthsandd/styx-router:latest
     container_name: styx-router
     restart: always
     ports:

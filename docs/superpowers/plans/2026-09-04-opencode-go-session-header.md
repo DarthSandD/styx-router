@@ -236,11 +236,11 @@ already tracks and requires them.
 
 **Interfaces:**
 - Consumes: verified branch commits and GitHub issue #3759.
-- Produces: a fork branch and a PR against `decolua/styx-router:master`.
+- Produces: a fork branch and a PR against `DarthSandD/styx-router:master`.
 
 - [ ] **Step 1: Create or repair the GitHub fork remote**
 
-Use `gh repo fork decolua/styx-router --remote` if the current `fork` remote remains
+Use `gh repo fork DarthSandD/styx-router --remote` if the current `fork` remote remains
 missing, then push `fix/opencode-go-session-header`.
 
 - [ ] **Step 2: Create the PR**

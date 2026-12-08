@@ -5,7 +5,7 @@ description: Speech-to-text via Styx Router /v1/audio/transcriptions using OpenA
 
 # Styx Router — Speech-to-Text
 
-Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
+Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 
 ## Discover
 

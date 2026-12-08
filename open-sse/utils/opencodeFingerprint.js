@@ -27,7 +27,7 @@ export const OPENCODE_FINGERPRINT_TOOLS = ["read", "shell"];
 // containing "terminal" (case-insensitive substring) is answered 429
 // FreeUsageLimitError regardless of quota, IP, session or payload size, while
 // the same body with only that name changed answers normally
-// (decolua/styx-router#5319). Only `tools[]` is inspected — history and system
+// (DarthSandD/styx-router#5319). Only `tools[]` is inspected — history and system
 // prompt are not — so the declaration travels under an alias and the caller's
 // name is restored on the way back, like a fingerprint-name collision.
 export const GATED_TOOL_NAME_RE = /terminal/i;

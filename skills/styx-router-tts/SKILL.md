@@ -5,7 +5,7 @@ description: Text-to-speech via Styx Router /v1/audio/speech using OpenAI / Elev
 
 # Styx Router — Text-to-Speech
 
-Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/decolua/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
+Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 
 ## Discover
 
