@@ -707,8 +707,8 @@ function ProviderCard({ providerId, provider, stats, authType, onToggle }) {
   const dotColors = {
     free: "bg-green-500",
     oauth: "bg-blue-500",
-    apikey: "bg-amber-500",
-    compatible: "bg-orange-500",
+    apikey: "bg-violet-500",
+    compatible: "bg-teal-500",
   };
   const dotLabels = {
     free: "Free",
@@ -826,8 +826,8 @@ function ApiKeyProviderCard({
   const dotColors = {
     free: "bg-green-500",
     oauth: "bg-blue-500",
-    apikey: "bg-amber-500",
-    compatible: "bg-orange-500",
+    apikey: "bg-violet-500",
+    compatible: "bg-teal-500",
   };
   const dotLabels = {
     free: "Free",

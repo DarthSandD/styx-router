@@ -3,7 +3,7 @@
 /**
  * ModelAvailabilityBadge — compact inline status indicator
  *
- * Shows green when all models are operational, or amber/red when there are
+ * Shows green when all models are operational, or violet/red when there are
  * issues, with a hover popover for details and cooldown clearing.
  */
 
@@ -13,7 +13,7 @@ import { useNotificationStore } from "@/store/notificationStore";
 
 const STATUS_CONFIG = {
   available: { icon: "check_circle", color: "#22c55e", label: "Available" },
-  cooldown: { icon: "schedule", color: "#f59e0b", label: "Cooldown" },
+  cooldown: { icon: "schedule", color: "#5EE7FF", label: "Cooldown" },
   unavailable: { icon: "error", color: "#ef4444", label: "Unavailable" },
   unknown: { icon: "help", color: "#6b7280", label: "Unknown" },
 };
@@ -98,7 +98,7 @@ export default function ModelAvailabilityBadge() {
         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
           isHealthy
             ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/15"
-            : "bg-amber-500/10 border-amber-500/20 text-amber-500 hover:bg-amber-500/15"
+            : "bg-violet-500/10 border-violet-500/20 text-violet-500 hover:bg-violet-500/15"
         }`}
       >
         <span className="material-symbols-outlined text-[14px]">
@@ -115,7 +115,7 @@ export default function ModelAvailabilityBadge() {
             <div className="flex items-center gap-2">
               <span
                 className="material-symbols-outlined text-[16px]"
-                style={{ color: isHealthy ? "#22c55e" : "#f59e0b" }}
+                style={{ color: isHealthy ? "#22c55e" : "#5EE7FF" }}
               >
                 {isHealthy ? "verified" : "warning"}
               </span>

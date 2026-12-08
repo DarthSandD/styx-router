@@ -122,7 +122,7 @@ export default function PxpipeClient() {
         <SummaryCard
           label="Status"
           value={statusLabel}
-          tone={health?.healthy ? "text-success" : status?.installed ? "text-warning" : "text-text-muted"}
+          tone={health?.healthy ? "text-success" : status?.installed ? "text-violet-600 dark:text-violet-400" : "text-text-muted"}
           sub={status?.enabled ? "Enabled in pipeline" : "Disabled in pipeline"}
         />
         <SummaryCard label="Version" value={status?.version ? `v${status.version}` : "—"} sub="pxpipe-proxy" />
@@ -142,7 +142,7 @@ export default function PxpipeClient() {
                 onClick={() => setWindowId(tab.id)}
                 className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                   windowId === tab.id
-                    ? "bg-primary text-white shadow-sm"
+                    ? "bg-primary text-on-primary shadow-sm"
                     : "text-text-muted hover:text-text hover:bg-bg-hover"
                 }`}
               >
@@ -247,7 +247,7 @@ export default function PxpipeClient() {
                           ? "bg-success/15 text-success"
                           : ev.reason === "transform_error" || ev.reason === "timeout"
                             ? "bg-danger/15 text-danger"
-                            : "bg-warning/15 text-warning"
+                            : "bg-violet-500/15 text-violet-600 dark:text-violet-400"
                       }`}
                       title={ev.detail || ""}
                     >

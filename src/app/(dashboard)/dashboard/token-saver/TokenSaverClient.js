@@ -491,7 +491,7 @@ export default function TokenSaverClient() {
   const pxpipeChipClass =
     pxpipeHealthy || pxpipeStatus.running
       ? "bg-success/15 text-success"
-      : "bg-warning/15 text-warning";
+      : "bg-violet-500/15 text-violet-600 dark:text-violet-400";
 
   return (
     <div className="space-y-6 p-6">
@@ -541,7 +541,7 @@ export default function TokenSaverClient() {
                 </a>
               </p>
               <span
-                className={`text-xs px-2 py-0.5 rounded ${headroomRunning ? "bg-success/15 text-success" : "bg-warning/15 text-warning"}`}
+                className={`text-xs px-2 py-0.5 rounded ${headroomRunning ? "bg-success/15 text-success" : "bg-violet-500/15 text-violet-600 dark:text-violet-400"}`}
               >
                 {headroomStatusLabel}
               </span>
@@ -630,7 +630,7 @@ export default function TokenSaverClient() {
                 <button
                   onClick={handleInstallExtras}
                   disabled={extrasActionLoading}
-                  className="text-xs px-2.5 py-1 rounded bg-primary text-white hover:opacity-90 disabled:opacity-50"
+                  className="text-xs px-2.5 py-1 rounded bg-primary text-on-primary hover:opacity-90 disabled:opacity-50"
                 >
                   {extrasActionLoading
                     ? "Installing…"
@@ -687,7 +687,7 @@ export default function TokenSaverClient() {
                       onClick={() => handleCavemanLevel(lvl.id)}
                       className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors ${
                         cavemanLevel === lvl.id
-                          ? "bg-primary text-white border-primary"
+                          ? "bg-primary text-on-primary border-primary"
                           : "bg-transparent border-border text-text-muted hover:bg-surface-2"
                       }`}
                       title={lvl.desc}
@@ -738,7 +738,7 @@ export default function TokenSaverClient() {
                       onClick={() => handlePonytailLevel(lvl.id)}
                       className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors ${
                         ponytailLevel === lvl.id
-                          ? "bg-primary text-white border-primary"
+                          ? "bg-primary text-on-primary border-primary"
                           : "bg-transparent border-border text-text-muted hover:bg-surface-2"
                       }`}
                       title={lvl.desc}
@@ -873,7 +873,7 @@ export default function TokenSaverClient() {
           <div className="flex items-center justify-between text-sm">
             <span>Status</span>
             <span
-              className={headroomRunning ? "text-success" : "text-warning"}
+              className={headroomRunning ? "text-success" : "text-violet-600 dark:text-violet-400"}
             >
               {headroomStatusLabel}
             </span>
@@ -937,11 +937,11 @@ export default function TokenSaverClient() {
               {headroomActionLoading ? "Starting…" : "Start Headroom"}
             </Button>
           ) : !headroomLocalUrl ? (
-            <p className="text-sm text-warning">
+            <p className="text-sm text-violet-600 dark:text-violet-400">
               Start Headroom separately at the configured URL, then recheck.
             </p>
           ) : !headroomStatus.python ? (
-            <p className="text-sm text-warning">
+            <p className="text-sm text-violet-600 dark:text-violet-400">
               Python ≥ 3.10 required for local managed mode. Install Python
               first, or use an external proxy URL.
             </p>
@@ -965,7 +965,7 @@ export default function TokenSaverClient() {
             </div>
           )}
           {headroomActionError && (
-            <p className="text-sm text-warning">{headroomActionError}</p>
+            <p className="text-sm text-violet-600 dark:text-violet-400">{headroomActionError}</p>
           )}
           <div className="flex gap-2">
             <Button
@@ -997,7 +997,7 @@ export default function TokenSaverClient() {
           </p>
           <div className="flex items-center justify-between text-sm">
             <span>Status</span>
-            <span className={pxpipeHealthy || pxpipeStatus.running ? "text-success" : "text-warning"}>
+            <span className={pxpipeHealthy || pxpipeStatus.running ? "text-success" : "text-violet-600 dark:text-violet-400"}>
               {pxpipeStatusLabel}
               {pxpipeStatus.version ? ` · v${pxpipeStatus.version}` : ""}
             </span>
@@ -1007,7 +1007,7 @@ export default function TokenSaverClient() {
               <p className="text-sm font-medium mb-1">Health check</p>
               {pxpipeHealth.checks.map((check) => (
                 <div key={check.id} className="flex items-center justify-between text-xs">
-                  <span className={check.ok ? "text-success" : "text-warning"}>
+                  <span className={check.ok ? "text-success" : "text-violet-600 dark:text-violet-400"}>
                     {check.ok ? "●" : "○"} {check.label}
                   </span>
                   {check.detail && (
@@ -1016,13 +1016,13 @@ export default function TokenSaverClient() {
                 </div>
               ))}
               {pxpipeHealth.error && (
-                <p className="text-xs text-warning mt-1">{pxpipeHealth.error}</p>
+                <p className="text-xs text-violet-600 dark:text-violet-400 mt-1">{pxpipeHealth.error}</p>
               )}
             </div>
           )}
           {!pxpipeStatus.installed ? (
             <div className="flex flex-col gap-2">
-              <p className="text-sm text-warning">PXPIPE is not installed.</p>
+              <p className="text-sm text-violet-600 dark:text-violet-400">PXPIPE is not installed.</p>
               <Button
                 onClick={() => pxpipeAction("install")}
                 fullWidth
@@ -1076,7 +1076,7 @@ export default function TokenSaverClient() {
             </p>
           </div>
           {pxpipeActionError && (
-            <p className="text-sm text-warning">{pxpipeActionError}</p>
+            <p className="text-sm text-violet-600 dark:text-violet-400">{pxpipeActionError}</p>
           )}
           <div className="flex gap-2">
             <Button
