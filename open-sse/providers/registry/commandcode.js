@@ -34,7 +34,7 @@ export default {
   },
   // Offline fallback only — the live CommandCode catalog is resolved at runtime
   // (see open-sse/services/commandcodeModels.js). Synced to the live catalog on
-  // 2026-12-07: every non-hidden model the vendor endpoint returned that day,
+  // 2026-12-08: every non-hidden model the vendor endpoint returned that day,
   // including DeepSeek V4.1 Flash, Claude Sonnet/Opus/Haiku 5.5, GPT-6.2 Astra/Sol,
   // Gemini 4 Neon, Qwen4 Max, GLM-5.4, MiniMax M4, Grok 4.7, Mistral Large 4 and
   // Muse Spark 1.3 / Wonder / Ember.
@@ -92,6 +92,7 @@ export default {
     { id: "MiniMaxAI/MiniMax-M2.7", name: "MiniMax M2.7" },
     { id: "MiniMaxAI/MiniMax-M2.5", name: "MiniMax M2.5" },
     { id: "xiaomi/mimo-v2.6-pro", name: "MiMo V2.6 Pro" },
+    { id: "xiaomi/mimo-v2.6-pro-ultraspeed", name: "MiMo V2.6 Pro UltraSpeed" },
     { id: "xiaomi/mimo-v2.6-flash", name: "MiMo V2.6 Flash" },
     { id: "Qwen/Qwen4-Max", name: "Qwen4 Max" },
     { id: "Qwen/Qwen3.8-Omni-Flash", name: "Qwen 3.8 Omni Flash" },
@@ -145,6 +146,7 @@ export default {
     { id: "reflection/beam-contributor:free", name: "Beam 1.0 Contributor" },
     { id: "stealth/glyph-cluster:free", name: "Glyph Cluster" },
     { id: "stealth/tinsel-alpha:free", name: "Tinsel Alpha" },
+    { id: "stealth/crux-alpha:free", name: "Crux Alpha" },
     { id: "inclusionai/ling-3.1-flash", name: "Ling 3.1 Flash" },
     { id: "inclusionai/ling-3.1-flash-1019", name: "Ling 3.1 Flash 1019" },
     { id: "ornith/ornith-1.5-122b", name: "Ornith 1.5 122B" },
