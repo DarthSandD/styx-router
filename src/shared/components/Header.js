@@ -274,7 +274,7 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
                         fallbackText={crumb.label.slice(0, 2).toUpperCase()}
                       />
                     )}
-                    <h1 className="text-base lg:text-2xl font-semibold text-text-main tracking-tight truncate">
+                    <h1 className="text-lg lg:text-[28px] font-semibold text-text-main tracking-tight leading-tight truncate">
                       {translate(crumb.label)}
                     </h1>
                   </div>
@@ -290,7 +290,7 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
                   {icon}
                 </span>
               )}
-              <h1 className="text-base lg:text-2xl font-semibold tracking-tight truncate">
+              <h1 className="text-lg lg:text-[28px] font-semibold tracking-tight leading-tight truncate">
                 {translate(title)}
               </h1>
             </div>
@@ -312,7 +312,7 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
           >
             <span className="material-symbols-outlined text-[14px] mr-1.5 text-primary">person</span>
             <span className="truncate">{displayName}</span>
-            <span className="ml-2 shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+            <span className="ml-2 shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-primary">
               {loginMethod}
             </span>
           </div>
