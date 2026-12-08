@@ -10,7 +10,6 @@
 <p align="center">
   <a href="https://github.com/DarthSandD/styx-router/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-5ee7ff?style=flat-square" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/version-0.1.0-a78bfa?style=flat-square" alt="Version 0.1.0">
-  <img src="https://img.shields.io/badge/fork-of%209Router-0e1013?style=flat-square" alt="Fork of 9Router">
 </p>
 
 <p align="center">
