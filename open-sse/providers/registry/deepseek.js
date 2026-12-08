@@ -62,10 +62,10 @@ export default {
     // DeepSeek renamed the served id: the API only accepts "deepseek-flash"
     // and rejects "deepseek-v4.1-flash" with HTTP 400 (#4940).
     { id: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", upstreamModelId: "deepseek-flash" },
+    // Legacy aliases: retired native IDs still accepted and routed to
+    // deepseek-flash (V4.1-Flash-1017).
     { id: "deepseek-v4-flash", name: "DeepSeek V4 Flash" },
     { id: "deepseek-v4-flash-vision-exp", name: "DeepSeek V4 Flash Vision (Exp)" },
-    { id: "deepseek-chat", name: "DeepSeek V3.2 Chat" },
-    { id: "deepseek-reasoner", name: "DeepSeek V3.2 Reasoner" },
   ],
   features: {
     usage: true,
