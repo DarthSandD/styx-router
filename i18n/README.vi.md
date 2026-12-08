@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="../images/styx-router.png?1" alt="Bảng điều khiển Styx Router" width="800"/>
   
   # Styx Router - Free AI Router & Token Saver
   

@@ -1,7 +1,6 @@
 นี่คือเอกสารแปลภาษาไทยของไฟล์ Markdown ต้นฉบับ โดยรักษาโครงสร้างและซินแท็กซ์ทางเทคนิคทั้งหมดไว้เหมือนเดิม
 
 <div align="center">
-  <img src="../images/styx-router.png?1" alt="แดชบอร์ด Styx Router" width="800"/>
   
   # Styx Router - Free AI Router
   

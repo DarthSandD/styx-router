@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="../images/styx-router.png?1" alt="Tableau de bord Styx Router" width="800"/>
   
   # Styx Router - Routeur IA GRATUIT et économiseur de tokens
   

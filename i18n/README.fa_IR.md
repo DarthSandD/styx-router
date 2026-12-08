@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="./images/styx-router.png?1" alt="داشبورد Styx Router" width="800"/>
   
   # Styx Router - مسیریاب رایگان هوش مصنوعی و ذخیره‌ساز توکن
   

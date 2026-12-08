@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="../images/styx-router.png?1" alt="Panel de control de Styx Router" width="800"/>
   
   # Styx Router - Enrutador de IA GRATUITO y ahorrador de tokens
   
