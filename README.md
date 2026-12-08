@@ -98,6 +98,19 @@ That is it. Start coding with free AI models.
 - **Production**: `npm run build`, then `npm run start`. For a first build on a small machine, allow extra memory and build with a single job (`MAKEFLAGS="-j1"`).
 - **Other languages**: translated READMEs live in `i18n/` (Portuguese, Vietnamese, Chinese, Japanese, Russian, Thai, Persian, Indonesian, Spanish, French).
 
+## Upgrading from 9Router
+
+Styx Router is a fork of 9Router (upstream 0.5.128) with a clean break on the data directory: settings now live under `~/.styx-router` (Windows `%APPDATA%/styx-router`) instead of `~/.9router`, and there is no automatic migration of the old directory. Copy your old directory contents across by hand if you need them.
+
+Renamed settings (old names still accepted as fallbacks where noted):
+
+- Env var `NINEROUTER_TLS_ECDH_CURVE` is now `STYX_ROUTER_TLS_ECDH_CURVE`; the old name is still accepted as a fallback.
+- Env var `NINEROUTER_PEER_TOKEN` is now `STYX_ROUTER_PEER_TOKEN`; the old name is still accepted as a fallback (and the server publishes its per-process peer token under both names).
+- Token-saver header `x-9router-token-saver` is now `x-styx-router-token-saver`. External clients sending the old header must update it; there is no fallback for this header.
+- Kept unchanged for existing CLI installs: `x-9r-cli-token`, `x-9r-real-ip`, `x-9r-peer-token`, `x-9r-proxy-via`, `x-9r-internal-models-fetch`.
+
+Retired Anthropic model IDs `claude-sonnet-4-20250514`, `claude-opus-4-20250514`, and `claude-3-5-sonnet-20241022` are listed again as legacy entries, so existing combos and enabled-model lists referencing them keep resolving.
+
 ## Contributing
 
 Issues and pull requests are welcome. If you add a provider or a routing rule, keep the change small, keep the dashboard honest about quota and cost, and note the provider's real limits in the PR.
