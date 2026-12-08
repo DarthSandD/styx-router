@@ -106,14 +106,18 @@ export { ANTIGRAVITY_IDE_VERSION };
 export const ANTIGRAVITY_IDE_BASE_URL = "https://daily-cloudcode-pa.googleapis.com";
 export const ANTIGRAVITY_IDE_USER_AGENT = buildAntigravityUserAgent(ANTIGRAVITY_IDE_VERSION);
 
-// Antigravity OAuth client credentials (public CLI client — duplicated in usage.js + src/lib/oauth)
+// Antigravity OAuth client credentials (public CLI client).
+// Set via environment; no hardcoded fallback. Shared by the
+// antigravity registry entry, usage/google.js and src/lib/oauth.
 export const ANTIGRAVITY_OAUTH_CLIENT = {
-  clientId: "1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com",
-  clientSecret: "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"
+  clientId: process.env.STYX_ANTIGRAVITY_OAUTH_CLIENT_ID,
+  clientSecret: process.env.STYX_ANTIGRAVITY_OAUTH_CLIENT_SECRET,
 };
 
-// Gemini (Google) OAuth client credentials (public CLI client — shared by gemini, gemini-cli, src/lib/oauth)
+// Gemini (Google) OAuth client credentials (public CLI client).
+// Set via environment; no hardcoded fallback. Shared by the gemini
+// and gemini-cli registry entries and src/lib/oauth.
 export const GOOGLE_OAUTH_CLIENT = {
-  clientId: "681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j.apps.googleusercontent.com",
-  clientSecret: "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"
+  clientId: process.env.STYX_GOOGLE_OAUTH_CLIENT_ID,
+  clientSecret: process.env.STYX_GOOGLE_OAUTH_CLIENT_SECRET,
 };
