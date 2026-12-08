@@ -213,6 +213,28 @@ function gitFiles() {
   return raw.split("\0").filter(Boolean);
 }
 
+// Exact strings the audit deliberately allows. These are backwards-compat
+// identifiers, not brand leftovers:
+//   - NINEROUTER_TLS_ECDH_CURVE / NINEROUTER_PEER_TOKEN: old env-var names
+//     still accepted as fallbacks for users migrating from upstream.
+//   - The README.md "Upgrading from" section must name the old product,
+//     its old data directory (~/.9router) and its old header
+//     (x-9router-token-saver) to explain the move, so that whole section
+//     is skipped by the audit. Anything outside it is still flagged.
+const AUDIT_ALLOWLIST = [/NINEROUTER_TLS_ECDH_CURVE/g, /NINEROUTER_PEER_TOKEN/g];
+function stripAllowed(rel, text) {
+  let out = text;
+  for (const rx of AUDIT_ALLOWLIST) out = out.replace(rx, "");
+  if (rel === "README.md") {
+    const start = out.indexOf("## Upgrading from");
+    if (start !== -1) {
+      const next = out.indexOf("\n## ", start + 1);
+      out = next === -1 ? out.slice(0, start) : out.slice(0, start) + out.slice(next);
+    }
+  }
+  return out;
+}
+
 // Scan the working tree for any surviving upstream token, in content or path.
 // License files are exempt: their granted text stays verbatim.
 function auditResiduals() {
@@ -226,7 +248,7 @@ function auditResiduals() {
     let buf;
     try { buf = readFileSync(join(REPO, rel)); } catch { continue; }
     if (buf.subarray(0, 8000).includes(0)) continue;
-    const text = buf.toString("utf8");
+    const text = stripAllowed(rel, buf.toString("utf8"));
     const m = text.match(rx);
     if (m) {
       const i = text.search(rx);
