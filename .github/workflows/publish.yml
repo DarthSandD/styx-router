@@ -31,6 +31,9 @@ jobs:
           node-version: '20'
           registry-url: https://registry.npmjs.org
 
+      # npm stage publish needs npm 11.15.0+
+      - run: npm install -g npm@latest
+
       - name: Tag must match package version
         if: github.event_name == 'push'
         run: |
