@@ -21,7 +21,7 @@
   <a href="#-license">License</a>
 </p>
 
-> **Status: 0.1.0, in active development.** Styx Router is a Darren Labs fork of [9Router](https://github.com/decolua/9router) (upstream 0.5.128), restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). The npm package is not published yet, so run it from source for now.
+> **Status: 0.1.0, in active development.** Styx Router is a Darren Labs fork of an MIT-licensed upstream router (upstream 0.5.128), restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). The npm package is not published yet, so run it from source for now. See [FORK.md](FORK.md) for the upstream-sync policy.
 
 ## Why Styx Router?
 
@@ -106,7 +106,7 @@ Issues and pull requests are welcome. If you add a provider or a routing rule, k
 
 MIT. See [LICENSE](LICENSE).
 
-Styx Router is a fork of [9Router](https://github.com/decolua/9router), used under its MIT licence. The Darren Labs changes are the new identity, the dashboard restyle, and the routing defaults for DarrenCode. Upstream 9Router work belongs to its authors.
+Styx Router is a fork, used under its MIT licence. The Darren Labs changes are the new identity, the dashboard restyle, and the routing defaults for DarrenCode. Upstream work belongs to its authors; see [FORK.md](FORK.md) and [LICENSE](LICENSE).
 
 ---
 
