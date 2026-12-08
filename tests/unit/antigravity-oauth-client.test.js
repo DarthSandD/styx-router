@@ -1,34 +1,44 @@
 // Guards the deduped Antigravity OAuth client: same values across all 3 sources after refactor.
-import { describe, it, expect } from "vitest";
+// Credentials now come from the environment (no hardcoded values in the tree).
+// This test sets clearly-fake test values, then asserts every source resolves to them.
+import { describe, it, expect, beforeAll } from "vitest";
 
-const EXPECTED = {
-  clientId: "1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com",
-  clientSecret: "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",
+// Fake values, used only inside this test run. Never real credentials.
+const TEST_ANTIGRAVITY = {
+  clientId: "000000000000-test-antigravity-client.apps.googleusercontent.com",
+  clientSecret: "TEST-ANTIGRAVITY-SECRET-DO-NOT-USE",
 };
-const GOOGLE = {
-  clientId: "681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j.apps.googleusercontent.com",
-  clientSecret: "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",
+const TEST_GOOGLE = {
+  clientId: "000000000000-test-google-client.apps.googleusercontent.com",
+  clientSecret: "TEST-GOOGLE-SECRET-DO-NOT-USE",
 };
+
+beforeAll(() => {
+  process.env.STYX_ANTIGRAVITY_OAUTH_CLIENT_ID = TEST_ANTIGRAVITY.clientId;
+  process.env.STYX_ANTIGRAVITY_OAUTH_CLIENT_SECRET = TEST_ANTIGRAVITY.clientSecret;
+  process.env.STYX_GOOGLE_OAUTH_CLIENT_ID = TEST_GOOGLE.clientId;
+  process.env.STYX_GOOGLE_OAUTH_CLIENT_SECRET = TEST_GOOGLE.clientSecret;
+});
 
 describe("antigravity oauth client (deduped)", () => {
-  it("shared source holds the canonical credentials", async () => {
+  it("shared source holds the env-provided credentials", async () => {
     const { ANTIGRAVITY_OAUTH_CLIENT } = await import("../../open-sse/providers/shared.js");
-    expect(ANTIGRAVITY_OAUTH_CLIENT).toEqual(EXPECTED);
+    expect(ANTIGRAVITY_OAUTH_CLIENT).toEqual(TEST_ANTIGRAVITY);
   });
 
   it("registry transport keeps clientId/clientSecret", async () => {
     const ag = (await import("../../open-sse/providers/registry/antigravity.js")).default;
-    expect(ag.transport.clientId).toBe(EXPECTED.clientId);
-    expect(ag.transport.clientSecret).toBe(EXPECTED.clientSecret);
+    expect(ag.transport.clientId).toBe(TEST_ANTIGRAVITY.clientId);
+    expect(ag.transport.clientSecret).toBe(TEST_ANTIGRAVITY.clientSecret);
   });
 
   it("google client shared by gemini + gemini-cli", async () => {
     const { GOOGLE_OAUTH_CLIENT } = await import("../../open-sse/providers/shared.js");
-    expect(GOOGLE_OAUTH_CLIENT).toEqual(GOOGLE);
+    expect(GOOGLE_OAUTH_CLIENT).toEqual(TEST_GOOGLE);
     const gemini = (await import("../../open-sse/providers/registry/gemini.js")).default;
     const gc = (await import("../../open-sse/providers/registry/gemini-cli.js")).default;
-    expect(gemini.transport.clientSecret).toBe(GOOGLE.clientSecret);
-    expect(gc.transport.clientSecret).toBe(GOOGLE.clientSecret);
+    expect(gemini.transport.clientSecret).toBe(TEST_GOOGLE.clientSecret);
+    expect(gc.transport.clientSecret).toBe(TEST_GOOGLE.clientSecret);
   });
 
   // Guard: oauth.js must spread shared clients + derive from registry (PROVIDER_OAUTH).
@@ -44,7 +54,7 @@ describe("antigravity oauth client (deduped)", () => {
     // authorizeUrl now lives in registry; oauth.js derives via PROVIDER_OAUTH spread
     expect(src).toContain('PROVIDER_OAUTH["antigravity"]');
     expect(src).toContain('PROVIDER_OAUTH["gemini-cli"]');
-    expect(src).not.toContain(EXPECTED.clientSecret); // antigravity secret no longer hardcoded here
-    expect(src).not.toContain(GOOGLE.clientSecret);   // gemini secret no longer hardcoded here
+    expect(src).not.toContain(TEST_ANTIGRAVITY.clientSecret); // antigravity secret no longer hardcoded here
+    expect(src).not.toContain(TEST_GOOGLE.clientSecret);   // gemini secret no longer hardcoded here
   });
 });
