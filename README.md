@@ -111,6 +111,13 @@ Renamed settings (old names still accepted as fallbacks where noted):
 
 Retired Anthropic model IDs `claude-sonnet-4-20250514`, `claude-opus-4-20250514`, and `claude-3-5-sonnet-20241022` are listed again as legacy entries, so existing combos and enabled-model lists referencing them keep resolving.
 
+Default machine-ID salt changed from `endpoint-proxy-salt` to
+`styx-router-salt` (and the default API key secret from
+`endpoint-proxy-api-key-secret` to `styx-router-api-key-secret`).
+Stable machine IDs are derived from the salt, so every stable machine
+ID changes on upgrade. If you set `MACHINE_ID_SALT` (or
+`API_KEY_SECRET`) explicitly, you are unaffected.
+
 ## Contributing
 
 Issues and pull requests are welcome. If you add a provider or a routing rule, keep the change small, keep the dashboard honest about quota and cost, and note the provider's real limits in the PR.
