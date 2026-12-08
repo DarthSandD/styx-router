@@ -58,7 +58,7 @@ jobs:
         working-directory: cli
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public
+        run: npm stage publish --access public
 
       - name: Create GitHub Release
         if: github.event_name == 'push'
