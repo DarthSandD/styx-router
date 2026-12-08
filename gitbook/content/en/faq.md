@@ -237,7 +237,7 @@ npm run deploy:cloudflare
 
 **Environment variables:**
 - `JWT_SECRET` - **MUST change in production!**
-- `DATA_DIR` - Database storage path (default: `~/.9router`)
+- `DATA_DIR` - Database storage path (default: `~/.styx-router`)
 - `INITIAL_PASSWORD` - Dashboard login (default: `123456`)
 - `NODE_ENV` - Set to `production` for deploy
 
@@ -250,7 +250,7 @@ See [deployment guide](getting-started/installation.md#deployment) for details.
 **Yes, Styx Router prioritizes security and privacy:**
 
 **Local storage:**
-- All data stored locally in `~/.9router` (or custom `DATA_DIR`)
+- All data stored locally in `~/.styx-router` (or custom `DATA_DIR`)
 - No data sent to Styx Router servers
 - OAuth tokens encrypted with JWT
 
@@ -319,7 +319,7 @@ styx-router --version
 
 **Breaking changes:**
 - Check [CHANGELOG.md](https://github.com/DarthSandD/styx-router/blob/main/CHANGELOG.md)
-- Backup `~/.9router` before major updates
+- Backup `~/.styx-router` before major updates
 - Review migration guides for major versions
 
 ---

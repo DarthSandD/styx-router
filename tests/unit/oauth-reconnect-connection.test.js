@@ -39,7 +39,7 @@ let db;
 let POST;
 
 beforeAll(async () => {
-  tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "9router-reconnect-"));
+  tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "styx-router-reconnect-"));
   process.env.DATA_DIR = tempDir;
   vi.resetModules();
   db = await import("@/lib/db/index.js");

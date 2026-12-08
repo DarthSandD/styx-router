@@ -30,7 +30,7 @@ const checkForgeInstalled = async () => {
   }
 };
 
-const has9RouterConfig = (content) => {
+const hasStyxRouterConfig = (content) => {
   if (!content) return false;
   return content.includes("managed by Styx Router") || content.includes("localhost:20128");
 };
@@ -63,7 +63,7 @@ export async function GET() {
     return NextResponse.json({
       installed: true,
       config,
-      has9Router: has9RouterConfig(content),
+      hasStyxRouter: hasStyxRouterConfig(content),
       configPath: getForgeConfigPath(),
     });
   } catch (err) {

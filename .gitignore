@@ -88,8 +88,10 @@ graphify-out/*
 .next-analyze/*
 
 # Kiro local workspace state
+# The bare `styx-router-*` pattern would also swallow the checked-in
+# skills/styx-router-* bundles, so anchor it to the repo root instead.
 .kiro/
-9router-*
+/styx-router-*
 
 # Local sensitive / temp files
 .engine-token.txt
