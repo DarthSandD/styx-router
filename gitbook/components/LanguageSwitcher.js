@@ -62,7 +62,7 @@ export default function LanguageSwitcher({ currentLang }) {
               onClick={() => switchTo(lang.code)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
                 lang.code === currentLang
-                  ? "bg-[#E68A6E]/10 text-[#E68A6E] font-medium"
+                  ? "bg-[#0EA5C6]/10 text-[#0EA5C6] font-medium"
                   : "text-gray-700 hover:bg-gray-100"
               }`}
             >

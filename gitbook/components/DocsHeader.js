@@ -26,8 +26,7 @@ export default function DocsHeader({ lang = DEFAULT_LANG }) {
 
           {/* Logo */}
           <Link href={`/${lang}`} className="flex items-center gap-2 font-bold text-2xl text-black hover:opacity-80 transition-opacity">
-            <span>9</span>
-            <span className="text-[#E68A6E]">{DOCS_CONFIG.logo} Docs</span>
+            <span className="text-[#0EA5C6]">{DOCS_CONFIG.logo} Docs</span>
           </Link>
 
           {/* Right side */}
@@ -39,7 +38,7 @@ export default function DocsHeader({ lang = DEFAULT_LANG }) {
               href={DOCS_CONFIG.appUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#E68A6E] text-white rounded-lg font-medium hover:bg-[#d67a5e] transition-colors text-sm"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-[#0EA5C6] text-white rounded-lg font-medium hover:bg-[#0891B2] transition-colors text-sm"
             >
               <span className="hidden sm:inline">{t(lang, "goToApp")}</span>
               <ExternalLink className="w-4 h-4" />
@@ -59,7 +58,7 @@ export default function DocsHeader({ lang = DEFAULT_LANG }) {
           <div className="mobile-menu-drawer lg:hidden">
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <span className="font-bold text-lg text-black">
-                <span className="text-[#E68A6E]">9</span>{DOCS_CONFIG.logo} Docs
+                {DOCS_CONFIG.logo} Docs
               </span>
               <button
                 onClick={() => setMobileMenuOpen(false)}
