@@ -6,7 +6,8 @@
     "access": "public"
   },
   "bin": {
-    "styx-router": "./cli.js"
+    "styx-router": "./cli.js",
+    "styxrouter": "./cli.js"
   },
   "files": [
     "cli.js",
