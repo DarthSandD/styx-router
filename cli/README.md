@@ -40,9 +40,15 @@
 ```bash
 npm install -g styx-router
 styx-router
+# or use the shorter alias
+styxrouter
+```
 
-# Or run directly with npx
-npx styx-router
+No install needed for one-shot commands (`connect` / `show` only, they do not start a server):
+
+```bash
+npx styx-router connect http://<server-host>:20128
+npx styx-router show
 ```
 
 **Option 2 — Docker (server/VPS):**
