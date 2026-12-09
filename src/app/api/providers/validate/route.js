@@ -493,7 +493,7 @@ export async function POST(request) {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              model: "gpt-4o",
+              model: "gpt-5.6",
               messages: [{ role: "user", content: "test" }],
               max_tokens: 10,
             }),

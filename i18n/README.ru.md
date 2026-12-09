@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="../images/styx-router.png?1" alt="Панель управления Styx Router" width="800"/>
   
   # Styx Router - Free AI Router
   

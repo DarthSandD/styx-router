@@ -84,9 +84,10 @@ describe("Gemini native v1beta endpoint", () => {
     const body = await response.json();
     const names = body.models.map((model) => model.name);
 
-    expect(names).toContain("models/gemini-3.1-flash-tts-preview");
-    expect(names).toContain("models/gemini-2.5-flash-preview-tts");
-    expect(names).toContain("models/gemini-2.5-pro-preview-tts");
+    // TTS IDs retired by 95b67f57 (fix pass): 3.1-flash-tts-preview and the
+    // 2.5 preview TTS IDs were replaced by the verified-live 3.8 Flash TTS IDs.
+    expect(names).toContain("models/gemini-3.8-flash-tts");
+    expect(names).toContain("models/gemini-3.8-flash-lite-tts");
   });
 
   it("passes Gemini AUDIO generateContent requests through to Google's native endpoint", async () => {

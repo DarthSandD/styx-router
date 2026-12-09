@@ -120,7 +120,7 @@ const PROVIDER_MODELS = {
     { id: "claude-haiku-4.5" },
   ],
   openai: [
-    { id: "gpt-4o" },
+    { id: "gpt-5.6" },
     { id: "gpt-4o-mini" },
     { id: "gpt-4-turbo" },
     { id: "o1" },
