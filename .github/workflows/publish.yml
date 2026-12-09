@@ -28,10 +28,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: https://registry.npmjs.org
 
-      # npm stage publish needs npm 11.15.0+
+      # Node 24 ships npm 11, which supports the publish step
       - run: npm install -g npm@latest
 
       - name: Tag must match package version
@@ -61,7 +61,7 @@ jobs:
         working-directory: cli
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm stage publish --access public
+        run: npm publish --access public
 
       - name: Create GitHub Release
         if: github.event_name == 'push'
