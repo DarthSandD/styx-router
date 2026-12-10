@@ -23,6 +23,8 @@
 
 > **Status: 0.1.0, in active development.** Styx Router is a Darren Labs fork of an MIT-licensed upstream router (upstream 0.5.128), restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). The npm package is not published yet, so run it from source for now. See [FORK.md](FORK.md) for the upstream-sync policy.
 
+![Styx Router dashboard: the Endpoint page with the local API endpoint, tunnel and Tailscale controls, and API keys](images/styx-router.png)
+
 ## Why Styx Router?
 
 Coding agents burn tokens fast, mostly on tool output like git diffs and file listings, and a subscription quota that expires unused each month is money gone. Rate limits stop you mid-task, and switching providers by hand gets old.
