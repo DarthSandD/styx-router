@@ -61,13 +61,20 @@ export default function Sidebar({ onClose }) {
 
   // Lazy check for new npm version in background after initial render
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let cancelled = false;
+    const check = () => {
       fetch("/api/version")
         .then(res => res.json())
-        .then(data => { if (data.hasUpdate) setUpdateInfo(data); })
+        .then(data => { if (!cancelled) setUpdateInfo(data.hasUpdate ? data : null); })
         .catch(() => {});
-    }, 2500);
-    return () => clearTimeout(timer);
+    };
+    const timer = setTimeout(check, 2500);
+    // Dashboard stays open for days: re-check periodically and on refocus
+    // so a release published mid-session still surfaces a notice.
+    const interval = setInterval(check, 15 * 60 * 1000);
+    const onVisible = () => { if (document.visibilityState === "visible") check(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { cancelled = true; clearTimeout(timer); clearInterval(interval); document.removeEventListener("visibilitychange", onVisible); };
   }, []);
 
   const isActive = (href) => {

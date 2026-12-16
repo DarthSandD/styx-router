@@ -316,6 +316,22 @@ export default function ClaudeToolCard({
 
       {isExpanded && (
         <div className="mt-4 pt-4 border-t border-border flex flex-col gap-4">
+          {/* One-shot setup: no manual config. Same machine: one click applies
+              here. Another machine: run the command there. */}
+          <div className="flex flex-col gap-2 p-3 bg-primary/5 border border-primary/20 rounded-lg">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="primary" size="sm" onClick={handleApplySettings} disabled={!hasActiveProviders || !claudeStatus?.installed} loading={applying}>
+                <span className="material-symbols-outlined text-[14px] mr-1">bolt</span>Connect Claude Code (one-shot)
+              </Button>
+              <span className="text-xs text-text-muted">Backs up ~/.claude/settings.json, writes the router config, done. Restart Claude Code after.</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <code className="flex-1 px-3 py-2 bg-black/5 dark:bg-white/5 rounded font-mono text-xs overflow-x-auto whitespace-nowrap">npx -y styx-router setup claude-code</code>
+              <Button variant="outline" size="sm" onClick={() => { navigator.clipboard?.writeText("npx -y styx-router setup claude-code"); setMessage({ type: "success", text: "One-shot command copied — run it on the machine where Claude Code lives." }); }}>
+                <span className="material-symbols-outlined text-[14px] mr-1">content_copy</span>Copy command
+              </Button>
+            </div>
+          </div>
           {checkingClaude && (
             <div className="flex items-center gap-2 text-text-muted">
               <span className="material-symbols-outlined animate-spin">progress_activity</span>
