@@ -72,7 +72,15 @@ Dashboard opens at `http://localhost:20128`.
 
 Dashboard, then Providers, then connect **Kiro AI** (~50 credits/month free: Claude 4.5 + GLM-5 + MiniMax) or **OpenCode Free** (no auth). Done.
 
-**3. Use it in your CLI tool:**
+**3. Point Claude Code at it (one-shot, no manual config):**
+
+```bash
+npx -y styx-router setup claude-code
+```
+
+That backs up `~/.claude/settings.json`, writes the router endpoint, key and model tiers, and verifies against `/v1/models`. Restart Claude Code and code. The dashboard CLI Tools tab has the same one-shot as a button. Undo: `styx-router setup claude-code --reset`.
+
+Other CLI tools:
 
 ```
 Claude Code / Codex / OpenClaw / Cursor / Cline settings:

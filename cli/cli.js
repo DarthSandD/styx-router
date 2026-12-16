@@ -93,8 +93,16 @@ if (args[0] === "xai" && args[1] === "video") {
 // `styx-router connect <url>` configures local CLI tools against a remote server, and
 // `styx-router show` prints what they're currently set to — no local server, no
 // runtime deps. Usable via `npx styx-router …`.
-if (args[0] === "connect" || args[0] === "show") {
-  const { run } = require(args[0] === "show" ? "./src/cli/commands/show" : "./src/cli/commands/connect");
+// `styx-router setup claude-code` (alias `connect claude`) is the one-shot
+// local setup: defaults to http://localhost:20128, backs up Claude Code's
+// settings, writes them, and verifies — no manual config.
+const isSetup =
+  args[0] === "setup" ||
+  (args[0] === "connect" && /^(claude|claude-code|claudecode)$/i.test(args[1] || ""));
+if (isSetup || args[0] === "connect" || args[0] === "show") {
+  const { run } = require(
+    isSetup ? "./src/cli/commands/setup" : args[0] === "show" ? "./src/cli/commands/show" : "./src/cli/commands/connect"
+  );
   run(args.slice(1))
     .then((code) => process.exit(code))
     .catch((err) => {
@@ -182,6 +190,9 @@ Options:
   -v, --version       Show version
 
 Commands:
+  setup claude-code    One-shot: point Claude Code at the local styx-router
+                      (backup + write + verify, no manual config;
+                      alias: connect claude; remote: setup claude-code <url>)
   connect <server-url> Configure Claude Code for a remote styx-router server
                       (npx styx-router connect http://host:20128 — no install needed)
   show [tool…]        Show each CLI tool's current styx-router config and models
