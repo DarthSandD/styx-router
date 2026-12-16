@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Install ffmpeg (codex STT tests)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Install test dependencies
@@ -32,7 +34,7 @@ jobs:
       - name: Unit and translator tests
         working-directory: tests
         # Baseline failures documented in tests/BASELINE.md; everything else must pass.
-        run: npx vitest run unit translator --reporter=dot --exclude "unit/claude-header-forwarding.test.js" --exclude "unit/codex-refresh-token.test.js" --exclude "unit/codex-settings-refresh.test.js" --exclude "unit/combo-autoswitch.test.js" --exclude "unit/combo-credit-fallback.test.js" --exclude "unit/db-benchmark.test.js" --exclude "unit/embeddings.cloud.test.js" --exclude "unit/headroom-responses-format.test.js" --exclude "unit/kiro-external-idp.test.js" --exclude "unit/mimo-free.live.test.js" --exclude "unit/nvidia-params.test.js" --exclude "unit/oauth-cursor-auto-import.test.js" --exclude "unit/openai-to-claude.test.js" --exclude "unit/opencode-wreq-proxy-routing.test.js" --exclude "unit/qoder-proxy-replay.test.js" --exclude "unit/security-audit.test.js" --exclude "unit/strict-proxy-enforcement.test.js" --exclude "unit/token-refresh-generic.test.js" --exclude "unit/translator-request-normalization.test.js" --exclude "unit/xai-oauth-service.test.js"
+        run: env -u XDG_CONFIG_HOME npx vitest run unit translator --reporter=dot --exclude "unit/claude-header-forwarding.test.js" --exclude "unit/codex-refresh-token.test.js" --exclude "unit/codex-settings-refresh.test.js" --exclude "unit/combo-autoswitch.test.js" --exclude "unit/combo-credit-fallback.test.js" --exclude "unit/db-benchmark.test.js" --exclude "unit/embeddings.cloud.test.js" --exclude "unit/headroom-responses-format.test.js" --exclude "unit/kiro-external-idp.test.js" --exclude "unit/mimo-free.live.test.js" --exclude "unit/nvidia-params.test.js" --exclude "unit/oauth-cursor-auto-import.test.js" --exclude "unit/openai-to-claude.test.js" --exclude "unit/opencode-wreq-proxy-routing.test.js" --exclude "unit/qoder-proxy-replay.test.js" --exclude "unit/security-audit.test.js" --exclude "unit/strict-proxy-enforcement.test.js" --exclude "unit/token-refresh-generic.test.js" --exclude "unit/translator-request-normalization.test.js" --exclude "unit/xai-oauth-service.test.js"
 
   build:
     runs-on: ubuntu-latest

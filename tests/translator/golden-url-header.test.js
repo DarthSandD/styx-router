@@ -38,6 +38,7 @@ function sanitize(headers) {
           .replace(/(StyxRouter|styx-router)\/\d+\.\d+\.\d+/g, "$1/<VER>")
           .replace(/^v\d+\.\d+\.\d+$/, "<NODEVER>")
           .replace(/^\d+\.\d+\.\d+$/, "<VER>")
+          .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<UUID>")
       : v;
   }
   return out;
