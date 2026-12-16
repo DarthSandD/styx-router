@@ -21,7 +21,7 @@
   <a href="#-license">License</a>
 </p>
 
-> **Status: 0.1.0, in active development.** Styx Router is a Darren Labs fork of an MIT-licensed upstream router (upstream 0.5.128), restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). The npm package is not published yet, so run it from source for now. See [FORK.md](FORK.md) for the upstream-sync policy.
+> **Status: 0.1.0, in active development.** Styx Router is a Darren Labs fork of an MIT-licensed upstream router (upstream 0.6.3), restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). The npm package is not published yet, so run it from source for now. See [FORK.md](FORK.md) for the upstream-sync policy.
 
 ![Styx Router dashboard: the Endpoint page with the local API endpoint, tunnel and Tailscale controls, and API keys](images/styx-router.png)
 
@@ -102,7 +102,7 @@ That is it. Start coding with free AI models.
 
 ## Upgrading from 9Router
 
-Styx Router is a fork of 9Router (upstream 0.5.128) with a clean break on the data directory: settings now live under `~/.styx-router` (Windows `%APPDATA%/styx-router`) instead of `~/.9router`, and there is no automatic migration of the old directory. Copy your old directory contents across by hand if you need them.
+Styx Router is a fork of 9Router (upstream 0.6.3) with a clean break on the data directory: settings now live under `~/.styx-router` (Windows `%APPDATA%/styx-router`) instead of `~/.9router`, and there is no automatic migration of the old directory. Copy your old directory contents across by hand if you need them.
 
 Renamed settings (old names still accepted as fallbacks where noted):
 

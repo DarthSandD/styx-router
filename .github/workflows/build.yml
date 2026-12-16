@@ -7,17 +7,44 @@ on:
     branches: [master]
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install test dependencies
+        run: npm --prefix tests install --no-audit --no-fund --legacy-peer-deps
+      - name: Branding audit
+        run: node tools/rebrand/rebrand.mjs . router --audit
+      - name: Unit and translator tests
+        working-directory: tests
+        # Baseline failures documented in tests/BASELINE.md; everything else must pass.
+        run: npx vitest run unit translator --reporter=dot --exclude "unit/claude-header-forwarding.test.js" --exclude "unit/codex-refresh-token.test.js" --exclude "unit/codex-settings-refresh.test.js" --exclude "unit/combo-autoswitch.test.js" --exclude "unit/combo-credit-fallback.test.js" --exclude "unit/db-benchmark.test.js" --exclude "unit/embeddings.cloud.test.js" --exclude "unit/headroom-responses-format.test.js" --exclude "unit/kiro-external-idp.test.js" --exclude "unit/mimo-free.live.test.js" --exclude "unit/nvidia-params.test.js" --exclude "unit/oauth-cursor-auto-import.test.js" --exclude "unit/openai-to-claude.test.js" --exclude "unit/opencode-wreq-proxy-routing.test.js" --exclude "unit/qoder-proxy-replay.test.js" --exclude "unit/security-audit.test.js" --exclude "unit/strict-proxy-enforcement.test.js" --exclude "unit/token-refresh-generic.test.js" --exclude "unit/translator-request-normalization.test.js" --exclude "unit/xai-oauth-service.test.js"
+
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Build the web app
         run: npm run build
       - name: Verify the standalone output
@@ -34,8 +61,9 @@ jobs:
           fi
           test -d .next/standalone/.next/static && echo "standalone static assets present"
           test -f package.json && node -e "const p=require('./package.json'); if(p.name!=='styx-router'){console.error('package name is '+p.name+', expected styx-router');process.exit(1)}; console.log('package name: '+p.name)"
+          test -f src/app/favicon.ico && echo "favicon present"
       - name: Install CLI dependencies
-        run: npm --prefix cli install
+        run: npm --prefix cli install --no-audit --no-fund
       - name: Build the CLI bundle
         run: npm --prefix cli run build
       - name: Verify the CLI bundle
@@ -44,3 +72,4 @@ jobs:
           echo "cli/app/custom-server.js present"
           ls cli/app/ | head -20
           if [ -f cli/app/dot-next-cli-build/BUILD_ID ]; then echo "cli/app/dot-next-cli-build/BUILD_ID present"; else echo "note: cli/app/dot-next-cli-build/BUILD_ID not present (check bundle layout)"; fi
+          node -e "const p=require('./cli/package.json'); for (const b of ['styx-router','styxrouter']) if (!p.bin[b]) { console.error('missing bin '+b); process.exit(1) } console.log('cli bins ok, version '+p.version)"

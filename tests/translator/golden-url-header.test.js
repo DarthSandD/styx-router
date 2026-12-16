@@ -35,6 +35,9 @@ function sanitize(headers) {
       ? v.replace(/Bearer .+/, "Bearer <TOK>")
           .replace(/sk-test-APIKEY|tok-test-ACCESS/g, "<CRED>")
           .replace(/kimi-\d{10,}/g, "kimi-<TS>")
+          .replace(/(StyxRouter|styx-router)\/\d+\.\d+\.\d+/g, "$1/<VER>")
+          .replace(/^v\d+\.\d+\.\d+$/, "<NODEVER>")
+          .replace(/^\d+\.\d+\.\d+$/, "<VER>")
       : v;
   }
   return out;

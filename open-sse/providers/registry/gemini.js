@@ -63,6 +63,7 @@ export default {
     // NOTE: gemini-2.5-flash-native-audio-preview-09-17 shuts down 31 Mar 2027
     // (Google Native Audio preview retirement); keep until then, then remove.
     { id: "gemini-2.5-flash-native-audio-preview-09-17", name: "Gemini Live Transcription (Realtime)", params: ["language","prompt","system_instruction","setup_timeout_ms","turn_timeout_ms"], kind: "stt", transport: "gemini-live" },
+    { id: "gemini-3.5-transcribe-live", name: "Gemini 3.5 Transcribe Live", params: ["setup_timeout_ms","turn_timeout_ms"], kind: "stt", transport: "gemini-live" },
     { id: "gemini-3.8-flash-tts", name: "Gemini 3.8 Flash TTS", kind: "tts" },
     { id: "gemini-3.8-flash-lite-tts", name: "Gemini 3.8 Flash Lite TTS", kind: "tts" },
     { id: "embedding-001", name: "Embedding 001", dimensions: 768, kind: "embedding" },

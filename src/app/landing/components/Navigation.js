@@ -7,7 +7,7 @@ export default function Navigation() {
   const router = useRouter();
 
   return (
-    <nav className="fixed top-0 z-50 w-full bg-[#1E1E1E]/80 backdrop-blur-md border-b border-[#404040]">
+    <nav className="fixed top-0 z-50 w-full bg-[#1E1E1E]/95 border-b border-[#3a3a3a]">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <button
@@ -22,10 +22,10 @@ export default function Navigation() {
 
         {/* Desktop menu */}
         <div className="hidden md:flex items-center gap-8">
-          <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#features">Features</a>
-          <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#how-it-works">How it Works</a>
-          <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="https://github.com/DarthSandD/styx-router#readme" target="_blank" rel="noopener noreferrer">Docs</a>
-          <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors flex items-center gap-1" href="https://github.com/DarthSandD/styx-router" target="_blank" rel="noopener noreferrer">
+          <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="#features">Features</a>
+          <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="#how-it-works">How it Works</a>
+          <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="https://github.com/DarthSandD/styx-router#readme" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a className="text-white/70 hover:text-white text-sm font-medium transition-colors flex items-center gap-1" href="https://github.com/DarthSandD/styx-router" target="_blank" rel="noopener noreferrer">
             GitHub <span className="material-symbols-outlined text-[14px]">open_in_new</span>
           </a>
         </div>
@@ -34,12 +34,16 @@ export default function Navigation() {
         <div className="flex items-center gap-4">
           <button 
             onClick={() => router.push("/dashboard")}
-            className="hidden sm:flex h-9 items-center justify-center rounded-lg px-4 bg-[#5EE7FF] hover:bg-[#0EA5C6] transition-all text-[#0B1226] text-sm font-bold shadow-[0_0_15px_rgba(94,231,255,0.4)] hover:shadow-[0_0_20px_rgba(94,231,255,0.6)]"
+            className="hidden sm:flex h-9 items-center justify-center rounded-lg px-4 bg-[#5EE7FF] hover:bg-[#0EA5C6] transition-all text-[#0B1226] text-sm font-bold shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-soft)]"
           >
             Get Started
           </button>
-          <button 
-            className="md:hidden text-white"
+          <button
+            type="button"
+            className="md:hidden text-white p-2 -mr-2"
+            aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="landing-mobile-menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <span className="material-symbols-outlined">{mobileMenuOpen ? "close" : "menu"}</span>
@@ -49,12 +53,12 @@ export default function Navigation() {
 
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#404040] bg-[#1E1E1E]/95 backdrop-blur-md">
+        <div id="landing-mobile-menu" className="md:hidden border-t border-[#3a3a3a] bg-[#1E1E1E]">
           <div className="flex flex-col gap-4 p-6">
-            <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#features" onClick={() => setMobileMenuOpen(false)}>Features</a>
-            <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>How it Works</a>
-            <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="https://github.com/DarthSandD/styx-router#readme" target="_blank" rel="noopener noreferrer">Docs</a>
-            <a className="text-gray-300 hover:text-white text-sm font-medium transition-colors" href="https://github.com/DarthSandD/styx-router" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="#features" onClick={() => setMobileMenuOpen(false)}>Features</a>
+            <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>How it Works</a>
+            <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="https://github.com/DarthSandD/styx-router#readme" target="_blank" rel="noopener noreferrer">Docs</a>
+            <a className="text-white/70 hover:text-white text-sm font-medium transition-colors" href="https://github.com/DarthSandD/styx-router" target="_blank" rel="noopener noreferrer">GitHub</a>
             <button 
               onClick={() => router.push("/dashboard")}
               className="h-9 rounded-lg bg-[#5EE7FF] hover:bg-[#0EA5C6] text-[#0B1226] text-sm font-bold"
