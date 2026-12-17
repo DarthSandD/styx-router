@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/DarthSandD/styx-router/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-5ee7ff?style=flat-square" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/version-0.1.0-a78bfa?style=flat-square" alt="Version 0.1.0">
+  <img src="https://img.shields.io/npm/v/styx-router?style=flat-square&color=a78bfa" alt="npm version">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="#-license">License</a>
 </p>
 
-> **Status: 0.1.0, in active development.** Styx Router is a Darren Labs fork of an MIT-licensed upstream router (upstream 0.6.3), restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). The npm package is not published yet, so run it from source for now. See [FORK.md](FORK.md) for the upstream-sync policy.
+> Styx Router is a Darren Labs fork of an MIT-licensed upstream router, restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). See [FORK.md](FORK.md) for attribution and fork notes.
 
 ![Styx Router dashboard: the Endpoint page with the local API endpoint, tunnel and Tailscale controls, and API keys](images/styx-router.png)
 
@@ -64,7 +64,7 @@ npm install
 PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 ```
 
-> The `styx-router` npm package is not published yet. Until it is, run from source as above. When published, install will be `npm install -g styx-router`, then `styx-router`.
+Install the published CLI with `npm install -g styx-router`, then run `styx-router`. To route Claude Code through a running Styx Router, use `npx -y styx-router setup claude-code`.
 
 Dashboard opens at `http://localhost:20128`.
 
@@ -131,6 +131,10 @@ ID changes on upgrade. If you set `MACHINE_ID_SALT` (or
 ## Contributing
 
 Issues and pull requests are welcome. If you add a provider or a routing rule, keep the change small, keep the dashboard honest about quota and cost, and note the provider's real limits in the PR.
+
+## Support
+
+Styx Router is maintained by Darren Labs. Use [GitHub Issues](https://github.com/DarthSandD/styx-router/issues) for bugs and feature requests. For Darren Labs projects and contact routes, see [darrenlabs.pages.dev](https://darrenlabs.pages.dev/).
 
 ## License
 
