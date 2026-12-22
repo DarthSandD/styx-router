@@ -20,6 +20,9 @@ import { resolveMiniMaxModels } from "open-sse/services/minimaxModels.js";
 import { getCapabilitiesForModel } from "open-sse/providers/capabilities.js";
 import { getThinkingLevels } from "open-sse/providers/thinkingLevels.js";
 import codexProvider from "open-sse/providers/registry/codex.js";
+import { supportsLiveCatalog } from "@/shared/utils/selectableModels";
+import { discoverConnectionModels } from "@/lib/modelCatalog/discovery";
+import { getProviderCatalog } from "@/lib/modelCatalog/sync";
 
 /**
  * Fill in what the provider omitted, in the field names the pickers already read.
@@ -616,9 +619,6 @@ const PROVIDER_MODELS_CONFIG = {
     }
   }
 };
-import { supportsLiveCatalog } from "@/shared/utils/selectableModels";
-import { withModelCapabilities, discoverConnectionModels } from "@/lib/modelCatalog/discovery";
-import { getProviderCatalog } from "@/lib/modelCatalog/sync";
 
 /**
  * GET /api/providers/[id]/models - Get models list from provider
@@ -710,9 +710,10 @@ async function listModels({ params }, forceRefresh) {
       });
     }
 
-    const result = supportsLiveCatalog(connection)
-      ? await getProviderCatalog(connection.provider, forceRefresh)
-      : await discoverConnectionModels(connection);
+    // Per-connection discovery: the dashboard asked for this account's models,
+    // so its own credentials and warnings decide. The background catalog sync
+    // (getProviderCatalog) still refreshes the shared picker catalog.
+    const result = await discoverConnectionModels(connection);
     if (result.error) return NextResponse.json({ error: result.error }, { status: result.status || 502 });
     const { provider } = connection;
     const prefix = ["nous", "qoder", "qoder-cn"].includes(provider);

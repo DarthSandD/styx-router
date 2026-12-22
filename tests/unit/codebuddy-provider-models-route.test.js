@@ -89,7 +89,7 @@ describe("CodeBuddy dashboard live catalog", () => {
       new URL("../../src/app/(dashboard)/dashboard/providers/[id]/page.js", import.meta.url),
       "utf-8"
     );
-    expect(pageSource).toContain('"codebuddy-cn"');
-    expect(pageSource).toContain('"codebuddy-intl"');
+    // Provider page uses the shared supportsLiveCatalog list, no local copy.
+    expect(pageSource).toContain("supportsLiveCatalog");
   });
 });
