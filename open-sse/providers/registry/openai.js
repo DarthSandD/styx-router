@@ -45,6 +45,7 @@ export default {
     { id: "gpt-5.6-terra-pro", name: "GPT-5.6 Terra Pro" },
     { id: "gpt-5.6-luna-pro", name: "GPT-5.6 Luna Pro" },
     { id: "gpt-5.5", name: "GPT-5.5" },
+    { id: "gpt-6.3-astra", name: "GPT-6.3 Astra" },
     { id: "gpt-5.5-pro", name: "GPT-5.5 Pro" },
     { id: "gpt-5.4", name: "GPT-5.4" },
     { id: "gpt-5.4-mini", name: "GPT-5.4 Mini" },
