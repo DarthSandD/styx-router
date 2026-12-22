@@ -1,4 +1,5 @@
 import { GOOGLE_OAUTH_CLIENT } from "../shared.js";
+import { geminiToolFallback } from "../../config/defaultThinkingSignature.js";
 
 export default {
   id: "gemini",
@@ -6,7 +7,7 @@ export default {
   hasFree: true,
   alias: "gemini",
   display: {
-    name: "Gemini",
+    name: "Gemini (AI Studio)",
     icon: "diamond",
     color: "#4285F4",
     textIcon: "GE",
@@ -22,6 +23,7 @@ export default {
   transport: {
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/models",
     format: "gemini",
+    thinkingReplay: { importedToolFallback: geminiToolFallback },
     clientId: GOOGLE_OAUTH_CLIENT.clientId,
     clientSecret: GOOGLE_OAUTH_CLIENT.clientSecret,
     auth: {
@@ -39,6 +41,8 @@ export default {
     { id: "gemini-4-carbon", name: "Gemini 4 Carbon" },
     { id: "gemini-4-neon", name: "Gemini 4 Neon" },
     { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen" },
+    { id: "gemini-helium", name: "Gemini Helium" },
+    { id: "gemini-4-argon", name: "Gemini 4 Argon" },
     { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash" },
     { id: "gemini-3.7-flash", name: "Gemini 3.7 Flash" }, // Live Dec 2026; routes to gemini-3.8-flash since 8 Oct 2026.
     { id: "gemini-3.6-flash", name: "Gemini 3.6 Flash" },

@@ -1,6 +1,6 @@
 ---
 name: styx-router-web-search
-description: Web and X search via Styx Router /v1/search using Tavily / Exa / Brave / Serper / SearXNG / Google PSE / Linkup / SearchAPI / You.com / Perplexity / Xquik. Use when the user wants to search the web, find articles, or search public X posts.
+description: Web and X search via Styx Router /v1/search using Tavily / Exa / Brave / Serper / SearXNG / Google PSE / Linkup / SearchAPI / You.com / Perplexity / Jina / Xquik. Use when the user wants to search the web, find articles, or search public X posts.
 ---
 
 # Styx Router — Web Search
@@ -107,6 +107,7 @@ All accept `query` + `max_results`. Optional fields vary:
 | `searchapi` | country, language, pagination | — |
 | `youcom` | country, language, time_range, domain_filter, full_page | — |
 | `searxng` | language, time_range | Self-hosted, **noAuth** |
+| `jina-reader` | country, language, domain_filter (include only), news | Needs a Jina key; each search spends Jina tokens (see Jina's pricing) |
 | `xquik` | X/Twitter search operators, language, cursor pagination | `queryType: Latest/Top`, `cursor` (options) |
 
 Provider IS the model — `"provider":"tavily" ≡ "model":"tavily"`.

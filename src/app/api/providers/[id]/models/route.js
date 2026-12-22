@@ -20,6 +20,9 @@ import { resolveMiniMaxModels } from "open-sse/services/minimaxModels.js";
 import { getCapabilitiesForModel } from "open-sse/providers/capabilities.js";
 import { getThinkingLevels } from "open-sse/providers/thinkingLevels.js";
 import codexProvider from "open-sse/providers/registry/codex.js";
+import { supportsLiveCatalog } from "@/shared/utils/selectableModels";
+import { discoverConnectionModels } from "@/lib/modelCatalog/discovery";
+import { getProviderCatalog } from "@/lib/modelCatalog/sync";
 
 /**
  * Fill in what the provider omitted, in the field names the pickers already read.
@@ -620,13 +623,17 @@ const PROVIDER_MODELS_CONFIG = {
 /**
  * GET /api/providers/[id]/models - Get models list from provider
  */
-export async function GET(request, { params }) {
+async function listModels({ params }, forceRefresh) {
   try {
     const { id } = await params;
     const connection = await getProviderConnectionById(id);
 
     if (!connection) {
       return NextResponse.json({ error: "Connection not found" }, { status: 404 });
+    }
+
+    if (connection.isActive === false || (forceRefresh && !supportsLiveCatalog(connection))) {
+      return NextResponse.json({ error: "No active catalog for this account" }, { status: 400 });
     }
 
     if (isOpenAICompatibleProvider(connection.provider)) {
@@ -703,77 +710,30 @@ export async function GET(request, { params }) {
       });
     }
 
-    const config = PROVIDER_MODELS_CONFIG[connection.provider];
-    if (!config) {
-      return NextResponse.json(
-        { error: `Provider ${connection.provider} does not support models listing` },
-        { status: 400 }
-      );
-    }
-
-    // Config-driven custom resolver path (OAuth refresh, non-OpenAI shape, etc.)
-    if (typeof config.customResolver === "function") {
-      const result = await config.customResolver(connection);
-      if (result.error) {
-        return NextResponse.json({ error: result.error }, { status: result.status || 500 });
-      }
-      return NextResponse.json({
-        provider: connection.provider,
-        connectionId: connection.id,
-        models: withModelCapabilities(connection.provider, result.models),
-        ...(result.warning ? { warning: result.warning } : {})
-      });
-    }
-
-    // Get auth token
-    const token = connection.providerSpecificData?.copilotToken || connection.accessToken || connection.apiKey;
-    if (!token) {
-      return NextResponse.json({ error: "No valid token found" }, { status: 401 });
-    }
-
-    // Build request URL
-    let url = config.url;
-    if (config.authQuery) {
-      url += `?${config.authQuery}=${token}`;
-    }
-
-    // Build headers
-    const headers = { ...config.headers };
-    if (config.authHeader && !config.authQuery) {
-      headers[config.authHeader] = (config.authPrefix || "") + token;
-    }
-
-    // Make request
-    const fetchOptions = {
-      method: config.method,
-      headers
-    };
-
-    if (config.body && config.method === "POST") {
-      fetchOptions.body = JSON.stringify(config.body);
-    }
-
-    const response = await fetch(url, fetchOptions);
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.log(`Error fetching models from ${connection.provider}:`, errorText);
-      return NextResponse.json(
-        { error: `Failed to fetch models: ${response.status}` },
-        { status: response.status }
-      );
-    }
-
-    const data = await response.json();
-    const models = config.parseResponse(data);
-
+    // Per-connection discovery: the dashboard asked for this account's models,
+    // so its own credentials and warnings decide. The background catalog sync
+    // (getProviderCatalog) still refreshes the shared picker catalog.
+    const result = await discoverConnectionModels(connection);
+    if (result.error) return NextResponse.json({ error: result.error }, { status: result.status || 502 });
+    const { provider } = connection;
+    const prefix = ["nous", "qoder", "qoder-cn"].includes(provider);
     return NextResponse.json({
-      provider: connection.provider,
-      connectionId: connection.id,
-      models: withModelCapabilities(connection.provider, models)
+      provider, connectionId: id,
+      models: prefix ? result.models.map((model) => ({ ...model, id: `${provider}/${model.id}` })) : result.models,
+      syncedAt: result.syncedAt,
+      unsaved: result.unsaved,
+      warning: result.warning,
     });
   } catch (error) {
-    console.log("Error fetching provider models:", error);
-    return NextResponse.json({ error: "Failed to fetch models" }, { status: 500 });
+    console.warn("Failed to fetch provider models", error.name);
+    return NextResponse.json({ error: "Failed to fetch provider models" }, { status: 500 });
   }
+}
+
+export function GET(request, context) {
+  return listModels(context, false);
+}
+
+export function POST(request, context) {
+  return listModels(context, true);
 }
