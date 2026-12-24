@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: npm-publish
@@ -56,11 +57,16 @@ jobs:
         working-directory: cli
         run: npm pack --dry-run
 
+      - name: Clear placeholder npm auth token for OIDC trusted publishing
+        if: github.event_name == 'push' || inputs.dry_run == false
+        run: |
+          for f in "$NPM_CONFIG_USERCONFIG" "$HOME/.npmrc" .npmrc cli/.npmrc; do
+            [ -n "$f" ] && [ -f "$f" ] && sed -i '/\/_authToken/d' "$f" || true
+          done
+
       - name: Publish to npm
         if: github.event_name == 'push' || inputs.dry_run == false
         working-directory: cli
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public --tag latest
 
       # A publish can land in npm staged approval instead of going live when
