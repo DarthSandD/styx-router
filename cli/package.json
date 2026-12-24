@@ -2,6 +2,10 @@
   "name": "styx-router",
   "version": "0.2.1",
   "description": "Styx Router CLI - Start and manage Styx Router server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DarthSandD/styx-router.git"
+  },
   "publishConfig": {
     "access": "public"
   },
