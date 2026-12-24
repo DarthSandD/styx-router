@@ -30,7 +30,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-          registry-url: https://registry.npmjs.org
 
       # Node 24 ships npm 11, which supports the publish step
       - run: npm install -g npm@latest
@@ -56,13 +55,6 @@ jobs:
       - name: Pack check
         working-directory: cli
         run: npm pack --dry-run
-
-      - name: Clear placeholder npm auth token for OIDC trusted publishing
-        if: github.event_name == 'push' || inputs.dry_run == false
-        run: |
-          for f in "$NPM_CONFIG_USERCONFIG" "$HOME/.npmrc" .npmrc cli/.npmrc; do
-            [ -n "$f" ] && [ -f "$f" ] && sed -i '/\/_authToken/d' "$f" || true
-          done
 
       - name: Publish to npm
         if: github.event_name == 'push' || inputs.dry_run == false
