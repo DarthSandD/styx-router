@@ -1,3 +1,8 @@
+# v0.2.7 (2026-12-26)
+
+## Fixes
+- **Instant dashboard navigation**: sections now paint a skeleton the moment a nav item is tapped, every section route is prefetched during idle time (mobile drawer links sit off-canvas so viewport prefetch never fired), dashboard API data is cached stale-while-revalidate so repeat visits paint immediately and refresh in the background, the header no longer remounts and refetches auth status on every navigation, the mobile drawer animation is snappier, and the heavy `/api/models` catalog response is cached server-side.
+
 # v0.2.6 (2026-12-26)
 
 ## Fixes

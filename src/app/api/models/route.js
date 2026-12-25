@@ -6,11 +6,23 @@ import { getProviderAlias, ALIAS_TO_ID } from "@/shared/constants/providers";
 import { getCapabilitiesForModel } from "open-sse/providers/capabilities.js";
 import { getThinkingLevels } from "open-sse/providers/thinkingLevels.js";
 
+// The catalog build below maps thousands of models with capability
+// lookups (~500ms, ~600KB). Cache the serialized payload keyed by the
+// only inputs that change it: aliases, disabled set, custom models.
+let modelsCache = { key: null, body: null };
+
 // GET /api/models - Get models with aliases
 export async function GET() {
   try {
     const modelAliases = await getModelAliases();
     const disabled = await getDisabledModels();
+    const allCustomModels = await getCustomModels();
+    const cacheKey = JSON.stringify([modelAliases, disabled, allCustomModels]);
+    if (modelsCache.key === cacheKey && modelsCache.body) {
+      return new NextResponse(modelsCache.body, {
+        headers: { "content-type": "application/json" },
+      });
+    }
 
     const models = AI_MODELS
       .filter((m) => {
@@ -53,7 +65,7 @@ export async function GET() {
     // provider-scoped entries and falls back to the generic patterns.
     const seenFull = new Set(models.map((m) => m.fullModel));
     const seenRouted = new Set(models.map((m) => m.routedModel));
-    const customModels = (await getCustomModels()).filter((m) => {
+    const customModels = allCustomModels.filter((m) => {
       if (!m?.id || (m.kind || m.type || "llm") !== "llm") return false;
       if (seenRouted.has(`${m.providerAlias}/${m.id}`)) return false;
       return !seenFull.has(`${m.providerAlias}/${m.id}`);
@@ -82,7 +94,11 @@ export async function GET() {
       });
     }
 
-    return NextResponse.json({ models });
+    const body = JSON.stringify({ models });
+    modelsCache = { key: cacheKey, body };
+    return new NextResponse(body, {
+      headers: { "content-type": "application/json" },
+    });
   } catch (error) {
     console.log("Error fetching models:", error);
     return NextResponse.json({ error: "Failed to fetch models" }, { status: 500 });
