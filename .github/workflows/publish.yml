@@ -69,7 +69,7 @@ jobs:
       - name: Publish to npm
         if: github.event_name == 'push' || inputs.dry_run == false
         working-directory: cli
-        run: npm publish --access public --tag latest
+        run: npm publish --access public
 
       # A publish can land in npm staged approval instead of going live when
       # the token lacks 2FA bypass. Never report success until the registry
