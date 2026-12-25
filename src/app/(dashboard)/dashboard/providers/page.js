@@ -393,7 +393,7 @@ export default function ProvidersPage() {
 
       {/* OAuth Providers */}
       {oauthEntries.length > 0 && (
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_800px]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2 leading-tight">
             OAuth Providers
@@ -429,7 +429,7 @@ export default function ProvidersPage() {
 
       {/* Free Tier Providers */}
       {freeEntries.length > 0 && (
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_800px]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2 leading-tight">
             Free Tier Providers
@@ -469,7 +469,7 @@ export default function ProvidersPage() {
 
       {/* API Key Providers — fixed list */}
       {visibleApikeyEntries.length > 0 && (
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_800px]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2 leading-tight">
             API Key Providers{" "}

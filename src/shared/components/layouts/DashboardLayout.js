@@ -1,10 +1,44 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useNotificationStore } from "@/store/notificationStore";
+import { installApiCache, warmApiCache } from "@/shared/utils/apiCache";
 import Sidebar from "../Sidebar";
 import Header from "../Header";
+
+// Every dashboard section, prefetched during idle time so a tap never
+// waits on a route-chunk download (the mobile drawer links sit off-canvas,
+// so Next's viewport prefetch never fires for them on phones).
+const PREFETCH_ROUTES = [
+  "/dashboard/endpoint",
+  "/dashboard/providers",
+  "/dashboard/combos",
+  "/dashboard/usage",
+  "/dashboard/quota",
+  "/dashboard/token-saver",
+  "/dashboard/cli-tools",
+  "/dashboard/console-log",
+  "/dashboard/translator",
+  "/dashboard/proxy-pools",
+  "/dashboard/skills",
+  "/dashboard/profile",
+  "/dashboard/mitm",
+  "/dashboard/basic-chat",
+  "/dashboard/settings/pricing",
+];
+
+const WARM_APIS = [
+  "/api/providers",
+  "/api/provider-nodes",
+  "/api/combos",
+  "/api/models",
+  "/api/settings",
+  "/api/keys",
+  "/api/proxy-pools",
+  "/api/cli-tools/all-statuses",
+  "/api/usage/stats",
+];
 
 function getToastStyle(type) {
   if (type === "success") {
@@ -34,6 +68,21 @@ function getToastStyle(type) {
 export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    installApiCache();
+    const prefetchAll = () => {
+      for (const route of PREFETCH_ROUTES) router.prefetch(route);
+      warmApiCache(WARM_APIS);
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(prefetchAll, { timeout: 3000 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(prefetchAll, 800);
+    return () => clearTimeout(timer);
+  }, [router]);
   const notifications = useNotificationStore((state) => state.notifications);
   const removeNotification = useNotificationStore((state) => state.removeNotification);
 
@@ -97,7 +146,7 @@ export default function DashboardLayout({ children }) {
 
       {/* Sidebar - Mobile */}
       <div
-        className={`lg-mobile-sidebar fixed inset-y-0 left-0 z-50 p-3 transform lg:hidden transition-transform duration-500 [transition-timing-function:var(--lg-ease-spring)] ${
+        className={`lg-mobile-sidebar fixed inset-y-0 left-0 z-50 p-3 transform lg:hidden transition-transform duration-200 [transition-timing-function:var(--lg-ease-spring)] ${
           sidebarOpen ? "translate-x-0" : "-translate-x-[110%]"
         }`}
       >
@@ -108,7 +157,9 @@ export default function DashboardLayout({ children }) {
       <main className="flex flex-col flex-1 h-full min-w-0 relative transition-colors duration-300 isolate p-2 sm:p-3">
         {/* Faint grid background */}
         <div className="landing-grid absolute inset-0 pointer-events-none -z-10" aria-hidden="true" />
-        <Header key={pathname} onMenuClick={() => setSidebarOpen(true)} />
+        {/* No key={pathname}: remounting Header on every navigation refetched
+            /api/auth/status and repainted the whole bar per tap. */}
+        <Header onMenuClick={() => setSidebarOpen(true)} />
         <div className={`lg-scroll-region flex-1 overflow-x-hidden overflow-y-auto custom-scrollbar ${pathname === "/dashboard/basic-chat" ? "" : "px-2 pb-8 pt-4 lg:px-4 lg:pt-5"} ${pathname === "/dashboard/basic-chat" ? "flex flex-col overflow-hidden" : ""}`}>
           <div className={`${pathname === "/dashboard/basic-chat" ? "flex-1 w-full h-full flex flex-col" : "mx-auto w-full min-w-0 max-w-7xl"}`}>{children}</div>
         </div>
