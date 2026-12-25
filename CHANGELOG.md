@@ -1,3 +1,8 @@
+# v0.2.5 (2026-12-26)
+
+## Fixes
+- Publish workflow no longer passes an explicit dist-tag; the trusted publisher does not hold dist-tag permission, so tagged publishes staged without moving `latest`. Plain publish uses the default `latest` tag.
+
 # v0.2.4 (2026-12-26)
 
 ## Fixes
