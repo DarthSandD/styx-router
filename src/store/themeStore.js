@@ -15,8 +15,13 @@ const useThemeStore = create(
       },
 
       toggleTheme: () => {
+        // Toggle from the effective theme: with theme="system" on a dark
+        // OS, the old check set "dark" again and the first click did nothing.
         const currentTheme = get().theme;
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        const effectiveTheme = currentTheme === "system"
+          ? (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : currentTheme;
+        const newTheme = effectiveTheme === "dark" ? "light" : "dark";
         set({ theme: newTheme });
         applyTheme(newTheme);
       },

@@ -346,23 +346,27 @@ export default function ProvidersPage() {
           <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2 leading-tight">
             Custom Providers
           </h2>
-          <div className="grid grid-cols-1 gap-2 sm:flex sm:w-auto">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:w-auto">
             <Button
               size="sm"
               icon="add"
               onClick={() => setShowAddAnthropicCompatibleModal(true)}
-              className="w-full sm:w-auto"
+              className="w-full px-2 sm:w-auto sm:px-3"
+              aria-label="Add Anthropic Compatible"
             >
-              Add Anthropic Compatible
+              <span className="sm:hidden">Anthropic</span>
+              <span className="hidden sm:inline">Add Anthropic Compatible</span>
             </Button>
             <Button
               size="sm"
               variant="secondary"
               icon="add"
               onClick={() => setShowAddCompatibleModal(true)}
-              className="w-full sm:w-auto"
+              className="w-full px-2 sm:w-auto sm:px-3"
+              aria-label="Add OpenAI Compatible"
             >
-              Add OpenAI Compatible
+              <span className="sm:hidden">OpenAI</span>
+              <span className="hidden sm:inline">Add OpenAI Compatible</span>
             </Button>
           </div>
         </div>
@@ -401,7 +405,7 @@ export default function ProvidersPage() {
             loading={testingMode === "oauth"}
             onClick={() => handleBatchTest("oauth")}
             disabled={!!testingMode}
-            className="w-full sm:w-auto"
+            className="w-auto self-start sm:self-auto"
             title="Test all OAuth connections"
             aria-label="Test all OAuth connections"
           >
@@ -437,7 +441,7 @@ export default function ProvidersPage() {
             loading={testingMode === "free"}
             onClick={() => handleBatchTest("free")}
             disabled={!!testingMode}
-            className="w-full sm:w-auto"
+            className="w-auto self-start sm:self-auto"
             title="Test all Free connections"
             aria-label="Test all Free provider connections"
           >
@@ -477,7 +481,7 @@ export default function ProvidersPage() {
             loading={testingMode === "apikey"}
             onClick={() => handleBatchTest("apikey")}
             disabled={!!testingMode}
-            className="w-full sm:w-auto"
+            className="w-auto self-start sm:self-auto"
             title="Test all API Key connections"
             aria-label="Test all API Key connections"
           >

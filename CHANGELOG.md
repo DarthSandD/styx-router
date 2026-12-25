@@ -1,3 +1,8 @@
+# v0.2.2 (2026-12-26)
+
+## Fixes
+- **Dashboard responsiveness**: header filter/search now move to their own full-width row on phones so the page title, theme, language, and menu controls are never clipped; Translator step actions and Basic Chat model/history toolbar wrap and truncate cleanly; Providers add/test actions are compact on small screens; drawer and shell padding tighten on phones. No horizontal overflow at 360-1440px.
+
 # v0.2.1 (2026-12-22)
 
 ## Upstream sync

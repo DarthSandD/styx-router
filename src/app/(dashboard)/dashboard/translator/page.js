@@ -222,7 +222,7 @@ export default function TranslatorPage() {
   return (
     <div className="p-8 space-y-3">
       {/* Header */}
-      <div className="flex items-center justify-between mb-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-2xl font-bold text-text-main">Translator Debug</h1>
           <p className="text-sm text-text-muted mt-1">Replay request flow — matches log files</p>
@@ -247,18 +247,18 @@ export default function TranslatorPage() {
           <Card key={step.id}>
             <div className="p-4 space-y-3">
               {/* Step header */}
-              <div className="flex items-center justify-between">
-                <button type="button" aria-expanded={isExpanded} onClick={() => toggle(step.id)} className="flex items-center gap-2 flex-1 text-left group">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                <button type="button" aria-expanded={isExpanded} onClick={() => toggle(step.id)} className="flex min-w-0 flex-1 items-center gap-2 text-left group">
                   <span className="material-symbols-outlined text-[20px] text-text-muted group-hover:text-primary transition-colors">
                     {isExpanded ? "expand_more" : "chevron_right"}
                   </span>
                   <span className="text-xs font-mono text-text-muted w-4">{step.id}</span>
-                  <h3 className="text-sm font-semibold text-text-main">{step.label}</h3>
-                  <span className="text-xs text-text-muted font-mono">{step.file}</span>
+                  <h3 className="truncate text-sm font-semibold text-text-main">{step.label}</h3>
+                  <span className="hidden truncate text-xs text-text-muted font-mono sm:inline">{step.file}</span>
                   {content && <span className="text-xs text-green-600 dark:text-green-400">({content.length} chars)</span>}
                 </button>
                 {!isExpanded && (
-                  <div className="flex gap-1 shrink-0">
+                  <div className="ml-auto flex shrink-0 gap-1">
                     <Button size="sm" variant="ghost" icon="folder_open" aria-label={`Load ${step.label}`} loading={loading[`load-${step.id}`]} onClick={() => handleLoad(step.id)} />
                     {action}
                   </div>
