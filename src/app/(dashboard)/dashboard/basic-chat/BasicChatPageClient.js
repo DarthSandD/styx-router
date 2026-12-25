@@ -756,18 +756,18 @@ export default function BasicChatPageClient() {
     <div className="relative flex-1 flex flex-col h-full min-h-0 min-w-0 bg-bg text-text-main overflow-hidden">
       <div className="relative mx-auto flex flex-1 h-full min-h-0 w-full max-w-4xl flex-col">
         <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 lg:px-6">
-          <div ref={modelMenuRef} className="relative">
+          <div ref={modelMenuRef} className="relative min-w-0 flex-1 sm:flex-none">
             <button
               type="button"
               aria-expanded={modelMenuOpen}
               aria-haspopup="menu"
               aria-controls="chat-model-menu"
               onClick={() => setModelMenuOpen((value) => !value)}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-surface-2 px-4 py-3 text-left transition hover:bg-surface-3"
+              className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface-2 px-3 py-3 text-left transition hover:bg-surface-3 sm:w-auto sm:px-4"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-text-main">{modelLabel}</span>
+                  <span className="truncate text-sm font-semibold text-text-main">{modelLabel}</span>
                   <span className="material-symbols-outlined text-[18px] text-text-muted">expand_more</span>
                 </div>
                 <p className="truncate text-xs text-text-muted">{modelSubLabel}</p>
@@ -815,19 +815,19 @@ export default function BasicChatPageClient() {
             ) : null}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               aria-expanded={historyOpen}
               aria-haspopup="dialog"
               aria-controls="chat-history-menu"
               onClick={() => setHistoryOpen((value) => !value)}
-              className="rounded-2xl border border-border bg-surface-2 px-4 py-3 text-sm text-text-main transition hover:bg-surface-3"
+              className="rounded-2xl border border-border bg-surface-2 px-3 py-3 text-sm text-text-main transition hover:bg-surface-3 sm:px-4"
             >
               History
             </button>
-            <Button variant="ghost" size="sm" icon="delete" onClick={handleDeleteCurrentChat} disabled={!activeSessionId || sessions.length === 0}>
-              Clear
+            <Button variant="ghost" size="sm" icon="delete" aria-label="Clear current chat" onClick={handleDeleteCurrentChat} disabled={!activeSessionId || sessions.length === 0}>
+              <span className="hidden sm:inline">Clear</span>
             </Button>
           </div>
         </div>

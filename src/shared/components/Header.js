@@ -188,6 +188,9 @@ const getPageInfo = (pathname) => {
 
 export default function Header({ onMenuClick, showMenuButton = true }) {
   const pathname = usePathname();
+  const searchVisible = useHeaderSearchStore((s) => s.visible);
+  const filterVisible = useHeaderFilterStore((s) => s.visible);
+  const hasToolbarControls = searchVisible || filterVisible;
   const [displayName, setDisplayName] = useState("");
   const [loginMethod, setLoginMethod] = useState("");
   const [donateOpen, setDonateOpen] = useState(false);
@@ -234,7 +237,7 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
   };
 
   return (
-    <header className="shrink-0 flex items-center justify-between gap-3 px-4 lg:px-6 py-2 z-20">
+    <header className="shrink-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 lg:px-6 py-2 z-20">
       {/* Mobile menu button */}
       <div className="flex items-center gap-3 lg:hidden shrink-0">
         {showMenuButton && (
@@ -283,7 +286,7 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
                         fallbackText={crumb.label.slice(0, 2).toUpperCase()}
                       />
                     )}
-                    <h1 className="text-lg lg:text-[28px] font-semibold text-text-main tracking-tight leading-tight truncate">
+                    <h1 className="text-base sm:text-lg lg:text-[28px] font-semibold text-text-main tracking-tight leading-tight truncate">
                       {translate(crumb.label)}
                     </h1>
                   </div>
@@ -299,7 +302,7 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
                   {icon}
                 </span>
               )}
-              <h1 className="text-lg lg:text-[28px] font-semibold tracking-tight leading-tight truncate">
+              <h1 className="text-base sm:text-lg lg:text-[28px] font-semibold tracking-tight leading-tight truncate">
                 {translate(title)}
               </h1>
             </div>
@@ -312,8 +315,11 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
         ) : null}
       </div>
 
-      {/* Right actions */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      {/* Filter/search drop to their own full-width row below md so the
+          title and icon group stay on the first row, never clipped. */}
+      <div className={hasToolbarControls
+        ? "order-3 flex w-full min-w-0 items-center gap-1.5 md:order-2 md:w-auto md:shrink-0"
+        : "flex items-center gap-1.5 shrink-0"}>
         {displayName && (loginMethod === "OIDC" || loginMethod === "SAML") && (
           <div
             className="hidden sm:flex h-9 items-center max-w-[220px] px-3 rounded-full lg-inset text-xs text-text-muted truncate"
@@ -328,10 +334,14 @@ export default function Header({ onMenuClick, showMenuButton = true }) {
         )}
         <HeaderFilter />
         <HeaderSearch />
+      </div>
+      <div className={hasToolbarControls
+        ? "order-2 flex shrink-0 items-center gap-1.5 md:order-3"
+        : "flex shrink-0 items-center gap-1.5"}>
         <button
           type="button"
           onClick={() => setDonateOpen(true)}
-          className="hidden sm:flex h-9 items-center gap-1.5 px-3.5 rounded-full lg-inset text-sm font-medium text-text-muted transition-colors hover:text-text-main"
+          className="hidden lg:flex h-9 items-center gap-1.5 px-3.5 rounded-full lg-inset text-sm font-medium text-text-muted transition-colors hover:text-text-main"
           aria-label="Donate"
         >
           <span aria-hidden="true" className="material-symbols-outlined text-brand-500" style={{ fontSize: "18px" }}>volunteer_activism</span>
@@ -357,12 +367,12 @@ function HeaderFilter() {
   if (!visible) return null;
 
   return (
-    <div className="relative w-[120px] sm:w-[140px]">
+    <div className="relative min-w-0 flex-1 md:w-[140px] md:flex-none">
       <select
         value={value}
         onChange={(e) => setValue(e.target.value)}
         aria-label="Filter"
-        className="w-full h-9 pl-3 rounded-full lg-inset appearance-none text-sm text-text-main cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500/40 transition-all"
+        className="w-full h-9 pl-3 pr-7 truncate rounded-full lg-inset appearance-none text-sm text-text-main cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500/40 transition-all"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -383,7 +393,7 @@ function HeaderSearch() {
   if (!visible) return null;
 
   return (
-    <div className="relative w-[160px] sm:w-[220px]">
+    <div className="relative min-w-0 flex-[2] md:w-[220px] md:flex-none">
       <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none" style={{ fontSize: "18px" }}>
         search
       </span>
