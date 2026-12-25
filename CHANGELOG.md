@@ -1,3 +1,8 @@
+# v0.2.6 (2026-12-26)
+
+## Fixes
+- Republish of the v0.2.2 dashboard responsiveness fixes; earlier patch versions were held in npm staged publishing while the trusted publisher lacked dist-tag permission, so `latest` never moved. Dist-tag permission is now allowed.
+
 # v0.2.5 (2026-12-26)
 
 ## Fixes
