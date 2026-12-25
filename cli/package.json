@@ -1,6 +1,6 @@
 {
   "name": "styx-router",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Styx Router CLI - Start and manage Styx Router server",
   "repository": {
     "type": "git",

@@ -1,3 +1,8 @@
+# v0.2.3 (2026-12-26)
+
+## Fixes
+- Republish of the v0.2.2 dashboard responsiveness fixes under a new patch version; 0.2.2 was orphaned in npm staged publishing and could not be published over (E409).
+
 # v0.2.2 (2026-12-26)
 
 ## Fixes
