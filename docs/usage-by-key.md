@@ -1,6 +1,6 @@
 # Usage by API key
 
-Use the dashboard host and an authenticated dashboard cookie jar. A local CLI token in the `x-9r-cli-token` header also works. The dashboard login setting applies to both routes. Keep the dashboard private if login is disabled.
+Use the dashboard host and an authenticated dashboard cookie jar. A local CLI token in the `x-styx-cli-token` header also works. The dashboard login setting applies to both routes. Keep the dashboard private if login is disabled.
 
 ## List configured keys
 

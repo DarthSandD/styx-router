@@ -102,10 +102,10 @@ describe("opencodeTlsClient proxy-aware sessions", () => {
 
     const { opencodeTlsFetch } = await import("../../open-sse/services/opencodeTlsClient.js");
     const proxied = await opencodeTlsFetch("https://opencode.ai/a", {}, { proxyUrl: "socks5://u:p@127.0.0.1:9050" });
-    expect(proxied.headers.get("x-9r-proxy-via")).toBe("socks5://127.0.0.1:9050");
+    expect(proxied.headers.get("x-styx-proxy-via")).toBe("socks5://127.0.0.1:9050");
 
     const direct = await opencodeTlsFetch("https://opencode.ai/a", {});
-    expect(direct.headers.has("x-9r-proxy-via")).toBe(false);
+    expect(direct.headers.has("x-styx-proxy-via")).toBe(false);
   });
 
   it("drops the cached session on failure so the next call rebuilds", async () => {

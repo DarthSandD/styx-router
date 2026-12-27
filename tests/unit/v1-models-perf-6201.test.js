@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "9r-perf-6201-"));
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "styx-perf-6201-"));
 process.env.DATA_DIR = dataDir;
 const catalogFile = path.join(dataDir, "model-catalog.json");
 fs.writeFileSync(

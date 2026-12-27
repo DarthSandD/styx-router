@@ -1,3 +1,10 @@
+# v0.3.1 (2026-12-28)
+
+## Independence + zero-delay provider add
+- **Independent**: predecessor fork docs and rebrand tooling removed; internal headers renamed to `x-styx-*` with silent legacy CLI-token acceptance; branding guard now enforces a clean tree (MIT attribution kept).
+- **Silent data migration**: first run copies a previous install's data directory into `~/.styx-router` when empty, so providers/combos/keys survive; existing data is never overwritten.
+- **Provider add has no validation delay**: saving is instant, key validation runs in the background and flips status when it lands; bulk add saves in parallel (concurrency 5) instead of sequential validate-then-save per key.
+
 # v0.3.0 (2026-12-27)
 
 ## Fixes

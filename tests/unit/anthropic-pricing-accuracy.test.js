@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 
 // catalogOverride reads DATA_DIR at import time.
-const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "9r-pricing-"));
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "styx-pricing-"));
 process.env.DATA_DIR = dataDir;
 const catalogFile = path.join(dataDir, "model-catalog.json");
 
