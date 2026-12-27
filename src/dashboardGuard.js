@@ -230,6 +230,20 @@ export async function proxy(request) {
     return NextResponse.json({ error: "API key required for remote API access" }, { status: 401 });
   }
 
+  // CSRF: mutating dashboard APIs reject non-loopback Origin (cookie auth
+  // or requireLogin=false must not be drivable from a malicious website).
+  if (pathname.startsWith("/api/") && !["GET", "HEAD", "OPTIONS"].includes(request.method) && !isPublicLlmApi(pathname)) {
+    const origin = request.headers.get("origin");
+    if (origin) {
+      try {
+        const host = new URL(origin).hostname.toLowerCase();
+        if (!["localhost", "127.0.0.1", "::1"].includes(host) && !(await hasValidCliToken(request))) {
+          return NextResponse.json({ error: "Cross-origin mutation blocked" }, { status: 403 });
+        }
+      } catch { return NextResponse.json({ error: "Bad Origin" }, { status: 403 }); }
+    }
+  }
+
   // Deny-by-default for /api/* — public allow-list bypasses, everything else requires auth.
   if (pathname.startsWith("/api/")) {
     if (isPublicApi(pathname)) return NextResponse.next();

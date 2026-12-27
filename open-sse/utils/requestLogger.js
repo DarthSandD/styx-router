@@ -104,16 +104,20 @@ function writeJsonFile(sessionPath, filename, data) {
   
   try {
     const filePath = path.join(sessionPath, filename);
-    fs.writeFileSync(filePath, JSON.stringify(data, redactReasoning, 2));
+    fs.writeFileSync(filePath, JSON.stringify(data, redactReasoning, 2), { mode: 0o600 });
   } catch (err) {
     console.log(`[LOG] Failed to write ${filename}:`, err.message);
   }
 }
 
-// Mask sensitive data in headers (DISABLED - keep full token for testing)
+// Mask sensitive headers unconditionally: logs must never hold credentials.
 function maskSensitiveHeaders(headers) {
   if (!headers) return {};
-  return { ...headers };
+  const masked = { ...headers };
+  for (const key of Object.keys(masked)) {
+    if (/authorization|api[-_]?key|cookie|token|secret/i.test(key)) masked[key] = "[redacted]";
+  }
+  return masked;
   
   // Old masking code (disabled):
   // const masked = { ...headers };

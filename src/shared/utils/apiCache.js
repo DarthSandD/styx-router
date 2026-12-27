@@ -47,8 +47,18 @@ function toResponse(entry) {
   });
 }
 
+function isEmptyListPayload(key, text) {
+  if (!key.startsWith("/api/combos") && !key.startsWith("/api/providers")) return false;
+  try {
+    const j = JSON.parse(text);
+    const list = j.combos || j.connections || j.providers;
+    return Array.isArray(list) && list.length === 0;
+  } catch { return false; }
+}
+
 async function store(key, res) {
   const text = await res.clone().text();
+  if (isEmptyListPayload(key, text)) { cache.delete(key); return; }
   const headers = {};
   res.headers.forEach((v, k) => {
     if (k !== "content-encoding" && k !== "content-length") headers[k] = v;
@@ -80,7 +90,14 @@ export function installApiCache() {
     if (entry && Date.now() - entry.time < FRESH_MS) {
       if (Date.now() - entry.time > REVALIDATE_AFTER_MS) {
         originalFetch(path)
-          .then((res) => (res.ok ? store(path, res) : cache.delete(path)))
+          .then(async (res) => {
+            if (!res.ok) { cache.delete(path); return; }
+            const before = cache.get(path)?.text;
+            await store(path, res);
+            if (cache.get(path)?.text !== before) {
+              window.dispatchEvent(new CustomEvent("styx:api-revalidated", { detail: { path } }));
+            }
+          })
           .catch(() => {});
       }
       return toResponse(entry);

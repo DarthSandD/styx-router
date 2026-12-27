@@ -47,7 +47,7 @@ export default function DonateModal({ isOpen, onClose }) {
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Support StyxRouter"
+        aria-label="Support Styx Router"
         tabIndex={-1}
         className="relative w-full lg-glass-strong rounded-[28px] lg-materialize max-w-3xl flex flex-col max-h-[85vh]"
       >

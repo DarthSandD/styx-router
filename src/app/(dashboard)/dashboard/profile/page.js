@@ -798,7 +798,11 @@ export default function ProfilePage() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 rounded-lg bg-bg border border-border gap-2">
               <div>
                 <p className="font-medium text-sm sm:text-base">Database Location</p>
-                <p className="text-xs sm:text-sm text-text-muted font-mono break-all">~/.styx-router/db/data.sqlite</p>
+                <p className="text-xs sm:text-sm text-text-muted font-mono break-all">{settings.dataLocation?.dbFile || "~/.styx-router/db/data.sqlite"}</p>
+                {settings.dataLocation?.counts && (
+                  <p className="text-xs text-text-muted mt-1">{settings.dataLocation.counts.combos} combos, {settings.dataLocation.counts.connections} provider connections in this database. If these numbers are zero but you had data, the server opened a different data directory (check DATA_DIR and HOME).</p>
+                )}
+                <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">Backups contain provider tokens and API keys. Keep the file private.</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">

@@ -214,7 +214,7 @@ export async function requestStatus(dataDir, timeoutMs = 5000) {
     endpoint,
     {
       version: AUTH_LEASE_PROTOCOL_VERSION,
-      requestId: `9r-status-${Date.now().toString(36)}`,
+      requestId: `styx-status-${Date.now().toString(36)}`,
       capability,
       method: "status",
     },
@@ -232,7 +232,7 @@ export async function requestLease(dataDir, minValidityMs = AUTH_LEASE_MAX_MIN_V
     endpoint,
     {
       version: AUTH_LEASE_PROTOCOL_VERSION,
-      requestId: `9r-lease-${Date.now().toString(36)}`,
+      requestId: `styx-lease-${Date.now().toString(36)}`,
       capability,
       method: "lease",
       minValidityMs: clamped,

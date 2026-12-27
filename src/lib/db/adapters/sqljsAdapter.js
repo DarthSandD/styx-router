@@ -12,8 +12,20 @@ async function loadSql() {
 
 export async function createSqlJsAdapter(filePath) {
   const SQLLib = await loadSql();
-  const buf = fs.existsSync(filePath) ? fs.readFileSync(filePath) : null;
-  const db = new SQLLib.Database(buf);
+  let buf = fs.existsSync(filePath) ? fs.readFileSync(filePath) : null;
+  let db;
+  try {
+    db = new SQLLib.Database(buf && buf.length ? buf : null);
+    db.exec("SELECT name FROM sqlite_master LIMIT 1");
+  } catch (e) {
+    const bak = `${filePath}.bak`;
+    if (fs.existsSync(bak) && fs.statSync(bak).size > 0) {
+      console.error(`[sqljs] DB corrupt/zero (${e.message}); restoring backup ${bak}`);
+      fs.copyFileSync(bak, filePath);
+      buf = fs.readFileSync(filePath);
+      db = new SQLLib.Database(buf);
+    } else throw e;
+  }
   db.exec(PRAGMA_SQL);
   // Schema is created/synced by migrate.js after adapter init
 
@@ -22,8 +34,14 @@ export async function createSqlJsAdapter(filePath) {
   const SAVE_DEBOUNCE_MS = 100;
 
   function persist() {
-    const data = db.export();
-    fs.writeFileSync(filePath, Buffer.from(data));
+    const data = Buffer.from(db.export());
+    const tmp = `${filePath}.tmp-${process.pid}`;
+    const fd = fs.openSync(tmp, "w", 0o600);
+    try { fs.writeSync(fd, data); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+    if (fs.existsSync(filePath) && fs.statSync(filePath).size > 0) {
+      try { fs.copyFileSync(filePath, `${filePath}.bak`); } catch {}
+    }
+    fs.renameSync(tmp, filePath);
     dirty = false;
   }
 

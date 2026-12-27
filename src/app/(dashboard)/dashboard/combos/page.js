@@ -11,6 +11,7 @@ import { useModelCaps } from "@/shared/hooks/useModelCaps";
 import { aggregateComboCapabilities } from "open-sse/providers/capabilities.js";
 import { resolveProviderId, AI_PROVIDERS } from "@/shared/constants/providers";
 import { translate } from "@/i18n/runtime";
+import { LoadError, useRefetchOnResume, loadErrorMessage } from "@/shared/components/LoadError";
 
 // Validate combo name: only a-z, A-Z, 0-9, -, _
 const VALID_NAME_REGEX = /^[a-zA-Z0-9_.\-]+$/;
@@ -70,6 +71,7 @@ function getPolicyBadgeLabel(strategy = {}) {
 export default function CombosPage() {
   const [combos, setCombos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingCombo, setEditingCombo] = useState(null);
   const [activeProviders, setActiveProviders] = useState([]);
@@ -184,18 +186,24 @@ export default function CombosPage() {
 
   const fetchData = async () => {
     try {
-      const [combosRes, providersRes, settingsRes] = await Promise.all([
+      const [combosR, providersR, settingsR] = await Promise.allSettled([
         fetch("/api/combos"),
         fetch("/api/providers"),
         fetch("/api/settings"),
       ]);
+      const combosRes = combosR.status === "fulfilled" ? combosR.value : null;
+      const providersRes = providersR.status === "fulfilled" ? providersR.value : null;
+      const settingsRes = settingsR.status === "fulfilled" ? settingsR.value : null;
+      if (!combosRes) throw new Error("Network error while loading combos. Are you offline, or is the server still starting?");
+      if (combosRes.status === 401) { window.location.href = "/login"; return; }
+      if (!combosRes.ok) throw new Error(loadErrorMessage(combosRes, "combos"));
       const combosData = await combosRes.json();
-      const providersData = await providersRes.json();
-      const settingsData = settingsRes.ok ? await settingsRes.json() : {};
-
+      const providersData = providersRes?.ok ? await providersRes.json() : {};
+      const settingsData = settingsRes?.ok ? await settingsRes.json() : {};
+      setLoadError(null);
       // Only LLM combos here - webSearch/webFetch combos belong to media-providers/web
-      if (combosRes.ok) setCombos((combosData.combos || []).filter(c => !c.kind || c.kind === "llm"));
-      if (providersRes.ok) {
+      setCombos((combosData.combos || []).filter(c => !c.kind || c.kind === "llm"));
+      if (providersRes?.ok) {
         setActiveProviders((providersData.connections || []).filter((c) => c.isActive !== false));
       }
       setComboStrategies(settingsData.comboStrategies || {});
@@ -207,10 +215,12 @@ export default function CombosPage() {
       setCapacityAdapter(normalized);
     } catch (error) {
       console.log("Error fetching data:", error);
+      setLoadError(error.message || "Could not load combos.");
     } finally {
       setLoading(false);
     }
   };
+  useRefetchOnResume(fetchData);
 
   const handleSetCapacityAdapter = async (next) => {
     setCapacityAdapter(next);
@@ -391,6 +401,7 @@ export default function CombosPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6 px-1 sm:px-0">
+      <LoadError error={loadError} onRetry={fetchData} noun="combos" />
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
@@ -478,7 +489,7 @@ export default function CombosPage() {
               <span className="material-symbols-outlined text-[32px]">layers</span>
             </div>
             <p className="text-text-main font-medium mb-1">No combos yet</p>
-            <p className="text-sm text-text-muted mb-4">Create model combos with fallback support</p>
+            <p className="text-sm text-text-muted mb-4">Create model combos with fallback support. If you had combos before, they live in the local database shown in Settings; an empty list here after a successful load means that database has none.</p>
             <Button icon="add" onClick={() => setShowCreateModal(true)} className="w-full sm:w-auto">
               Create Combo
             </Button>

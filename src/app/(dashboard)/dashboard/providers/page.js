@@ -11,6 +11,7 @@ import {
   Modal,
 } from "@/shared/components";
 import ProviderIcon from "@/shared/components/ProviderIcon";
+import { LoadError, useRefetchOnResume, loadErrorMessage } from "@/shared/components/LoadError";
 import { getProviderIconSrc } from "@/shared/utils/providerIcon";
 import {
   FREE_PROVIDERS,
@@ -102,6 +103,7 @@ export default function ProvidersPage() {
   const [connections, setConnections] = useState([]);
   const [providerNodes, setProviderNodes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [showAllApikey, setShowAllApikey] = useState(false);
   const [showAddCompatibleModal, setShowAddCompatibleModal] = useState(false);
   const [showAddAnthropicCompatibleModal, setShowAddAnthropicCompatibleModal] =
@@ -132,26 +134,31 @@ export default function ProvidersPage() {
     return name.toLowerCase().includes(searchQuery.trim().toLowerCase());
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [connectionsRes, nodesRes] = await Promise.all([
-          fetch("/api/providers"),
-          fetch("/api/provider-nodes"),
-        ]);
-        const connectionsData = await connectionsRes.json();
-        const nodesData = await nodesRes.json();
-        if (connectionsRes.ok)
-          setConnections(connectionsData.connections || []);
-        if (nodesRes.ok) setProviderNodes(nodesData.nodes || []);
-      } catch (error) {
-        console.log("Error fetching data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, []);
+  const fetchData = async () => {
+    try {
+      const [connectionsR, nodesR] = await Promise.allSettled([
+        fetch("/api/providers"),
+        fetch("/api/provider-nodes"),
+      ]);
+      const connectionsRes = connectionsR.status === "fulfilled" ? connectionsR.value : null;
+      const nodesRes = nodesR.status === "fulfilled" ? nodesR.value : null;
+      if (!connectionsRes) throw new Error("Network error while loading providers. Are you offline, or is the server still starting?");
+      if (connectionsRes.status === 401) { window.location.href = "/login"; return; }
+      if (!connectionsRes.ok) throw new Error(loadErrorMessage(connectionsRes, "providers"));
+      const connectionsData = await connectionsRes.json();
+      const nodesData = nodesRes?.ok ? await nodesRes.json() : {};
+      setLoadError(null);
+      setConnections(connectionsData.connections || []);
+      if (nodesRes?.ok) setProviderNodes(nodesData.nodes || []);
+    } catch (error) {
+      console.log("Error fetching data:", error);
+      setLoadError(error.message || "Could not load providers.");
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => { fetchData(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useRefetchOnResume(fetchData);
 
   const getProviderStats = (providerId, authType) => {
     const authTypes = Array.isArray(authType) ? authType : [authType];
@@ -329,7 +336,8 @@ export default function ProvidersPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6 px-1 sm:px-0">
-      {!hasAnyResult && (
+      <LoadError error={loadError} onRetry={fetchData} noun="providers and tokens" />
+      {!hasAnyResult && !loadError && (
         <div className="text-center py-8 border border-dashed border-border rounded-xl">
           <span className="material-symbols-outlined text-[32px] text-text-muted mb-2">
             search_off

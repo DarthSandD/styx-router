@@ -1,6 +1,6 @@
 {
   "name": "styx-router",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "description": "Styx Router web dashboard",
   "repository": {
     "type": "git",
@@ -11,13 +11,13 @@
     "node": ">=20.18.1"
   },
   "scripts": {
-    "dev": "next dev --port 20127",
-    "dev:webpack": "next dev --webpack --port 20127",
+    "dev": "next dev --port 20128",
+    "dev:webpack": "next dev --webpack --port 20128",
     "build": "next build --webpack",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
     "postbuild:bun": "node scripts/copy-standalone-assets.mjs",
-    "start": "node custom-server.js --port 20127",
-    "dev:bun": "bun --bun next dev --webpack --port 20127",
+    "start": "node custom-server.js --port 20128",
+    "dev:bun": "bun --bun next dev --webpack --port 20128",
     "build:bun": "bun --bun next build --webpack",
     "start:bun": "bun ./.next/standalone/custom-server.js",
     "icons:subset": "node scripts/build-icon-font.mjs",
