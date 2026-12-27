@@ -26,7 +26,14 @@ export default function ChangelogModal({ isOpen, onClose }) {
     ])
       .then(([md, { marked }]) => {
         marked.setOptions({ gfm: true, breaks: true });
-        setHtml(marked.parse(md));
+        const raw = marked.parse(md);
+        const clean = String(raw)
+          .replace(/<script[\s\S]*?<\/script>/gi, "")
+          .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
+          .replace(/\son\w+="[^"]*"/gi, "")
+          .replace(/\son\w+='[^']*'/gi, "")
+          .replace(/href="javascript:[^"]*"/gi, 'href="#"');
+        setHtml(clean);
       })
       .catch((err) => setError(err.message || "Failed to load"))
       .finally(() => setLoading(false));

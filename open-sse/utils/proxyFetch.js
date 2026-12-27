@@ -392,7 +392,9 @@ async function fetchWithTlsFallback(url, options, proxyUrl, forceFreshSocket = f
     const dispatcher = await getDispatcher(proxyUrl, false, forceFreshSocket);
     return await rawFetch(url, { ...options, dispatcher });
   } catch (err) {
-    const isStrictSsl = options.strictTls === true || process.env.STRICT_SSL === "true" || process.env.STRICT_SSL === "1";
+    // Strict by default: never replay provider credentials over a bad-cert
+    // connection. Insecure retry only on explicit opt-in.
+    const isStrictSsl = !(options.allowInsecureTls === true || process.env.ALLOW_INSECURE_TLS === "true");
     if (!isStrictSsl && isTlsCertError(err)) {
       if (!isBodyReplaySafe(options.body)) {
         throw err;

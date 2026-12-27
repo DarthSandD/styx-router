@@ -145,6 +145,7 @@ export default function XiaomiMimoAuthModal({ isOpen, onSuccess, onClose }) {
       window.open(data.pageUrl, "mimo-session-login", "width=500,height=760");
       setSessPolling(true);
       const startedAt = Date.now();
+      if (sessTimerRef.current) clearInterval(sessTimerRef.current);
       sessTimerRef.current = setInterval(async () => {
         if (Date.now() - startedAt > 14 * 60 * 1000) {
           stopSessionPoll();

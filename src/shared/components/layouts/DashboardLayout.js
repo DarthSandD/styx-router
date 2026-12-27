@@ -67,8 +67,18 @@ function getToastStyle(type) {
 
 export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [online, setOnline] = useState(true);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    setOnline(navigator.onLine);
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); };
+  }, []);
 
   useEffect(() => {
     installApiCache();
@@ -146,6 +156,8 @@ export default function DashboardLayout({ children }) {
 
       {/* Sidebar - Mobile */}
       <div
+        inert={!sidebarOpen ? true : undefined}
+        aria-hidden={!sidebarOpen}
         className={`lg-mobile-sidebar fixed inset-y-0 left-0 z-50 p-3 transform lg:hidden transition-transform duration-200 [transition-timing-function:var(--lg-ease-spring)] ${
           sidebarOpen ? "translate-x-0" : "-translate-x-[110%]"
         }`}
@@ -160,6 +172,11 @@ export default function DashboardLayout({ children }) {
         {/* No key={pathname}: remounting Header on every navigation refetched
             /api/auth/status and repainted the whole bar per tap. */}
         <Header onMenuClick={() => setSidebarOpen(true)} />
+        {!online && (
+          <div role="status" className="mx-2 mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+            You are offline. Showing your local Styx Router data; provider calls will fail until connection returns. Nothing is deleted.
+          </div>
+        )}
         <div className={`lg-scroll-region flex-1 overflow-x-hidden overflow-y-auto custom-scrollbar ${pathname === "/dashboard/basic-chat" ? "" : "px-2 pb-8 pt-4 lg:px-4 lg:pt-5"} ${pathname === "/dashboard/basic-chat" ? "flex flex-col overflow-hidden" : ""}`}>
           <div className={`${pathname === "/dashboard/basic-chat" ? "flex-1 w-full h-full flex flex-col" : "mx-auto w-full min-w-0 max-w-7xl"}`}>{children}</div>
         </div>

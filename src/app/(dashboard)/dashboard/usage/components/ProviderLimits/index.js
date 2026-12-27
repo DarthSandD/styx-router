@@ -786,7 +786,8 @@ export default function ProviderLimits() {
           intervalRef.current = null;
         }
       } else if (autoRefresh && hasHydratedAutoRefresh) {
-        // Resume auto-refresh when tab becomes visible
+        // Resume auto-refresh when tab becomes visible (clear first: no duplicates)
+        if (intervalRef.current) clearInterval(intervalRef.current);
         intervalRef.current = setInterval(() => refreshAll(), REFRESH_INTERVAL_MS);
       }
     };

@@ -1,3 +1,11 @@
+# v0.3.0 (2026-12-27)
+
+## Fixes
+- **Combos/tokens no longer look lost after long idle**: dashboard pages now show a real error with Retry instead of an empty list when the API cannot be read (expired session, offline, server still starting), redirect to login on 401, and refetch when the app resumes or comes back online. Session lifetime extended to 7 days.
+- **Data directory safety**: relative DATA_DIR resolves absolute, an unwritable DATA_DIR fails loud instead of silently opening a different empty database, sql.js fallback persists atomically with a .bak restore, DB init retries after transient failure, and Settings shows the real database path with combo/connection counts.
+- **Security**: TLS verification strict by default (insecure retry only on explicit opt-in), new API keys use crypto randomness, database export/import validates the CLI token value, request logs mask credentials, mutating dashboard APIs block cross-origin requests, suggested-models uses the SSRF guard, changelog HTML is sanitized, cookie contents are no longer logged.
+- **Rebrand/UX**: removed leftover scaffold logos, renamed visible 9r- ID prefixes to styx-, unified port 20128, offline banner, clearer empty states, backup secrets warning, mobile sidebar removed from tab order when closed, polling interval leaks fixed.
+
 # v0.2.7 (2026-12-26)
 
 ## Fixes

@@ -6,12 +6,8 @@ const API_KEY_SECRET = process.env.API_KEY_SECRET || "styx-router-api-key-secret
  * Generate 6-char random keyId
  */
 function generateKeyId() {
-  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-  let result = "";
-  for (let i = 0; i < 6; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return result;
+  // 24 chars from crypto randomness (~124 bits), was 6-char Math.random.
+  return crypto.randomBytes(18).toString("base64url").replace(/[-_]/g, "x").slice(0, 24).toLowerCase();
 }
 
 /**

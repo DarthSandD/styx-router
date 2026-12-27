@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { getSettings, updateSettings } from "@/lib/localDb";
+import { getSettings, updateSettings, getCombos, getProviderConnections } from "@/lib/localDb";
+import { DATA_DIR } from "@/lib/dataDir";
+import path from "node:path";
 import { applyOutboundProxyEnv } from "@/lib/network/outboundProxy";
 import { resetComboRotation } from "open-sse/services/combo.js";
 import bcrypt from "bcryptjs";
@@ -23,8 +25,13 @@ export async function GET() {
     const enableRequestLogs = process.env.ENABLE_REQUEST_LOGS === "true";
     const enableTranslator = process.env.ENABLE_TRANSLATOR === "true";
     
-    return NextResponse.json({ 
-      ...safeSettings, 
+    let counts = null;
+    try {
+      counts = { combos: (await getCombos()).length, connections: (await getProviderConnections()).length };
+    } catch {}
+    return NextResponse.json({
+      ...safeSettings,
+      dataLocation: { dataDir: DATA_DIR, dbFile: path.join(DATA_DIR, "db", "data.sqlite"), counts }, 
       enableRequestLogs,
       enableTranslator,
       hasPassword: !!password
