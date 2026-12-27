@@ -21,7 +21,7 @@ describe("launcher PID record", () => {
   let dir;
   let file;
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), "9r-pid-"));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "styx-pid-"));
     file = lp.getPidFilePath(path.join(dir, "nested"));
   });
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));

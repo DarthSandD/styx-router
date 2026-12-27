@@ -15,7 +15,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 // Unique name so step 1 (bare import from the app install) cannot resolve it.
-const PKG = "9r-lazy-fixture-pw";
+const PKG = "styx-lazy-fixture-pw";
 let dataDir;
 
 // vitest rewrites every import in transformed modules with its own CJS interop,
@@ -37,7 +37,7 @@ function loadFixtureInChildProcess() {
 }
 
 beforeAll(() => {
-  dataDir = mkdtempSync(path.join(tmpdir(), "9r-lazyrt-"));
+  dataDir = mkdtempSync(path.join(tmpdir(), "styx-lazyrt-"));
   const runtimeDir = path.join(dataDir, "runtime");
   const pkgDir = path.join(runtimeDir, "node_modules", PKG);
   mkdirSync(pkgDir, { recursive: true });

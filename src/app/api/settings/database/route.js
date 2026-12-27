@@ -3,16 +3,17 @@ import { exportDb, getSettings, importDb } from "@/lib/localDb";
 import { applyOutboundProxyEnv } from "@/lib/network/outboundProxy";
 import { verifyDashboardPassword } from "@/lib/auth/dashboardSession";
 
-const CLI_TOKEN_HEADER = "x-9r-cli-token";
-const PASSWORD_HEADER = "x-9r-password";
+const CLI_TOKEN_HEADER = "x-styx-cli-token";
+const PASSWORD_HEADER = "x-styx-password";
 
 // CLI token requests skip password re-auth only with a VALID token value,
 // never mere header presence.
 async function isCliRequest(request) {
-  const token = request.headers.get(CLI_TOKEN_HEADER);
-  if (!token) return false;
   const { getConsistentMachineId } = await import("@/shared/utils/machineId");
-  return token === await getConsistentMachineId("9r-cli-auth");
+  const token = request.headers.get(CLI_TOKEN_HEADER);
+  if (token) return token === await getConsistentMachineId("styx-cli-auth");
+  const legacy = request.headers.get("x-9r-cli-token");
+  return !!legacy && legacy === await getConsistentMachineId("9r-cli-auth");
 }
 
 export async function GET(request) {

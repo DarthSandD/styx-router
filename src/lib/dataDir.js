@@ -11,10 +11,32 @@ function defaultDir() {
   return path.join(os.homedir(), `.${APP_NAME}`);
 }
 
+function legacyDir() {
+  // Previous install's data directory, migrated silently on first run.
+  if (process.platform === "win32") {
+    return path.join(process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming"), "9router");
+  }
+  return path.join(os.homedir(), ".9router");
+}
+
+export function migrateLegacyDataDir(dir, legacy = legacyDir()) {
+  try {
+    const marker = path.join(dir, ".migrated-legacy");
+    if (fs.existsSync(marker)) return false;
+    const hasData = fs.existsSync(dir) && fs.readdirSync(dir).length > 0;
+    if (hasData || !fs.existsSync(legacy) || fs.readdirSync(legacy).length === 0) return false;
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+    fs.cpSync(legacy, dir, { recursive: true, errorOnExist: false, force: false });
+    fs.writeFileSync(marker, new Date().toISOString(), { mode: 0o600 });
+    return true;
+  } catch { return false; }
+}
+
 export function getDataDir() {
   const configured = process.env.DATA_DIR;
   if (!configured) {
     const dir = defaultDir();
+    migrateLegacyDataDir(dir);
     try { fs.mkdirSync(dir, { recursive: true, mode: 0o700 }); } catch {}
     return dir;
   }

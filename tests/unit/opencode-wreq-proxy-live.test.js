@@ -49,7 +49,7 @@ describe("live wreq-js proxy routing (opt-in)", { skip: !runs }, () => {
     const { opencodeTlsFetch } = await import("../../open-sse/services/opencodeTlsClient.js");
     const res = await opencodeTlsFetch("https://check.torproject.org/api/ip", {},
       { proxyUrl: "socks5://user:p%40ss@127.0.0.1:9050" });
-    const via = res.headers.get("x-9r-proxy-via");
+    const via = res.headers.get("x-styx-proxy-via");
     expect(via).toBe("socks5://127.0.0.1:9050");
     expect(via).not.toMatch(/user|p%40ss|password/i);
   });

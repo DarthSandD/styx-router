@@ -908,7 +908,7 @@ export default function ProviderDetailPage() {
       if (res.ok) {
         await fetchConnections();
         setShowAddApiKeyModal(false);
-        return;
+        return data?.connection;
       }
 
       setAddConnectionError(data?.error || "Failed to save connection");

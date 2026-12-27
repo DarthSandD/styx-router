@@ -521,7 +521,7 @@ export async function proxyAwareFetch(url, options = {}, proxyOptions = null) {
     try {
       const res = await options.directFetch(url, { ...options, proxyUrl, ...(forceFreshSocket ? { forceFreshSocket } : {}) }, proxyUrl);
       // Reported only after the adapter that holds the tunnel returned.
-      const via = res?.headers?.get?.("x-9r-proxy-via");
+      const via = res?.headers?.get?.("x-styx-proxy-via");
       dbg("PROXY", `PROXY ROUTING VERIFIED | ${safeTargetHost(targetUrl)} | transport=adapter | proxy=${via || safeProxyHost(proxyUrl)} | status=${res?.status}`);
       return res;
     } catch (err) {

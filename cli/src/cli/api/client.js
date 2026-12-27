@@ -13,8 +13,8 @@ const DEFAULT_CONFIG = {
   protocol: "http:",
 };
 
-const CLI_TOKEN_HEADER = "x-9r-cli-token";
-const CLI_TOKEN_SALT = "9r-cli-auth";
+const CLI_TOKEN_HEADER = "x-styx-cli-token";
+const CLI_TOKEN_SALT = "styx-cli-auth";
 const APP_NAME = "styx-router";
 
 function getDataDir() {

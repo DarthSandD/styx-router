@@ -229,7 +229,7 @@ export async function claudeTlsFetch(url, options = {}, proxyUrl = "") {
   });
   const responseHeaders = new Headers();
   res.headers?.forEach?.((value, key) => responseHeaders.append(key, value));
-  if (proxyUrl) responseHeaders.set("x-9r-proxy-via", proxyKey(proxyUrl));
+  if (proxyUrl) responseHeaders.set("x-styx-proxy-via", proxyKey(proxyUrl));
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: responseHeaders });
 }
 

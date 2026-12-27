@@ -5,6 +5,7 @@ import { getStatusVariant as getConnectionStatusVariant } from "@/shared/utils/c
 import PropTypes from "prop-types";
 import { Card, Badge, Button, Modal, Select, Toggle, EditConnectionModal, ConfirmModal } from "@/shared/components";
 import WebLoginButton from "./WebLoginButton";
+import { validateProviderInBackground } from "@/lib/providerAddFlow";
 
 // ── CooldownTimer ──────────────────────────────────────────────
 function CooldownTimer({ until }) {
@@ -224,26 +225,14 @@ function AddApiKeyModal({ isOpen, provider, providerName, proxyPools, onSave, on
     if (!provider || !formData.apiKey) return;
     setSaving(true);
     try {
-      let isValid = false;
-      try {
-        setValidating(true); setValidationResult(null);
-        const res = await fetch("/api/providers/validate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ provider, apiKey: formData.apiKey }),
-        });
-        const data = await res.json();
-        isValid = !!data.valid;
-        setValidationResult(isValid ? "success" : "failed");
-      } catch { setValidationResult("failed"); }
-      finally { setValidating(false); }
-      await onSave({
+      const saved = await onSave({
         name: formData.name,
         apiKey: formData.apiKey,
         priority: formData.priority,
         proxyPoolId: formData.proxyPoolId === NONE ? null : formData.proxyPoolId,
-        testStatus: isValid ? "active" : "unknown",
+        testStatus: "unknown",
       });
+      validateProviderInBackground({ connectionId: saved?.id, provider, apiKey: formData.apiKey });
     } finally { setSaving(false); }
   };
 
@@ -390,7 +379,7 @@ export default function ConnectionsCard({ providerId, isOAuth, loginProviderId =
   const handleSaveApiKey = async (formData) => {
     try {
       const res = await fetch("/api/providers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: providerId, ...formData }) });
-      if (res.ok) { await fetch_(); setShowAddModal(false); }
+      if (res.ok) { const data = await res.json().catch(() => null); await fetch_(); setShowAddModal(false); return data?.connection; }
     } catch (e) { console.log("save apikey error:", e); }
   };
 

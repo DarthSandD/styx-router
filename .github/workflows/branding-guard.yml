@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 24
       - name: No upstream branding may reappear
-        run: node tools/rebrand/rebrand.mjs . router --audit
+        run: node scripts/check-branding.mjs

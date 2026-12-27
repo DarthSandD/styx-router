@@ -1,6 +1,6 @@
 {
   "name": "styx-router",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Styx Router web dashboard",
   "repository": {
     "type": "git",
@@ -24,7 +24,7 @@
     "cli:pack": "npm --prefix cli run pack:cli",
     "cli:publish": "npm --prefix cli run publish:cli",
     "test": "npm --prefix tests test",
-    "branding:audit": "node tools/rebrand/rebrand.mjs . router --audit"
+    "branding:audit": "node scripts/check-branding.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

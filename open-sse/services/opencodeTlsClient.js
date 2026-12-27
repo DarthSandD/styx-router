@@ -143,7 +143,7 @@ export async function opencodeTlsFetch(url, init = {}, { signal, timeoutMs = DEF
   // Transport-level proof, not selection-level: this is only set after the
   // session that actually holds the proxy tunnel returned a response. The
   // value never carries credentials (normalizeProxyKey strips them).
-  if (proxyUrl) headers["x-9r-proxy-via"] = session.__proxyKey || "wreq-js-proxy";
+  if (proxyUrl) headers["x-styx-proxy-via"] = session.__proxyKey || "wreq-js-proxy";
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 

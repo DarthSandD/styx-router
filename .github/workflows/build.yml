@@ -30,7 +30,7 @@ jobs:
       - name: Install test dependencies
         run: npm --prefix tests install --no-audit --no-fund --legacy-peer-deps
       - name: Branding audit
-        run: node tools/rebrand/rebrand.mjs . router --audit
+        run: node scripts/check-branding.mjs
       - name: Unit and translator tests
         working-directory: tests
         # Baseline failures documented in tests/BASELINE.md; everything else must pass.
