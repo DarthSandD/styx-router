@@ -56,6 +56,8 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
           PROMOTE_LATEST_INPUT: ${{ inputs.promote_latest && 'true' || 'false' }}
+          # Boolean only: the secret values themselves never enter the step.
+          DOCKERHUB_CONFIGURED: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
         run: |
           node <<'NODE'
           const fs = require("fs");
@@ -104,7 +106,11 @@ jobs:
           }
 
           const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-          const publishDockerHub = process.env.REPOSITORY === "DarthSandD/styx-router";
+          // Without Docker Hub credentials the login step fails and blocks
+          // the GHCR latest promotion behind it, so only attempt Docker Hub
+          // when both secrets are actually configured.
+          const publishDockerHub = process.env.REPOSITORY === "DarthSandD/styx-router"
+            && process.env.DOCKERHUB_CONFIGURED === "true";
           const ghcrImage = `ghcr.io/${process.env.REPOSITORY.toLowerCase()}`;
           const isPrerelease = version.includes("-");
           const promoteLatest = (process.env.EVENT_NAME === "push" && !isPrerelease)
@@ -120,6 +126,7 @@ jobs:
 
           console.log(`Validated ${tag} at ${commit}`);
           console.log(`latest promotion: ${promoteLatest ? "enabled" : "disabled"}`);
+          console.log(`Docker Hub publish: ${publishDockerHub ? "enabled" : "skipped (credentials not configured)"}`);
           NODE
 
   build:
