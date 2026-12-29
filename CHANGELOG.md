@@ -1,3 +1,8 @@
+# v0.3.2 (2026-12-30)
+
+## StyxRouter, one word
+- **Product name**: every user-visible surface now reads **StyxRouter** (no dash, one word) — dashboard, landing, CLI help/menus, tool cards, API messages, README and skill docs (PR #17). Internal identifiers unchanged for compatibility: npm package `styx-router`, config keys, and data dir `~/.styx-router`.
+
 # v0.3.1 (2026-12-28)
 
 ## Independence + zero-delay provider add
