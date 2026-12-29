@@ -1,6 +1,6 @@
-![Styx Router hero poster](images/styx-router-hero.webp)
+![StyxRouter hero poster](images/styx-router-hero.webp)
 
-<h1 align="center">Styx Router</h1>
+<h1 align="center">StyxRouter</h1>
 
 <p align="center">
   <strong>One local endpoint for your coding agents.</strong><br>
@@ -14,22 +14,22 @@
 
 <p align="center">
   <a href="#-quick-start">Quick start</a> •
-  <a href="#-why-styx-router">Why Styx Router</a> •
+  <a href="#-why-styx-router">Why StyxRouter</a> •
   <a href="#-how-it-works">How it works</a> •
   <a href="#-key-features">Features</a> •
   <a href="#%EF%B8%8F-setup-guide">Setup</a> •
   <a href="#-license">License</a>
 </p>
 
-> Styx Router is a Darren Labs fork of an MIT-licensed upstream router, restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). See [FORK.md](FORK.md) for attribution and fork notes.
+> StyxRouter is a Darren Labs fork of an MIT-licensed upstream router, restyled in the DarrenCode identity (cyan `#5EE7FF`, violet `#A78BFA`). See [FORK.md](FORK.md) for attribution and fork notes.
 
-![Styx Router dashboard: the Endpoint page with the local API endpoint, tunnel and Tailscale controls, and API keys](images/styx-router.png)
+![StyxRouter dashboard: the Endpoint page with the local API endpoint, tunnel and Tailscale controls, and API keys](images/styx-router.png)
 
-## Why Styx Router?
+## Why StyxRouter?
 
 Coding agents burn tokens fast, mostly on tool output like git diffs and file listings, and a subscription quota that expires unused each month is money gone. Rate limits stop you mid-task, and switching providers by hand gets old.
 
-Styx Router sits between your CLI tools and the providers: one local endpoint that compresses tool output before it reaches the model (RTK, 20-40% fewer tokens), tracks what each subscription has left so nothing expires unused, and falls back from subscription to cheap to free when a quota runs out, without stopping your session. It works with Claude Code, Codex, Cursor, Cline, and any CLI tool, and it can round-robin between accounts on the same provider.
+StyxRouter sits between your CLI tools and the providers: one local endpoint that compresses tool output before it reaches the model (RTK, 20-40% fewer tokens), tracks what each subscription has left so nothing expires unused, and falls back from subscription to cheap to free when a quota runs out, without stopping your session. It works with Claude Code, Codex, Cursor, Cline, and any CLI tool, and it can round-robin between accounts on the same provider.
 
 ## How it works
 
@@ -37,7 +37,7 @@ Styx Router sits between your CLI tools and the providers: one local endpoint th
 Your CLI tool (Claude Code, Codex, OpenClaw, Cursor, Cline...)
   |  http://localhost:20128/v1
   v
-Styx Router (smart router)
+StyxRouter (smart router)
   - RTK Token Saver (cut tool_result tokens)
   - Format translation (OpenAI <-> Claude)
   - Quota tracking
@@ -64,7 +64,7 @@ npm install
 PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 ```
 
-Install the published CLI with `npm install -g styx-router`, then run `styx-router`. To route Claude Code through a running Styx Router, use `npx -y styx-router setup claude-code`.
+Install the published CLI with `npm install -g styx-router`, then run `styx-router`. To route Claude Code through a running StyxRouter, use `npx -y styx-router setup claude-code`.
 
 Dashboard opens at `http://localhost:20128`.
 
@@ -129,13 +129,13 @@ Issues and pull requests are welcome. If you add a provider or a routing rule, k
 
 ## Support
 
-Styx Router is maintained by Darren Labs. Use [GitHub Issues](https://github.com/DarthSandD/styx-router/issues) for bugs and feature requests. For Darren Labs projects and contact routes, see [darrenlabs.pages.dev](https://darrenlabs.pages.dev/).
+StyxRouter is maintained by Darren Labs. Use [GitHub Issues](https://github.com/DarthSandD/styx-router/issues) for bugs and feature requests. For Darren Labs projects and contact routes, see [darrenlabs.pages.dev](https://darrenlabs.pages.dev/).
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
 
-Styx Router is a fork, used under its MIT licence. The Darren Labs changes are the new identity, the dashboard restyle, and the routing defaults for DarrenCode. Upstream work belongs to its authors; see [FORK.md](FORK.md) and [LICENSE](LICENSE).
+StyxRouter is a fork, used under its MIT licence. The Darren Labs changes are the new identity, the dashboard restyle, and the routing defaults for DarrenCode. Upstream work belongs to its authors; see [FORK.md](FORK.md) and [LICENSE](LICENSE).
 
 ---
 

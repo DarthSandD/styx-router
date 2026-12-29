@@ -1,9 +1,9 @@
 ---
 name: styx-router-tts
-description: Text-to-speech via Styx Router /v1/audio/speech using OpenAI / ElevenLabs / Deepgram / Edge TTS / Google TTS / Hyperbolic / Inworld voices. Use when the user wants to convert text to speech, generate audio, voiceover, narrate, or read text aloud.
+description: Text-to-speech via StyxRouter /v1/audio/speech using OpenAI / ElevenLabs / Deepgram / Edge TTS / Google TTS / Hyperbolic / Inworld voices. Use when the user wants to convert text to speech, generate audio, voiceover, narrate, or read text aloud.
 ---
 
-# Styx Router — Text-to-Speech
+# StyxRouter — Text-to-Speech
 
 Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 

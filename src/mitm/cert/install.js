@@ -27,7 +27,7 @@ function getLinuxCertConfig() {
   // Fallback to Debian default if none exist
   return LINUX_CERT_PATHS[0];
 }
-const ROOT_CA_CN = "Styx Router MITM Root CA";
+const ROOT_CA_CN = "StyxRouter MITM Root CA";
 
 // Get SHA1 fingerprint from cert file using Node.js crypto
 function getCertFingerprint(certPath) {
@@ -181,7 +181,7 @@ function checkCertInstalledLinux() {
 }
 
 async function updateNssDatabases(certPath, action = 'add') {
-  const certName = "Styx Router MITM Root CA";
+  const certName = "StyxRouter MITM Root CA";
   
   const script = `
     if ! command -v certutil &> /dev/null; then

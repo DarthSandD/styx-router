@@ -48,11 +48,11 @@ export default function FlowAnimation() {
 
   return (
     <div className="mt-16 w-full max-w-4xl relative h-[360px] hidden md:flex items-center justify-center animate-[float_6s_ease-in-out_infinite]">
-      {/* Styx Router Hub - Center */}
+      {/* StyxRouter Hub - Center */}
       <div className="relative z-20 w-32 h-32 rounded-full bg-[#262626] border-2 border-[#5EE7FF] shadow-[var(--shadow-soft)] flex flex-col items-center justify-center gap-1 group cursor-pointer hover:scale-105 transition-transform duration-500">
-        <img src="/styx-router.svg" alt="Styx Router" className="size-16 rounded-full object-cover" />
+        <img src="/styx-router.svg" alt="StyxRouter" className="size-16 rounded-full object-cover" />
         <span className="text-xs font-bold text-white tracking-widest uppercase">
-          Styx Router
+          StyxRouter
         </span>
         <div className="absolute inset-0 rounded-full border border-[#5EE7FF]/30 animate-ping opacity-20"></div>
       </div>

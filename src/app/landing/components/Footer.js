@@ -8,8 +8,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <img src="/styx-router.svg" alt="Styx Router" className="size-6 rounded object-cover" />
-              <h3 className="text-white text-lg font-bold">Styx Router</h3>
+              <img src="/styx-router.svg" alt="StyxRouter" className="size-6 rounded object-cover" />
+              <h3 className="text-white text-lg font-bold">StyxRouter</h3>
             </div>
             <p className="text-white/50 text-sm max-w-xs mb-6">
               The unified endpoint for AI generation. Connect, route, and manage your AI providers with ease.
@@ -46,7 +46,7 @@ export default function Footer() {
         
         {/* Bottom */}
         <div className="border-t border-[#3a3a3a] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-600 text-sm">© 2025 Styx Router. All rights reserved.</p>
+          <p className="text-gray-600 text-sm">© 2025 StyxRouter. All rights reserved.</p>
           <div className="flex gap-6">
             <a className="text-gray-600 hover:text-white text-sm transition-colors" href="https://github.com/DarthSandD/styx-router" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a className="text-gray-600 hover:text-white text-sm transition-colors" href="https://www.npmjs.com/package/styx-router" target="_blank" rel="noopener noreferrer">NPM</a>

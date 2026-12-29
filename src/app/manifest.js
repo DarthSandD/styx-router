@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: 'Styx Router - AI Infrastructure Management',
-    short_name: 'Styx Router',
+    name: 'StyxRouter - AI Infrastructure Management',
+    short_name: 'StyxRouter',
     description: 'One endpoint for all your AI providers. Manage keys, monitor usage, and scale effortlessly.',
     start_url: '/',
     display: 'standalone',

@@ -74,7 +74,7 @@ async function startTerminalUI(port) {
 
   // Main menu
   await showMenuWithBack({
-    title: "📡 Styx Router Terminal UI",
+    title: "📡 StyxRouter Terminal UI",
     breadcrumb: basePath,
     headerContent: () => getHeader(port),
     items: [

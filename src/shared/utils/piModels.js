@@ -110,7 +110,7 @@ export const thinkingLevelMapFromLevels = (levels) =>
  * Capabilities a model starts with when it is added to the card.
  *
  * `info` is one entry's `caps` from /api/models ({ vision, reasoning,
- * contextWindow, maxOutput }) plus `thinking_levels`, the set Styx Router resolves for
+ * contextWindow, maxOutput }) plus `thinking_levels`, the set StyxRouter resolves for
  * the model, so a vision or reasoning model arrives configured instead of
  * defaulting to text-only, 200k, 64k, no thinking.
  */

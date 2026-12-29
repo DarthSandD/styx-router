@@ -281,7 +281,7 @@ export async function DELETE(request) {
 
     return NextResponse.json({
       success: true,
-      message: modelToRemove ? `Model "${modelToRemove}" removed` : "Styx Router settings removed from OpenCode",
+      message: modelToRemove ? `Model "${modelToRemove}" removed` : "StyxRouter settings removed from OpenCode",
     });
   } catch (error) {
     console.log("Error resetting opencode settings:", error);

@@ -5,7 +5,7 @@ export default function HowItWorks() {
     <section className="py-24 border-y border-[#3a3a3a] bg-[#262626]/30" id="how-it-works">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">How Styx Router Works</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">How StyxRouter Works</h2>
           <p className="text-white/60 max-w-xl text-lg">
             Data flows seamlessly from your application through our intelligent routing layer to the best provider for the job.
           </p>
@@ -34,7 +34,7 @@ export default function HowItWorks() {
               <span className="material-symbols-outlined text-4xl text-[#5EE7FF] animate-pulse">hub</span>
             </div>
             <div>
-              <h3 className="text-xl font-bold mb-2 text-[#5EE7FF]">2. Styx Router Hub</h3>
+              <h3 className="text-xl font-bold mb-2 text-[#5EE7FF]">2. StyxRouter Hub</h3>
               <p className="text-sm text-white/60">
                 Our engine analyzes the prompt, checks provider health, and routes for lowest latency or cost.
               </p>
