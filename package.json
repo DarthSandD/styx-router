@@ -1,7 +1,7 @@
 {
   "name": "styx-router",
-  "version": "0.3.1",
-  "description": "Styx Router web dashboard",
+  "version": "0.3.2",
+  "description": "StyxRouter web dashboard",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DarthSandD/styx-router.git"
