@@ -57,7 +57,7 @@ function checkForUpdate({ name, currentVersion, skip = false, timeoutMs = 3000, 
 }
 
 function formatUpdateNotice(currentVersion, latestVersion, installCmd) {
-  return `\n⬆  Styx Router v${latestVersion} is available (current: v${currentVersion})\n   Update: ${installCmd}\n`;
+  return `\n⬆  StyxRouter v${latestVersion} is available (current: v${currentVersion})\n   Update: ${installCmd}\n`;
 }
 
 // Periodic re-check for long-running tray/headless processes. Notifies once

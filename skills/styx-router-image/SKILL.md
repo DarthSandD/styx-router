@@ -1,9 +1,9 @@
 ---
 name: styx-router-image
-description: Generate images via Styx Router /v1/images/generations using OpenAI / Gemini Imagen / DALL-E / FLUX / MiniMax / SDWebUI / ComfyUI / Codex models. Use when the user wants to create, generate, draw, or render an image, picture, or text-to-image (txt2img).
+description: Generate images via StyxRouter /v1/images/generations using OpenAI / Gemini Imagen / DALL-E / FLUX / MiniMax / SDWebUI / ComfyUI / Codex models. Use when the user wants to create, generate, draw, or render an image, picture, or text-to-image (txt2img).
 ---
 
-# Styx Router — Image Generation
+# StyxRouter — Image Generation
 
 Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 

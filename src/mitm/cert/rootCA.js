@@ -53,8 +53,8 @@ function generateRootCA() {
   cert.validity.notAfter.setFullYear(cert.validity.notBefore.getFullYear() + 10);
 
   const attrs = [
-    { name: "commonName", value: "Styx Router MITM Root CA" },
-    { name: "organizationName", value: "Styx Router" },
+    { name: "commonName", value: "StyxRouter MITM Root CA" },
+    { name: "organizationName", value: "StyxRouter" },
     { name: "countryName", value: "US" }
   ];
 

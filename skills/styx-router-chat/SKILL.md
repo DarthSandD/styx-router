@@ -1,9 +1,9 @@
 ---
 name: styx-router-chat
-description: Chat / code generation via Styx Router using OpenAI /v1/chat/completions or Anthropic /v1/messages format with streaming + auto-fallback combos. Use when the user wants to ask an LLM, generate code, summarize text, or run prompts through Styx Router.
+description: Chat / code generation via StyxRouter using OpenAI /v1/chat/completions or Anthropic /v1/messages format with streaming + auto-fallback combos. Use when the user wants to ask an LLM, generate code, summarize text, or run prompts through StyxRouter.
 ---
 
-# Styx Router — Chat
+# StyxRouter — Chat
 
 Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 

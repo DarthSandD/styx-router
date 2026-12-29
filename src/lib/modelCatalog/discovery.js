@@ -257,7 +257,7 @@ const PROVIDER_MODELS_CONFIG = {
     parseResponse: (data) => data.data || [],
   },
   // OAuth (sk-ant-oat) token: Bearer + oauth beta header. Live list lets new
-  // Claude models show up without waiting for a Styx Router release.
+  // Claude models show up without waiting for a StyxRouter release.
   claude: {
     url: "https://api.anthropic.com/v1/models?limit=1000",
     method: "GET",

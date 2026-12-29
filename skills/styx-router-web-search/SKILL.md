@@ -1,9 +1,9 @@
 ---
 name: styx-router-web-search
-description: Web and X search via Styx Router /v1/search using Tavily / Exa / Brave / Serper / SearXNG / Google PSE / Linkup / SearchAPI / You.com / Perplexity / Jina / Xquik. Use when the user wants to search the web, find articles, or search public X posts.
+description: Web and X search via StyxRouter /v1/search using Tavily / Exa / Brave / Serper / SearXNG / Google PSE / Linkup / SearchAPI / You.com / Perplexity / Jina / Xquik. Use when the user wants to search the web, find articles, or search public X posts.
 ---
 
-# Styx Router — Web Search
+# StyxRouter — Web Search
 
 Requires `STYX_ROUTER_URL` (and `STYX_ROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/skills/styx-router/SKILL.md for setup.
 
@@ -35,7 +35,7 @@ IDs end in `/search` (e.g. `tavily/search`). Combos (`owned_by:"combo"`) chain p
 curl -X POST $STYX_ROUTER_URL/v1/search \
   -H "Authorization: Bearer $STYX_ROUTER_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"tavily","query":"Styx Router open source","max_results":5}'
+  -d '{"model":"tavily","query":"StyxRouter open source","max_results":5}'
 ```
 
 JS:
@@ -58,7 +58,7 @@ curl -X POST $STYX_ROUTER_URL/v1/search \
   -d '{"model":"xquik","query":"from:github release","max_results":10,"provider_options":{"queryType":"Latest"}}'
 ```
 
-Add the Xquik API key in Styx Router's provider settings. Xquik charges 1 credit per returned post. Continue a search by passing `pagination.next_cursor` as `provider_options.cursor`.
+Add the Xquik API key in StyxRouter's provider settings. Xquik charges 1 credit per returned post. Continue a search by passing `pagination.next_cursor` as `provider_options.cursor`.
 
 Xquik responses include provider pagination and credit usage:
 
@@ -74,7 +74,7 @@ Xquik responses include provider pagination and credit usage:
 ```json
 {
   "provider": "tavily",
-  "query": "Styx Router open source",
+  "query": "StyxRouter open source",
   "results": [
     {
       "title": "...", "url": "https://...", "display_url": "github.com/...",

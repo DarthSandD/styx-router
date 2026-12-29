@@ -174,7 +174,7 @@ export default function DashboardLayout({ children }) {
         <Header onMenuClick={() => setSidebarOpen(true)} />
         {!online && (
           <div role="status" className="mx-2 mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
-            You are offline. Showing your local Styx Router data; provider calls will fail until connection returns. Nothing is deleted.
+            You are offline. Showing your local StyxRouter data; provider calls will fail until connection returns. Nothing is deleted.
           </div>
         )}
         <div className={`lg-scroll-region flex-1 overflow-x-hidden overflow-y-auto custom-scrollbar ${pathname === "/dashboard/basic-chat" ? "" : "px-2 pb-8 pt-4 lg:px-4 lg:pt-5"} ${pathname === "/dashboard/basic-chat" ? "flex flex-col overflow-hidden" : ""}`}>

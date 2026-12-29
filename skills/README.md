@@ -1,6 +1,6 @@
-# Styx Router — Agent Skills
+# StyxRouter — Agent Skills
 
-Drop-in skills for any AI agent (Claude, Cursor, ChatGPT, custom SDK). Just **copy a link** below and paste it to your AI — it will fetch the skill and use Styx Router for you.
+Drop-in skills for any AI agent (Claude, Cursor, ChatGPT, custom SDK). Just **copy a link** below and paste it to your AI — it will fetch the skill and use StyxRouter for you.
 
 > Tip: start with the **styx-router** entry skill — it covers setup and links to all capability skills.
 

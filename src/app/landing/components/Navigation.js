@@ -16,8 +16,8 @@ export default function Navigation() {
           onClick={() => router.push("/")}
           aria-label="Navigate to home"
         >
-          <img src="/styx-router.svg" alt="Styx Router" className="size-8 rounded-lg object-cover" />
-          <h2 className="text-white text-xl font-bold tracking-tight">Styx Router</h2>
+          <img src="/styx-router.svg" alt="StyxRouter" className="size-8 rounded-lg object-cover" />
+          <h2 className="text-white text-xl font-bold tracking-tight">StyxRouter</h2>
         </button>
 
         {/* Desktop menu */}

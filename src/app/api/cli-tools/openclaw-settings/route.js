@@ -285,7 +285,7 @@ export async function DELETE() {
 
     return NextResponse.json({
       success: true,
-      message: "Styx Router settings removed successfully",
+      message: "StyxRouter settings removed successfully",
     });
   } catch (error) {
     console.log("Error resetting openclaw settings:", error);

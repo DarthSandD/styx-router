@@ -47,14 +47,14 @@ export default function DonateModal({ isOpen, onClose }) {
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Support Styx Router"
+        aria-label="Support StyxRouter"
         tabIndex={-1}
         className="relative w-full lg-glass-strong rounded-[28px] lg-materialize max-w-3xl flex flex-col max-h-[85vh]"
       >
         <div className="flex items-center justify-between p-3 border-b border-border">
           <h2 className="text-lg font-semibold text-text-main flex items-center gap-2">
             <span className="material-symbols-outlined text-pink-500">volunteer_activism</span>
-            {data?.title || "Support Styx Router"}
+            {data?.title || "Support StyxRouter"}
           </h2>
           <button
             type="button"
@@ -78,7 +78,7 @@ export default function DonateModal({ isOpen, onClose }) {
           )}
           {!loading && !error && !data && (
             <p className="text-text-muted text-sm mb-6 text-center">
-              Styx Router is free and open source. Support the project on GitHub —{" "}
+              StyxRouter is free and open source. Support the project on GitHub —{" "}
               <a
                 href="https://github.com/DarthSandD/styx-router"
                 target="_blank"

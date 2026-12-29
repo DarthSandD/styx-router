@@ -180,7 +180,7 @@ function assertDeepSeekPowFiles(cliAppDir) {
 }
 
 function buildCliPackage() {
-  console.log("📦 Building Styx Router CLI package with Next.js...\n");
+  console.log("📦 Building StyxRouter CLI package with Next.js...\n");
 
   fs.mkdirSync(buildHomeDir, { recursive: true });
   fs.mkdirSync(path.join(buildHomeDir, "AppData", "Roaming"), { recursive: true });

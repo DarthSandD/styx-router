@@ -1,4 +1,4 @@
-# Styx Router - FREE AI Router & Token Saver
+# StyxRouter - FREE AI Router & Token Saver
 
 **Never stop coding. Save 20-40% tokens with RTK + auto-fallback to FREE & cheap AI models.**
 
@@ -14,7 +14,7 @@
 
 ---
 
-## 🤔 Why Styx Router?
+## 🤔 Why StyxRouter?
 
 **Stop wasting money, tokens and hitting limits:**
 
@@ -23,7 +23,7 @@
 - ❌ Tool outputs (git diff, grep, ls...) burn tokens fast
 - ❌ Expensive APIs ($20-50/month per provider)
 
-**Styx Router solves this:**
+**StyxRouter solves this:**
 
 - ✅ **RTK Token Saver** - Auto-compress tool_result, save 20-40% tokens
 - ✅ **Maximize subscriptions** - Track quota, use every bit before reset
@@ -94,9 +94,9 @@ styx-router --help             # Show all options
 
 ---
 
-## 🔌 Connect to a Remote Styx Router
+## 🔌 Connect to a Remote StyxRouter
 
-Already running Styx Router on another machine (e.g. a team server on your LAN)? Point this machine's CLI tools at it — no local server is started:
+Already running StyxRouter on another machine (e.g. a team server on your LAN)? Point this machine's CLI tools at it — no local server is started:
 
 ```bash
 npx styx-router connect http://<server-host>:20128                       # pick tools interactively

@@ -129,7 +129,7 @@ export default function Sidebar({ onClose }) {
         {/* Logo */}
         <div className="px-5 py-3 flex flex-col gap-2">
           <Link href="/dashboard" className="flex items-center gap-3">
-            <img src="/styx-router.svg" alt="Styx Router" className="size-9 rounded-[12px] object-cover shadow-[var(--shadow-warm)]" />
+            <img src="/styx-router.svg" alt="StyxRouter" className="size-9 rounded-[12px] object-cover shadow-[var(--shadow-warm)]" />
             <div className="flex flex-col">
               <h1 className="text-lg font-semibold tracking-tight text-text-main">
                 {APP_CONFIG.name}
@@ -340,7 +340,7 @@ export default function Sidebar({ onClose }) {
         isOpen={showUpdateModal}
         onClose={() => setShowUpdateModal(false)}
         onConfirm={handleUpdate}
-        title="Update Styx Router"
+        title="Update StyxRouter"
         message={`Show install command for v${updateInfo?.latestVersion || ""}? You can copy it and shutdown to install manually.`}
         confirmText="Show Command"
         cancelText="Cancel"
@@ -397,7 +397,7 @@ function ManualUpdatePanel({ latestVersion, installCmd, copied, onCopyAndShutdow
           <span aria-hidden="true" className="material-symbols-outlined text-[24px]">content_copy</span>
         </div>
         <div>
-          <h2 className="text-lg font-semibold">Update Styx Router{latestVersion ? ` to v${latestVersion}` : ""}</h2>
+          <h2 className="text-lg font-semibold">Update StyxRouter{latestVersion ? ` to v${latestVersion}` : ""}</h2>
           <p className="text-xs text-text-muted">
             {isDisconnected
               ? "Server stopped. Paste the command into a terminal to install."

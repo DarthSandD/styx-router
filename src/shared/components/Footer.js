@@ -29,7 +29,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
-              <img src="/styx-router.svg" alt="Styx Router" className="size-6 rounded object-cover" />
+              <img src="/styx-router.svg" alt="StyxRouter" className="size-6 rounded object-cover" />
               <span className="text-xl font-bold text-text-main">
                 {APP_CONFIG.name}
               </span>
