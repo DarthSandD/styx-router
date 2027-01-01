@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { randomUUID } from "node:crypto";
 import initSqlJs from "sql.js";
 import { PRAGMA_SQL } from "../schema.js";
 
@@ -33,16 +34,25 @@ export async function createSqlJsAdapter(filePath) {
   let saveTimer = null;
   const SAVE_DEBOUNCE_MS = 100;
 
-  function persist() {
-    const data = Buffer.from(db.export());
-    const tmp = `${filePath}.tmp-${process.pid}`;
-    const fd = fs.openSync(tmp, "w", 0o600);
-    try { fs.writeSync(fd, data); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
-    if (fs.existsSync(filePath) && fs.statSync(filePath).size > 0) {
-      try { fs.copyFileSync(filePath, `${filePath}.bak`); } catch {}
+  function persist(flush = false) {
+    const data = db.export();
+    const tempPath = `${filePath}.${randomUUID()}.tmp`;
+    // Replace the snapshot only after the entire new database has been written.
+    try {
+      fs.writeFileSync(tempPath, data, { flag: "wx", mode: 0o600, flush });
+      if (fs.existsSync(filePath) && fs.statSync(filePath).size > 0) {
+        try { fs.copyFileSync(filePath, `${filePath}.bak`); } catch {}
+      }
+      fs.renameSync(tempPath, filePath);
+      dirty = false;
+    } catch (error) {
+      if (error.code !== "EEXIST") fs.rmSync(tempPath, { force: true });
+      throw error;
     }
-    fs.renameSync(tmp, filePath);
-    dirty = false;
+  }
+
+  function flushSync() {
+    if (dirty) persist(true);
   }
 
   function scheduleSave() {
@@ -129,5 +139,5 @@ export async function createSqlJsAdapter(filePath) {
   process.on("SIGINT", flush);
   process.on("SIGTERM", flush);
 
-  return { driver: "sql.js", run, get, all, exec, transaction, close, raw: db };
+  return { driver: "sql.js", run, get, all, exec, transaction, flushSync, close, raw: db };
 }

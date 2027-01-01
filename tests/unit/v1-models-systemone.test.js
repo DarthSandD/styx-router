@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => ({
   getProviderConnections: vi.fn(),
@@ -13,8 +13,15 @@ vi.mock("@/lib/disabledModelsDb", () => ({
 }));
 
 const { buildModelsList } = await import("../../src/app/api/v1/models/route.js");
+const { resetOpencodeModelsCache } = await import("../../src/app/api/providers/suggested-models/filters.js");
 
 describe("/v1/models systemone kind", () => {
+  beforeEach(() => {
+    // Live-catalog cache is module-level; without a reset the first test's
+    // fetch (or its error TTL) leaks into the second and fetch is never called.
+    resetOpencodeModelsCache();
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, json: async () => ({}) })));
+  });
   it("hides decision-only models from the LLM list", async () => {
     db.getProviderConnections.mockResolvedValue([{
       id: 1,

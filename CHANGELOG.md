@@ -1,3 +1,13 @@
+# v0.3.3 (2027-01-01)
+
+## Upstream sync
+- Sync upstream v0.6.13 into StyxRouter (45 commits since v0.6.5), keeping StyxRouter branding, favicon, update notice, one-shot Claude Code setup, and our own version. Upstream branding and release files skipped.
+- **CLI Tools** adds setup and restore for Mistral Vibe, Aider, Goose, Cursor Agent CLI and Zed; DeepSeek Harness Web and Headless; Antigravity Desktop custom models. Selected API keys are applied and saved selections restored; Codex subagents inherit the main model unless a distinct one is chosen.
+- **Providers**: Upstage Solar chat, Voyage 4 embeddings, Deepgram Flux batch speech; OpenCode Free aligned with OpenCode 2.7.0; Kimi K3.2 Flash and Qwen4-35B-A3B image input recognized; Ollama and Vercel AI Gateway reply handling fixed.
+- **Security**: dashboard session, OIDC, sign-in and gateway hardening; constant-time CLI token check; framework control headers stripped before Next.js. The 7-day local dashboard session and legacy CLI-token/data-dir compatibility are kept.
+- **Removed** upstream: GitLab Duo and Devin CLI integrations; Stability AI retired image endpoints are no longer called.
+- **Persian** translations and RTL support improved from sign-in.
+
 # v0.3.2 (2026-12-30)
 
 ## StyxRouter, one word
