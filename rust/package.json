@@ -1,0 +1,7 @@
+{
+  "name": "styx-router-rust-dev",
+  "private": true,
+  "scripts": {
+    "dev": "node tools/dev.mjs"
+  }
+}
