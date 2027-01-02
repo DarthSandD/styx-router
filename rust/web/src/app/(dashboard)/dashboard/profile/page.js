@@ -669,7 +669,7 @@ export default function ProfilePage() {
     setDbStatus({ type: "", message: "" });
     try {
       const res = await fetch("/api/settings/database", {
-        headers: { "x-9r-password": password },
+        headers: { "x-styx-password": password },
         redirect: "error",
       });
       if (res.status === 401) {
