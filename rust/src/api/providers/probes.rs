@@ -403,7 +403,7 @@ pub(super) async fn free_connection(pool: &SqlitePool, row: &Value) -> Result<()
             .header("anthropic-beta", "oauth-2025-04-20")
             .header("anthropic-version", "2023-06-01")
             .header("user-agent", "claude-cli/2.1.337 (external, cli)"),
-        "github" => http.get(url).header("user-agent", "9Router"),
+        "github" => http.get(url).header("user-agent", "StyxRouter"),
         "kimchi" => {
             let status = http.get(url)
                 .header("user-agent", "kimchi/0.1.40")
@@ -489,10 +489,10 @@ pub(super) async fn free_connection(pool: &SqlitePool, row: &Value) -> Result<()
             http.get(url)
                 .header("http-referer", "https://cline.bot")
                 .header("x-title", "Cline")
-                .header("user-agent", format!("9Router/{version}"))
+                .header("user-agent", format!("StyxRouter/{version}"))
                 .header("x-platform", platform)
                 .header("x-platform-version", "unknown")
-                .header("x-client-type", "9router")
+                .header("x-client-type", "styx-router")
                 .header("x-client-version", version)
                 .header("x-core-version", version)
                 .header("x-is-multiroot", "false")

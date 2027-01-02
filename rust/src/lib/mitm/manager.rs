@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU32, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::Duration;
 
-const ENCRYPT_SALT: &str = "9router-mitm-pwd";
+const ENCRYPT_SALT: &str = "styx-router-mitm-pwd";
 const DEFAULT_ROUTER_BASE: &str = "http://localhost:20128";
 const MITM_PORT: u16 = 443;
 
@@ -1097,7 +1097,7 @@ pub async fn auto_start(pool: SqlitePool) {
     .await
     .ok()
     .flatten();
-    let key = key.unwrap_or_else(|| "sk_9router".to_owned());
+    let key = key.unwrap_or_else(|| "sk_styx-router".to_owned());
     let _ = writeln_log("MITM was enabled, auto-starting...");
     match start_server(&pool, &key, &password, false).await {
         Ok(_) => {

@@ -27,7 +27,7 @@ mod toml_settings;
 const CODEX_PROFILES: &str = "codex-profiles";
 static WRITE: Mutex<()> = Mutex::new(());
 const FAILED: &str = "Failed to save configuration";
-const COWORK_UNMANAGED: &str = "Cannot remove MCP server not managed by 9Router";
+const COWORK_UNMANAGED: &str = "Cannot remove MCP server not managed by StyxRouter";
 const CONFIG: &str = "configPath";
 const SETTINGS: &str = "settingsPath";
 
@@ -201,7 +201,7 @@ fn saved_key(home: &Path, id: &str, profile: &str) -> Option<(String, String)> {
         "copilot" => {
             let path = home_relative(home, &super::copilot_path(home)).ok()?;
             let (_, list) = load(home, &path).ok()?;
-            let mut entries = list.as_array()?.iter().filter(|e| e["name"] == "9Router");
+            let mut entries = list.as_array()?.iter().filter(|e| e["name"] == "StyxRouter");
             let entry = entries.next()?;
             let models = entry["models"].as_array()?;
             let first = &models.first()?["url"];
@@ -213,7 +213,7 @@ fn saved_key(home: &Path, id: &str, profile: &str) -> Option<(String, String)> {
         "omp" => {
             let bytes = store::load(home, tool()?.markers[1]).ok()??;
             let doc = crate::cli::show::parse_omp(std::str::from_utf8(&bytes).ok()?).ok()?;
-            let p = &doc["providers"]["9router"];
+            let p = &doc["providers"]["styx-router"];
             pair(&p["baseUrl"], &p["apiKey"])
         }
         "deepseek-tui" | "grok-build" | "jcode" | "codewhale" | "forge" => {
@@ -223,9 +223,9 @@ fn saved_key(home: &Path, id: &str, profile: &str) -> Option<(String, String)> {
             let doc: Value = toml::from_str(text).ok()?;
             let section = match id {
                 "deepseek-tui" => &doc["providers"]["openai"],
-                "grok-build" => &doc["model"]["9router"],
+                "grok-build" => &doc["model"]["styx-router"],
                 "jcode" => {
-                    let p = &doc["providers"]["9router"];
+                    let p = &doc["providers"]["styx-router"];
                     return Some((string(&p["base_url"])?.to_owned(), toml_settings::saved_key(home, text, p)?));
                 }
                 _ => &doc["openai"],
@@ -234,7 +234,7 @@ fn saved_key(home: &Path, id: &str, profile: &str) -> Option<(String, String)> {
         }
         _ => {
             let doc = super::tool_config(tool()?, home).ok()??;
-            let p = &doc["providers"]["9router"];
+            let p = &doc["providers"]["styx-router"];
             match id {
                 "cline" => {
                     if doc["actModeApiProvider"] != "openai" || doc["planModeApiProvider"] != "openai" { return None; }
@@ -249,7 +249,7 @@ fn saved_key(home: &Path, id: &str, profile: &str) -> Option<(String, String)> {
                 }
                 "claude" => pair(&doc["env"]["ANTHROPIC_BASE_URL"], &doc["env"]["ANTHROPIC_AUTH_TOKEN"]),
                 "opencode" => {
-                    let opts = &doc["provider"]["9router"]["options"];
+                    let opts = &doc["provider"]["styx-router"]["options"];
                     pair(&opts["baseURL"], &opts["apiKey"])
                 }
                 "droid" => {
@@ -259,7 +259,7 @@ fn saved_key(home: &Path, id: &str, profile: &str) -> Option<(String, String)> {
                     pair(&first["baseUrl"], &first["apiKey"])
                 }
                 "openclaw" => {
-                    let p = &doc["models"]["providers"]["9router"];
+                    let p = &doc["models"]["providers"]["styx-router"];
                     pair(&p["baseUrl"], &p["apiKey"])
                 }
                 "pi" => pair(&p["baseUrl"], &p["apiKey"]),
@@ -288,7 +288,7 @@ pub(super) async fn selection_status(id: &'static str, mut data: Value, pool: &S
     }).await.map_err(|_| fail())?;
     data["configuredKey"] = Value::Null;
     if let Some((base, secret)) = saved
-        && !matches!(secret.as_str(), "sk_9router" | "your_api_key" | "")
+        && !matches!(secret.as_str(), "sk_styx-router" | "your_api_key" | "")
     {
         let reference = managed::known_key(pool, &secret).await.map_err(|_| fail())?;
         let endpoint = key_endpoint(&base);
@@ -404,7 +404,7 @@ async fn apply(id: &'static str, request: Request, pool: SqlitePool) -> Reply {
             saved_key(&home, id, &name)
         }).await.map_err(|_| error(id, FAILED))?.ok_or_else(conflict)?;
         if key_endpoint(&base).ok_or_else(conflict)? != key_endpoint(target).ok_or_else(conflict)?
-            || matches!(secret.as_str(), "sk_9router" | "your_api_key" | "")
+            || matches!(secret.as_str(), "sk_styx-router" | "your_api_key" | "")
             || managed::known_key(&pool, &secret).await.map_err(|_| error(id, FAILED))?.is_some()
         {
             return Err(conflict());
@@ -461,7 +461,7 @@ async fn apply(id: &'static str, request: Request, pool: SqlitePool) -> Reply {
                 | "grok-build"
                 | "codewhale"
                 | "forge"
-        ) && string(&b["apiKey"]).is_none_or(|v| v.trim() == "sk_9router")
+        ) && string(&b["apiKey"]).is_none_or(|v| v.trim() == "sk_styx-router")
         {
             // BoundPort alone cannot prove which loopback address serves this gateway.
             return Err(error(id, "An explicit apiKey is required"));
@@ -577,7 +577,7 @@ fn commit_openclaw(home: &Path, changes: Vec<Change>) -> formats::Result<()> {
     let mut batch = Vec::new();
     for change in changes {
         if let Some(original) = &change.before {
-            let path = format!("{}.9router.bak", change.path);
+            let path = format!("{}.styx-router.bak", change.path);
             let before = store::load(home, &path).map_err(|_| FAILED)?;
             batch.push(Change { path, before, after: Some(original.clone()) });
         }
@@ -841,7 +841,7 @@ fn cowork(home: &Path, b: &Value, reset: bool) -> formats::Result<Value> {
     let path = format!("{dest}/{id}.json");
     let (before, mut doc) = load(home, &path)?;
 
-    let backup_path = format!("{path}.9router.bak");
+    let backup_path = format!("{path}.styx-router.bak");
     let (backup, mut original) = load(home, &backup_path)?;
     let mut changes = Vec::new();
     if before.is_none() && source != library && !reset {
@@ -1015,9 +1015,9 @@ fn cowork(home: &Path, b: &Value, reset: bool) -> formats::Result<Value> {
 }
 
 const OPENAI: &str = "providers.openai";
-const UNSET: &str = "__9router_unset__";
-const ROUTED: &str = "Routed via 9Router gateway";
-const DEEP_MARK: &str = "# 9router-managed-openai";
+const UNSET: &str = "__styx-router_unset__";
+const ROUTED: &str = "Routed via StyxRouter gateway";
+const DEEP_MARK: &str = "# styx-router-managed-openai";
 
 // Restrict edits to unambiguous single-line TOML and keep unrelated lines verbatim.
 struct TextConfig {
@@ -1207,15 +1207,15 @@ impl TextConfig {
             Some(t) => (
                 "subagents.models",
                 t,
-                format!("9router-{t}"),
-                format!("9Router {t}"),
+                format!("styx-router-{t}"),
+                format!("StyxRouter {t}"),
                 format!("subagent-{t}"),
             ),
             None => (
                 "models",
                 "default",
-                "9router".into(),
-                "9Router".into(),
+                "styx-router".into(),
+                "StyxRouter".into(),
                 "default".into(),
             ),
         };
@@ -1252,7 +1252,7 @@ impl TextConfig {
                 }
             }
         }
-        let prefix = format!("# 9router-prev-{tag} = ");
+        let prefix = format!("# styx-router-prev-{tag} = ");
         let mut previous = None;
         for (i, line) in self.lines.iter().enumerate() {
             if let Some(raw) = line.trim().strip_prefix(&prefix) {
@@ -1273,7 +1273,7 @@ impl TextConfig {
                 }
                 let old = current.as_deref().unwrap_or(UNSET);
                 let at = self
-                    .section("model.9router")
+                    .section("model.styx-router")
                     .map_or(self.lines.len(), |r| r.start - 1);
                 self.insert(at, &format!("{prefix}{}", json!(old)));
             }
@@ -1359,7 +1359,7 @@ fn save_text(
     let model = string(&b["model"]);
     let key = string(&b["apiKey"])
         .map(str::trim)
-        .filter(|v| *v != "sk_9router")
+        .filter(|v| *v != "sk_styx-router")
         .unwrap_or(fallback);
     let url = if reset {
         String::new()
@@ -1410,7 +1410,7 @@ fn save_text(
         TextConfig::parse(&after)?;
         let mut changes = Vec::new();
         if let Some(original) = &before {
-            let backup = format!("{path}.9router.bak");
+            let backup = format!("{path}.styx-router.bak");
             if store::load(home, &backup).map_err(|_| FAILED)?.is_none() {
                 changes.push(Change {
                     path: backup,
@@ -1428,15 +1428,15 @@ fn save_text(
     }
     let message = match (grok, reset) {
         (true, false) => "Grok Build settings applied successfully!",
-        (true, true) => "9router model slots removed from Grok Build",
+        (true, true) => "styx-router model slots removed from Grok Build",
         (false, false) => "DeepSeek TUI settings applied successfully!",
-        (false, true) => "9router config reset to DeepSeek defaults",
+        (false, true) => "styx-router config reset to DeepSeek defaults",
     };
     let mut result = json!({"success":true,"message":message});
     if !reset {
         result[CONFIG] = json!(native(home, path));
         if grok {
-            result["modelSlot"] = json!("9router");
+            result["modelSlot"] = json!("styx-router");
         }
     }
     Ok(result)

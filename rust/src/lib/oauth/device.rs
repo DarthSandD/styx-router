@@ -307,7 +307,7 @@ pub(super) fn kimi_request(client: &Client, url: &'static str, id: Uuid) -> Requ
     };
     client
         .post(url)
-        .header("X-Msh-Platform", "9router")
+        .header("X-Msh-Platform", "styx-router")
         .header("X-Msh-Version", env!("CARGO_PKG_VERSION"))
         .header("X-Msh-Device-Name", "unknown")
         .header(

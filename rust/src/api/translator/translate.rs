@@ -769,7 +769,7 @@ pub(super) async fn run(
                 headers["Accept"] = "application/json".into();
             }
             match provider.as_str() {
-                "chatgpt" => headers["User-Agent"] = "9Router".into(),
+                "chatgpt" => headers["User-Agent"] = "StyxRouter".into(),
                 _ => {}
             }
             if matches!(provider.as_str(), "codex" | "codebuddy-cn" | "codebuddy-intl") {

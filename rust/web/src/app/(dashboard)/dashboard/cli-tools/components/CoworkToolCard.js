@@ -110,7 +110,7 @@ export default function CoworkToolCard({
     if (!status?.installed) return null;
     const url = status?.cowork?.baseUrl;
     if (!url) return "not_configured";
-    return status.has9Router ? "configured" : "other";
+    return status.hasStyxRouter ? "configured" : "other";
   };
 
   const configStatus = getConfigStatus();
@@ -118,7 +118,7 @@ export default function CoworkToolCard({
   const endpoint = getEffectiveBaseUrl();
   const [selection, setSelection] = useState(null);
   const isUsableKey = key => key && !keyBlocked(key, apiKeys) &&
-    (key.apiKeyId || key.keepConfiguredKey || !/^(?:sk_9router|your_api_key|<API_KEY_FROM_DASHBOARD>|sk-\.\.\.)$/i.test(key));
+    (key.apiKeyId || key.keepConfiguredKey || !/^(?:sk_styx-router|your_api_key|<API_KEY_FROM_DASHBOARD>|sk-\.\.\.)$/i.test(key));
   const setSelectedApiKey = key => setSelection(isUsableKey(key) ? { endpoint, key } : null);
   const selectedApiKey = cliKeyFor(apiKeys, status, endpoint, currentBaseUrl,
     selection?.endpoint === endpoint ? selection.key : "", !customBaseUrl);
@@ -510,7 +510,7 @@ export default function CoworkToolCard({
                 <Button variant="primary" size="md" onClick={handleApply} disabled={!endpoint || !selectedApiKey || selectedModels.length === 0} loading={applying} className="w-full sm:w-auto">
                   <span className="material-symbols-outlined text-[14px] mr-1">save</span>Apply
                 </Button>
-                <Button variant="secondary" size="md" onClick={handleReset} disabled={!status.has9Router} loading={restoring} className="w-full sm:w-auto">
+                <Button variant="secondary" size="md" onClick={handleReset} disabled={!status.hasStyxRouter} loading={restoring} className="w-full sm:w-auto">
                   <span className="material-symbols-outlined text-[14px] mr-1">restore</span>Reset
                 </Button>
                 <Button variant="ghost" size="md" onClick={() => setShowManualConfigModal(true)} className="w-full sm:w-auto">

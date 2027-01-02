@@ -3,7 +3,7 @@ use tokio::{process::Command, time::timeout};
 
 const READY_TIMEOUT: Duration = Duration::from_secs(3);
 const MAX_EVENT_BYTES: u64 = 16 * 1024;
-const LABEL: &str = "com.9router.autostart";
+const LABEL: &str = "com.styx-router.autostart";
 
 fn trusted_owner(uid: u32) -> bool {
     unsafe extern "C" {
@@ -56,7 +56,7 @@ fn legacy_login(text: &str) -> bool {
     let Some(bin) = node.strip_suffix("/node") else {
         return false;
     };
-    if !script.ends_with("/node_modules/9router/cli.js") {
+    if !script.ends_with("/node_modules/styx-router/cli.js") {
         return false;
     }
     text == format!(
@@ -83,9 +83,9 @@ fn legacy_login(text: &str) -> bool {
     <key>KeepAlive</key>
     <false/>
     <key>StandardOutPath</key>
-    <string>/tmp/9router.log</string>
+    <string>/tmp/styx-router.log</string>
     <key>StandardErrorPath</key>
-    <string>/tmp/9router.error.log</string>
+    <string>/tmp/styx-router.error.log</string>
 </dict>
 </plist>"#
     )

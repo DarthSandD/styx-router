@@ -3,7 +3,7 @@
 // (`encodeHeader`, `buildEventStreamFrame`, `crc32`). The *decoder* for this
 // format already exists at `open_sse::executors::aws_eventstream` for the
 // outbound Kiro executor, but it's private to that module and only decodes;
-// this is a from-scratch encoder for the opposite direction (9Router acting
+// this is a from-scratch encoder for the opposite direction (StyxRouter acting
 // as the server Kiro IDE talks to).
 use bytes::{BufMut, Bytes, BytesMut};
 

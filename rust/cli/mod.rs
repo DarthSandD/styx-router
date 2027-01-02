@@ -21,7 +21,7 @@ pub mod tray;
 pub mod tray;
 pub mod xai;
 
-pub const NPM_PACKAGE: &str = "9router-rs";
+pub const NPM_PACKAGE: &str = "styx-router-rs";
 pub const CLI_VERSION: &str = "0.6.5";
 const ANSI_RESET: &str = "\x1b[0m";
 const ANSI_BOLD: &str = "\x1b[1m";
@@ -84,8 +84,8 @@ static LISTEN_DEFAULTS: std::sync::LazyLock<(String, String)> = std::sync::LazyL
     version = CLI_VERSION,
     disable_version_flag = true,
     args_override_self = true,
-    override_usage = "9router-rs [options]",
-    after_help = "Commands:\n  connect [url]   Configure local tools for a remote server (optional: --save, --print-env)\n  show [tool…]    Show local CLI tool settings and models (offline)\n  xai video --prompt \"...\" --output video.mp4\n                  Generate a Grok Imagine video via the running gateway\n                  (see: 9router-rs xai video --help)"
+    override_usage = "styx-router-rs [options]",
+    after_help = "Commands:\n  connect [url]   Configure local tools for a remote server (optional: --save, --print-env)\n  show [tool…]    Show local CLI tool settings and models (offline)\n  xai video --prompt \"...\" --output video.mp4\n                  Generate a Grok Imagine video via the running gateway\n                  (see: styx-router-rs xai video --help)"
 )]
 pub struct Cli {
     /// Port to run the server
@@ -180,15 +180,15 @@ pub fn data_dir() -> io::Result<PathBuf> {
     }
     #[cfg(windows)]
     if let Some(value) = env::var_os("APPDATA").filter(|v| !v.is_empty()) {
-        return Ok(PathBuf::from(value).join("9router"));
+        return Ok(PathBuf::from(value).join("styx-router"));
     }
     let home = env::home_dir()
         .filter(|p| p.is_absolute())
         .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "Set DATA_DIR"))?;
     #[cfg(windows)]
-    return Ok(home.join("AppData/Roaming/9router"));
+    return Ok(home.join("AppData/Roaming/styx-router"));
     #[cfg(not(windows))]
-    Ok(home.join(".9router"))
+    Ok(home.join(".styx-router"))
 }
 
 const RESPONSE_LIMIT: usize = 8 * 1024 * 1024;
@@ -276,7 +276,7 @@ fn model_label(id: &str) -> String {
 }
 
 fn tool_state(data: &Value) -> &'static str {
-    match (data["installed"].as_bool(), data["has9Router"].as_bool()) {
+    match (data["installed"].as_bool(), data["hasStyxRouter"].as_bool()) {
         (Some(false), _) => "Not installed",
         (Some(true), Some(true)) => "Configured",
         (Some(true), Some(false)) => "Not configured",
@@ -718,8 +718,8 @@ impl Terminal<'_> {
                     (1..=64).contains(&s.len()) && s.as_bytes()[0].is_ascii_alphanumeric()
                         && s.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
                 }) else { continue };
-                let state = match profile["has9Router"].as_bool() {
-                    Some(true) => "9router",
+                let state = match profile["hasStyxRouter"].as_bool() {
+                    Some(true) => "styx-router",
                     Some(false) if profile["baseUrl"].as_str().is_some_and(|s| !s.is_empty()) => "Other endpoint",
                     Some(false) => "Not configured",
                     None => "Unknown",
@@ -769,7 +769,7 @@ impl Terminal<'_> {
     }
 
     async fn agent_actions(&mut self, title: &str, path: &str, status: &Value) -> io::Result<()> {
-        match self.select(title, &["Back", "Quick Setup", "Reset 9Router Settings"]).await? {
+        match self.select(title, &["Back", "Quick Setup", "Reset StyxRouter Settings"]).await? {
             2 => self.configure_agent(path, status, false).await,
             3 => self.configure_agent(path, status, true).await,
             _ => Ok(()),
@@ -783,9 +783,9 @@ impl Terminal<'_> {
             return Ok(());
         }
         let settings = &status["settings"];
-        let provider = &settings["models"]["providers"]["9router"];
+        let provider = &settings["models"]["providers"]["styx-router"];
         if let Some(model) = settings["agents"]["defaults"]["model"]["primary"]
-            .as_str().and_then(|id| id.strip_prefix("9router/"))
+            .as_str().and_then(|id| id.strip_prefix("styx-router/"))
             .or_else(|| provider["models"][0]["id"].as_str())
             .filter(|s| status_id(s))
         {
@@ -1004,7 +1004,7 @@ impl Terminal<'_> {
 
     async fn settings(&mut self, addr: SocketAddr) -> io::Result<()> {
         self.subtitle.clear();
-        self.breadcrumb = vec!["9Router".to_owned(), "Settings".to_owned()];
+        self.breadcrumb = vec!["StyxRouter".to_owned(), "Settings".to_owned()];
         loop {
             let (status, cfg) = tokio::join!(self.tool_status(TUNNEL_STATUS), self.tool_status(SETTINGS));
             let (state, endpoint) = Self::endpoint(addr, &status);
@@ -1427,7 +1427,7 @@ impl Terminal<'_> {
         })).collect();
         self.subtitle.clear();
         self.header.clear();
-        self.breadcrumb = vec!["9Router".to_owned(), "Providers".to_owned()];
+        self.breadcrumb = vec!["StyxRouter".to_owned(), "Providers".to_owned()];
         loop {
             let mut data = self.request("GET", PROVIDERS, Value::Null).await?;
             let count = match self.request("GET", Self::NODES, Value::Null).await {
@@ -1784,15 +1784,15 @@ impl Terminal<'_> {
         };
         match path {
             KEYS => {
-                self.breadcrumb = vec!["9Router".to_owned(), "API Keys".to_owned()];
+                self.breadcrumb = vec!["StyxRouter".to_owned(), "API Keys".to_owned()];
                 self.header = format!("Endpoint: {}", self.endpoint_text().await);
             }
             COMBOS if node.is_none() && provider.is_none() => {
-                self.breadcrumb = vec!["9Router".to_owned(), "Combos".to_owned()];
+                self.breadcrumb = vec!["StyxRouter".to_owned(), "Combos".to_owned()];
                 self.header.clear();
             }
             PROVIDERS => {
-                self.breadcrumb = vec!["9Router".to_owned(), "Providers".to_owned()];
+                self.breadcrumb = vec!["StyxRouter".to_owned(), "Providers".to_owned()];
                 self.header.clear();
             }
             _ => (),
@@ -2178,16 +2178,16 @@ impl Terminal<'_> {
                 }
                 2 => loop {
                     self.header = self.terminal_header(addr).await;
-                    self.breadcrumb = vec!["9Router".to_owned()];
-                    let result = match self.select("📡 9Router Terminal UI", &pages).await? {
+                    self.breadcrumb = vec!["StyxRouter".to_owned()];
+                    let result = match self.select("📡 StyxRouter Terminal UI", &pages).await? {
                         2 => self.providers_menu().await,
                         3 => self.list(KEYS).await,
                         4 => self.list(COMBOS).await,
                         5 => {
                             let status = self.tool_status(TUNNEL_STATUS).await;
                             let (_, endpoint) = Self::endpoint(addr, &status);
-                            self.breadcrumb = vec!["9Router".to_owned(), "CLI Tools".to_owned()];
-                            self.header = format!("Configure CLI tools to use 9Router\nEndpoint: {endpoint}");
+                            self.breadcrumb = vec!["StyxRouter".to_owned(), "CLI Tools".to_owned()];
+                            self.header = format!("Configure CLI tools to use StyxRouter\nEndpoint: {endpoint}");
                             self.tools(addr).await
                         }
                         6 => self.settings(addr).await,
@@ -2213,7 +2213,7 @@ impl Terminal<'_> {
                     {
                         println!();
                         println!("⏳ Switching to tray mode... (icon already visible in menu bar)");
-                        println!("🔔 9Router is running in tray (PID: {})", std::process::id());
+                        println!("🔔 StyxRouter is running in tray (PID: {})", std::process::id());
                         println!("   Server: http://{}", self.addr);
                         println!("\n💡 You can close this terminal. Right-click tray icon to quit.\n");
                         STAY_IN_TRAY.store(true, std::sync::atomic::Ordering::Relaxed);

@@ -10,7 +10,7 @@ use std::{fs, os::unix::fs::MetadataExt};
 
 const _: () = assert!(MAX_CONFIG_BYTES == OmpYaml::LIMIT);
 const YAML: &str = ".omp/agent/models.yml";
-const PROVIDER: &str = "9router";
+const PROVIDER: &str = "styx-router";
 #[cfg(unix)]
 const DB: &str = ".omp/agent/agent.db";
 #[cfg(unix)]
@@ -352,11 +352,11 @@ pub(super) fn save(home: &Path, b: &Value, reset: bool, fallback: &str) -> Resul
         let base = formats::endpoint(&b["baseUrl"])?;
         let key = string(&b["apiKey"])
             .map(str::trim)
-            .filter(|s| *s != "sk_9router")
+            .filter(|s| *s != "sk_styx-router")
             .unwrap_or(fallback);
         if key.is_empty()
             || key.chars().any(char::is_control)
-            || key == "sk_9router"
+            || key == "sk_styx-router"
             || key.contains(['\u{2028}', '\u{2029}', '\u{feff}'])
             || base.contains(['\u{2028}', '\u{2029}', '\u{feff}'])
         {
@@ -367,7 +367,7 @@ pub(super) fn save(home: &Path, b: &Value, reset: bool, fallback: &str) -> Resul
     #[cfg(unix)]
     let _guard = match OmpYaml::lock(home, !reset)? {
         Some(guard) => guard,
-        None if reset => return Ok(json!({"success":true,"message":"9Router removed from Oh My Pi"})),
+        None if reset => return Ok(json!({"success":true,"message":"StyxRouter removed from Oh My Pi"})),
         None => return Err(FAILED),
     };
     let before = store::load(home, YAML).map_err(|_| FAILED)?;
@@ -381,7 +381,7 @@ pub(super) fn save(home: &Path, b: &Value, reset: bool, fallback: &str) -> Resul
             #[cfg(windows)]
             store::commit(home, vec![change]).map_err(|_| FAILED)?;
         }
-        return Ok(json!({"success":true,"message":"9Router removed from Oh My Pi"}));
+        return Ok(json!({"success":true,"message":"StyxRouter removed from Oh My Pi"}));
     };
     let after = provider_yaml(raw, base, key)?;
     let change = Change {

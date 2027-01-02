@@ -30,33 +30,33 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
   const pendingWrite = useRef(null);
   const opened = useRef(false);
   const modelDraft = useRef(null);
-  const known = typeof status?.has9Router === "boolean";
+  const known = typeof status?.hasStyxRouter === "boolean";
   const canWrite = isExpanded && status?.installed === true && known && !checking && !applying && !restoring;
 
   const syncStatus = (data) => {
     const models = data?.opencode?.models;
     const active = data?.opencode?.activeModel;
     const explorer = data?.config?.agent?.explorer?.model;
-    const valid = data?.installed === true && typeof data.has9Router === "boolean"
+    const valid = data?.installed === true && typeof data.hasStyxRouter === "boolean"
       && Array.isArray(models) && models.every(id => typeof id === "string" && id.length > 0)
       && (active === null || typeof active === "string")
-      && (explorer == null || (typeof explorer === "string" && explorer.startsWith("9router/") && explorer !== "9router/"));
+      && (explorer == null || (typeof explorer === "string" && explorer.startsWith("styx-router/") && explorer !== "styx-router/"));
 
     setStatus(valid ? data : { installed: data?.installed !== false });
     modelDraft.current = null;
     setSelectedModels(valid ? [...new Set(models)] : []);
-    if (valid && (active || models.length || data.has9Router)) setKeepMainUnset(!active);
+    if (valid && (active || models.length || data.hasStyxRouter)) setKeepMainUnset(!active);
     setActiveModel(valid ? active || "" : "");
-    setSubagentModel(valid && explorer ? explorer.slice("9router/".length) : "");
+    setSubagentModel(valid && explorer ? explorer.slice("styx-router/".length) : "");
     setModalOpen(false);
     setSubagentModalOpen(false);
   };
 
-  const currentBaseUrl = status?.config?.provider?.["9router"]?.options?.baseURL || "";
+  const currentBaseUrl = status?.config?.provider?.["styx-router"]?.options?.baseURL || "";
   const url = (customBaseUrl || currentBaseUrl || baseUrl || "").replace(/\/+$/, "");
   const endpoint = url && !url.endsWith("/v1") ? `${url}/v1` : url;
   const selectedApiKey = selection?.endpoint === endpoint && !keyBlocked(selection.key, apiKeys) ? selection.key : "";
-  const hasKey = !!selectedApiKey && selectedApiKey !== "sk_9router";
+  const hasKey = !!selectedApiKey && selectedApiKey !== "sk_styx-router";
   const confirmed = hasKey && selection.applied && endpoint === currentBaseUrl;
 
   useLayoutEffect(() => {
@@ -146,7 +146,7 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
     const { initial, models } = draft;
     if (models.length === initial.length && models.every((id, i) => id === initial[i])) return;
 
-    const keepEmpty = !activeModel && (initial.length > 0 || status.has9Router || keepMainUnset);
+    const keepEmpty = !activeModel && (initial.length > 0 || status.hasStyxRouter || keepMainUnset);
     const nextActive = keepEmpty || models.includes(activeModel) ? activeModel : (models[0] || "");
     const nextExplorer = initial.includes(subagentModel) && !models.includes(subagentModel)
       ? nextActive : subagentModel;
@@ -158,8 +158,8 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
 
   const getConfigStatus = () => {
     if (!status?.installed || !known) return null;
-    if (!status.has9Router) return "not_configured";
-    const url = status.config?.provider?.["9router"]?.options?.baseURL || "";
+    if (!status.hasStyxRouter) return "not_configured";
+    const url = status.config?.provider?.["styx-router"]?.options?.baseURL || "";
     return matchKnownEndpoint(url, { tunnelPublicUrl, tailscaleUrl }) ? "configured" : "other";
   };
 
@@ -241,7 +241,7 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
   const handleApply = () => saveModels(selectedModels, activeModel, subagentModel, true);
 
   const handleReset = () => {
-    if (!status?.has9Router) return;
+    if (!status?.hasStyxRouter) return;
     return writeSettings({ method: "DELETE" }, "Failed to reset settings", {
       reset: true, success: "Settings reset successfully!",
     });
@@ -250,7 +250,7 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
   const getManualConfigs = () => {
     const keyToUse = selectedApiKey
       ? previewKey(selectedApiKey)
-      : (!cloudEnabled ? "sk_9router" : "<API_KEY_FROM_DASHBOARD>");
+      : (!cloudEnabled ? "sk_styx-router" : "<API_KEY_FROM_DASHBOARD>");
 
     const modelsToShow = selectedModels.length > 0 ? selectedModels : ["provider/model-id"];
     const activeModelToShow = activeModel || selectedModels[0] || modelsToShow[0];
@@ -265,18 +265,18 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
       filename: "~/.config/opencode/opencode.json",
       content: JSON.stringify({
         provider: {
-          "9router": {
+          "styx-router": {
             npm: "@ai-sdk/openai-compatible",
             options: { baseURL: endpoint, apiKey: keyToUse },
             models: modelsObj,
           },
         },
-        model: !activeModel && (selectedModels.length || status?.has9Router || keepMainUnset) ? "" : `9router/${activeModelToShow}`,
+        model: !activeModel && (selectedModels.length || status?.hasStyxRouter || keepMainUnset) ? "" : `styx-router/${activeModelToShow}`,
         agent: {
           explorer: {
             description: "Fast explorer subagent for codebase exploration",
             mode: "subagent",
-            model: `9router/${effectiveSubagentModel}`
+            model: `styx-router/${effectiveSubagentModel}`
           }
         }
       }, null, 2),
@@ -319,7 +319,7 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">OpenCode CLI not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">
@@ -376,12 +376,12 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
                 </div>
 
                 {/* Current configured */}
-                {status?.config?.provider?.["9router"]?.options?.baseURL && (
+                {status?.config?.provider?.["styx-router"]?.options?.baseURL && (
                   <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[8rem_auto_1fr] sm:items-center sm:gap-2">
                     <span className="text-xs font-medium text-text-muted sm:text-right">Current</span>
                     <span className="material-symbols-outlined hidden text-text-muted sm:inline" style={{ fontSize: "14px" }}>arrow_forward</span>
                     <span className="flex h-9 min-w-0 items-center truncate rounded-full px-3 text-xs text-text-muted lg-inset">
-                      {status.config.provider["9router"].options.baseURL}
+                      {status.config.provider["styx-router"].options.baseURL}
                     </span>
                   </div>
                 )}
@@ -514,7 +514,7 @@ export default function OpenCodeToolCard({ tool, isExpanded, onToggle, baseUrl, 
                 <Button variant="primary" size="md" onClick={handleApply} disabled={!canWrite || !endpoint || !hasKey || selectedModels.length === 0} loading={applying}>
                   <span className="material-symbols-outlined text-[14px] mr-1">save</span>Apply
                 </Button>
-                <Button variant="secondary" size="md" onClick={handleReset} disabled={!canWrite || !status.has9Router} loading={restoring}>
+                <Button variant="secondary" size="md" onClick={handleReset} disabled={!canWrite || !status.hasStyxRouter} loading={restoring}>
                   <span className="material-symbols-outlined text-[14px] mr-1">restore</span>Reset
                 </Button>
                 <Button variant="ghost" size="md" onClick={() => setShowManualConfigModal(true)}>

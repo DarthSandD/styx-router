@@ -501,7 +501,7 @@ mod tests {
                 .header("user-agent", "claude-cli/2.1.0 (external, cli)")
                 .header("x-claude-code-compaction", "auto")
                 .header("x-claude-code-request-class", "compaction")
-                .header("x-9router-compact-model", compact)
+                .header("x-styx-router-compact-model", compact)
                 .body(Body::from(
                     json!({
                         "model": original,

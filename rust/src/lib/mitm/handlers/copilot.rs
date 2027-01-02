@@ -1,5 +1,5 @@
 // Port of src/mitm/handlers/copilot.js: Copilot's own endpoint picks which
-// 9Router API shape the forwarded request expects.
+// StyxRouter API shape the forwarded request expects.
 const URL_MAP: &[(&str, &str)] = &[
     ("/chat/completions", "/v1/chat/completions"),
     ("/v1/messages", "/v1/messages"),

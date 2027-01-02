@@ -4,10 +4,10 @@ use super::{
 };
 use toml::{Table, Value as Field};
 
-const JKEY: &str = "JCODE_9ROUTER_API_KEY";
-const ENV_FILE: &str = "provider-9router.env";
-const PROVIDER: &str = "9router";
-const STAMP: &str = "# 9router-managed-v1 ";
+const JKEY: &str = "JCODE_STYXROUTER_API_KEY";
+const ENV_FILE: &str = "provider-styx-router.env";
+const PROVIDER: &str = "styx-router";
+const STAMP: &str = "# styx-router-managed-v1 ";
 const OPENAI_FIELDS: &[&str] = &["base_url", "api_key", "model"];
 const JCODE_FIELDS: &[&str] = &[
     "type",
@@ -55,7 +55,7 @@ fn stage(
         return Err(INVALID);
     }
     if let Some(original) = &before {
-        let backup = format!("{path}.9router.bak");
+        let backup = format!("{path}.styx-router.bak");
         if store::load(home, &backup).map_err(|_| FAILED)?.is_none() {
             changes.push(Change {
                 path: backup,
@@ -240,7 +240,7 @@ fn openai(
     };
     let key = string(&b["apiKey"])
         .map(str::trim)
-        .filter(|s| *s != "sk_9router")
+        .filter(|s| *s != "sk_styx-router")
         .unwrap_or(fallback);
     let table = doc
         .entry("openai")
@@ -257,12 +257,12 @@ pub(super) fn save(home: &Path, id: &str, b: &Value, reset: bool, fallback: &str
     let (path, header, title) = match id {
         "codewhale" => (
             ".codewhale/config.toml",
-            "# CodeWhale config — managed by 9Router",
+            "# CodeWhale config — managed by StyxRouter",
             "CodeWhale",
         ),
         "forge" => (
             ".forge/config.toml",
-            "# Forge config — managed by 9Router",
+            "# Forge config — managed by StyxRouter",
             "ForgeCode",
         ),
         "jcode" => (".jcode/config.toml", "", "jcode"),
@@ -298,9 +298,9 @@ pub(super) fn save(home: &Path, id: &str, b: &Value, reset: bool, fallback: &str
         let key = if reset { None } else { string(&b["apiKey"]) };
         env_change(home, &mut changes, key, stamp)?;
         if reset {
-            "9router configuration removed from jcode".to_owned()
+            "styx-router configuration removed from jcode".to_owned()
         } else {
-            "jcode configured successfully. Use: jcode --provider-profile 9router".to_owned()
+            "jcode configured successfully. Use: jcode --provider-profile styx-router".to_owned()
         }
     } else {
         if !openai(&mut doc, marked, stamp, b, url.as_deref(), fallback)? {
@@ -310,7 +310,7 @@ pub(super) fn save(home: &Path, id: &str, b: &Value, reset: bool, fallback: &str
             if stamp.is_empty() {
                 return Err(INVALID);
             }
-            format!("9Router removed from {title}")
+            format!("StyxRouter removed from {title}")
         } else {
             format!("{title} settings applied successfully!")
         }

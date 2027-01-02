@@ -1,8 +1,8 @@
 {
-  "name": "9router-rs",
-  "version": "0.6.5",
+  "name": "styx-router-rs",
+  "version": "0.3.4",
   "private": true,
-  "bin": { "9router-rs": "./cli.js" },
+  "bin": { "styx-router-rs": "./cli.js" },
   "files": ["cli.js", "web"],
   "engines": { "node": ">=20.18.1" },
   "scripts": {

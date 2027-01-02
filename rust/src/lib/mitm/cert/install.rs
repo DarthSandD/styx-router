@@ -49,7 +49,7 @@ pub(crate) fn linux_cert_config() -> LinuxCertConfig {
 }
 
 pub(crate) fn linux_dest_file() -> std::path::PathBuf {
-    Path::new(linux_cert_config().dir).join("9router-root-ca.crt")
+    Path::new(linux_cert_config().dir).join("styx-router-root-ca.crt")
 }
 
 /// Matches Node's `checkCertInstalled(certPath)`: reads the cert *file* to
@@ -117,7 +117,7 @@ set -u
 command -v certutil >/dev/null 2>&1 || exit 0
 action="$1"
 cert_path="${2:-}"
-cert_name="9Router MITM Root CA"
+cert_name="StyxRouter MITM Root CA"
 dirs="$HOME/.pki/nssdb $HOME/snap/chromium/current/.pki/nssdb"
 if [ -d "$HOME/.mozilla/firefox" ]; then
   for profile in "$HOME"/.mozilla/firefox/*/; do

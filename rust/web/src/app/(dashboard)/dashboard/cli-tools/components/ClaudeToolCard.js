@@ -200,7 +200,7 @@ export default function ClaudeToolCard({
   const endpoint = getEffectiveBaseUrl();
   const [selection, setSelection] = useState(null);
   const isUsableKey = key => key && !keyBlocked(key, apiKeys) &&
-    (key.apiKeyId || !/^(?:sk_9router|your_api_key|<API_KEY_FROM_DASHBOARD>|sk-\.\.\.)$/i.test(key));
+    (key.apiKeyId || !/^(?:sk_styx-router|your_api_key|<API_KEY_FROM_DASHBOARD>|sk-\.\.\.)$/i.test(key));
   const setSelectedApiKey = key => setSelection(isUsableKey(key) ? { endpoint, key } : null);
   const selectedApiKey = cliKeyFor(apiKeys, claudeStatus, endpoint, currentBaseUrl,
     selection?.endpoint === endpoint ? selection.key : "", !customBaseUrl);
@@ -324,7 +324,7 @@ export default function ClaudeToolCard({
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">Claude CLI not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">
@@ -493,7 +493,7 @@ export default function ClaudeToolCard({
                 <Button variant="primary" size="md" onClick={handleApplySettings} disabled={!hasActiveProviders || invalidCompactModel || restoring} loading={applying}>
                   <span className="material-symbols-outlined text-[14px] mr-1">save</span>Apply
                 </Button>
-                <Button variant="secondary" size="md" onClick={handleResetSettings} disabled={!claudeStatus?.has9Router || applying} loading={restoring}>
+                <Button variant="secondary" size="md" onClick={handleResetSettings} disabled={!claudeStatus?.hasStyxRouter || applying} loading={restoring}>
                   <span className="material-symbols-outlined text-[14px] mr-1">restore</span>Reset
                 </Button>
                 <Button variant="ghost" size="md" disabled={invalidCompactModel} onClick={() => setShowManualConfigModal(true)}>

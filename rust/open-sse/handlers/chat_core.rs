@@ -1571,7 +1571,7 @@ async fn run_attempt(
             _ => {}
         }
     }
-    let saver = !a.headers.get_all("x-9router-token-saver").iter().any(|v| {
+    let saver = !a.headers.get_all("x-styx-router-token-saver").iter().any(|v| {
         v.to_str().map_or(true, |s| s.trim().eq_ignore_ascii_case("off"))
     });
     let rtk_enabled = saver && a.settings["rtkEnabled"] == true;

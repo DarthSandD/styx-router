@@ -127,7 +127,7 @@ async fn multipart(
     form: &Upload,
     fmt: &str,
 ) -> Result<RequestBuilder> {
-    let boundary = format!("----9router-{}", uuid::Uuid::new_v4());
+    let boundary = format!("----styx-router-{}", uuid::Uuid::new_v4());
     let mut body = Vec::new();
     let (file, name, mime) = if provider == "codex" {
         (codex::wav(&form.file).await?, "audio.wav", "audio/wav")

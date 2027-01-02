@@ -33,7 +33,7 @@ pub(super) fn acquire() -> io::Result<Guard> {
         let handle = CreateMutexW(
             std::ptr::null(),
             0,
-            wide(r"Local\9Router.Rust.Tray").as_ptr(),
+            wide(r"Local\StyxRouter.Rust.Tray").as_ptr(),
         );
         if handle.is_null() {
             return Err(io::Error::last_os_error());
@@ -74,7 +74,7 @@ fn startup() -> io::Result<PathBuf> {
             return Err(io::Error::other("Unsafe startup location"));
         }
     }
-    Ok(dir.join("9router.vbs"))
+    Ok(dir.join("styx-router.vbs"))
 }
 fn local_path(value: &str) -> bool {
     let b = value.as_bytes();
@@ -105,7 +105,7 @@ fn legacy(bytes: &[u8]) -> bool {
     local_path(node)
         && local_path(script)
         && node.ends_with(r"\node.exe")
-        && script.ends_with(r"\node_modules\9router\cli.js")
+        && script.ends_with(r"\node_modules\styx-router\cli.js")
 }
 #[derive(PartialEq)]
 pub(super) struct LoginEntry {

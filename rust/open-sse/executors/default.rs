@@ -316,7 +316,7 @@ fn kimi_device_headers(h: &mut HeaderMap, c: &Value) -> Result<(), TransportErro
         "x86_64" => "x64",
         arch => arch,
     };
-    h.insert("x-msh-platform", HeaderValue::from_static("9router"));
+    h.insert("x-msh-platform", HeaderValue::from_static("styx-router"));
     h.insert("x-msh-version", HeaderValue::from_static(env!("CARGO_PKG_VERSION")));
     h.insert("x-msh-device-name", HeaderValue::from_static("unknown"));
     h.insert("x-msh-device-model", HeaderValue::from_str(&format!("{os} {arch}"))
@@ -440,16 +440,16 @@ pub(super) fn headers(c: &Value, id: &str, format: &str, stream: bool, compatibl
         }
         "chatgpt" => {
             h.insert(ACCEPT, HeaderValue::from_static("text/event-stream"));
-            h.insert(reqwest::header::USER_AGENT, HeaderValue::from_static("9Router"));
+            h.insert(reqwest::header::USER_AGENT, HeaderValue::from_static("StyxRouter"));
         }
         "cline" | "clinepass" => {
             h.insert("http-referer", HeaderValue::from_static("https://cline.bot"));
             h.insert("x-title", HeaderValue::from_static("Cline"));
-            h.insert("x-client-type", HeaderValue::from_static("9router"));
+            h.insert("x-client-type", HeaderValue::from_static("styx-router"));
             h.insert("x-client-version", HeaderValue::from_static(env!("CARGO_PKG_VERSION")));
             h.insert("x-core-version", HeaderValue::from_static(env!("CARGO_PKG_VERSION")));
             h.insert("x-is-multiroot", HeaderValue::from_static("false"));
-            h.insert(reqwest::header::USER_AGENT, HeaderValue::from_static(concat!("9Router/", env!("CARGO_PKG_VERSION"))));
+            h.insert(reqwest::header::USER_AGENT, HeaderValue::from_static(concat!("StyxRouter/", env!("CARGO_PKG_VERSION"))));
             // Only unprefixed WorkOS OAuth JWTs need the namespace, never API keys.
             let base64url = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-');
             if key.is_none() && token.strip_prefix("eyJ").and_then(|s| s.split_once('.'))
@@ -800,7 +800,7 @@ pub(super) fn transform(mut body: Value, id: &str, model: &str, stream: bool, co
             for prefix in ["product=","client=","user="] {
                 tags.retain(|v| !v.as_str().and_then(|s| s.strip_prefix(prefix)).is_some_and(|s| s.trim().is_empty()));
                 if !tags.iter().any(|v| v.as_str().is_some_and(|s| s.starts_with(prefix))) {
-                    tags.push(Value::String(format!("{prefix}9router")));
+                    tags.push(Value::String(format!("{prefix}styx-router")));
                 }
             }
             let mut seen=std::collections::HashSet::new();

@@ -133,12 +133,12 @@ impl AuthState {
 
     #[cfg(any(target_os = "macos", windows))]
     pub(crate) fn tailscale_restart_key(&self) -> hmac::Key {
-        let material = hmac::sign(&self.key, b"9router:tailscale:windows:restart:v1");
+        let material = hmac::sign(&self.key, b"styx-router:tailscale:windows:restart:v1");
         hmac::Key::new(hmac::HMAC_SHA256, material.as_ref())
     }
 
     pub(crate) fn browser_bridge_token(&self) -> String {
-        let tag = hmac::sign(&self.key, b"9router:browsermcp:loopback:v1");
+        let tag = hmac::sign(&self.key, b"styx-router:browsermcp:loopback:v1");
         tag.as_ref().iter().map(|b| format!("{b:02x}")).collect()
     }
 
@@ -149,7 +149,7 @@ impl AuthState {
             let Ok(byte) = u8::from_str_radix(std::str::from_utf8(pair).unwrap_or_default(), 16) else { return false };
             *slot = byte;
         }
-        hmac::verify(&self.key, b"9router:browsermcp:loopback:v1", &tag).is_ok()
+        hmac::verify(&self.key, b"styx-router:browsermcp:loopback:v1", &tag).is_ok()
     }
 
     // Each tunnel listener has its own ephemeral session domain, never the admin signing key.

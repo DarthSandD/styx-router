@@ -18,7 +18,7 @@ use tokio::time::{sleep, timeout};
 const START_LIMIT: Duration = Duration::from_secs(15);
 const STOP_LIMIT: Duration = Duration::from_secs(12);
 const HTTP_LIMIT: Duration = Duration::from_secs(3);
-const LISTENING: &str = "9router listening on http://";
+const LISTENING: &str = "styx-router listening on http://";
 
 fn isolated_root() -> PathBuf {
     assert_eq!(env::var("STARTUP_ISOLATED_LOOPBACK").as_deref(), Ok("1"));

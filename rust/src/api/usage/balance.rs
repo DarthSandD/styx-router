@@ -1001,7 +1001,7 @@ async fn read_once_body(
                         other => other,
                     };
                     req.bearer_auth(key)
-                        .header("x-msh-platform", "9router")
+                        .header("x-msh-platform", "styx-router")
                         .header("x-msh-version", env!("CARGO_PKG_VERSION"))
                         .header("x-msh-device-name", "unknown")
                         .header("x-msh-device-model", format!("{os} {arch}"))
@@ -1079,9 +1079,9 @@ async fn read_once_body(
                     .bearer_auth(token)
                     .header("http-referer", "https://cline.bot")
                     .header("x-title", "Cline")
-                    .header("user-agent", format!("9Router/{version}"))
+                    .header("user-agent", format!("StyxRouter/{version}"))
                     .header("x-platform", std::env::consts::OS)
-                    .header("x-client-type", "9router")
+                    .header("x-client-type", "styx-router")
                     .header("x-client-version", version)
                     .header("x-core-version", version)
                     .header("x-is-multiroot", "false");
@@ -1921,7 +1921,7 @@ async fn command_code(http: Option<&Client>, policy: &NetworkPolicy<'_>, primary
             .header("x-cli-environment", "production")
             .header("x-cli-surface", "cli")
             .header("x-taste-learning", "false")
-            .header("x-project-slug", "9router")
+            .header("x-project-slug", "styx-router")
             .header("x-session-id", session.as_str())
     };
     let who = match send(request(primary), COMMAND).await {

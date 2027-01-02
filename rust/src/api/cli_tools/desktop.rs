@@ -12,16 +12,16 @@ use std::os::unix::fs::MetadataExt;
 
 const SETTINGS: &str = "/api/cli-tools/antigravity-desktop-settings";
 const PREFIX: &str = "/api/v1/antigravity-desktop";
-const FILE: &str = ".9router/antigravity-desktop.key";
-const START: &str = "# >>> 9Router Antigravity Desktop >>>";
-const FINISH: &str = "# <<< 9Router Antigravity Desktop <<<";
+const FILE: &str = ".styx-router/antigravity-desktop.key";
+const START: &str = "# >>> StyxRouter Antigravity Desktop >>>";
+const FINISH: &str = "# <<< StyxRouter Antigravity Desktop <<<";
 const BASH_PROFILES: [&str; 3] = [".bash_profile", ".bash_login", ".profile"];
 const ZSH_PROFILE: &str = ".zlogin";
 const PROFILE_ERROR: &str =
     "Use the default zsh or bash login profile. Restore any previous setup first.";
 const EDITED: &str =
-    "The 9Router startup block has been changed. Check the login profile before retrying.";
-const KEY_FILE_ERROR: &str = "Check ownership and permissions of the Desktop key in ~/.9router. Unrecognized keys cannot be replaced.";
+    "The StyxRouter startup block has been changed. Check the login profile before retrying.";
+const KEY_FILE_ERROR: &str = "Check ownership and permissions of the Desktop key in ~/.styx-router. Unrecognized keys cannot be replaced.";
 const PRIVATE: u32 = 0o600;
 const MAX_MODELS: usize = 32;
 const CATALOG: &str = "v1internal:fetchAvailableModels";
@@ -98,7 +98,7 @@ fn conflict() -> Result<bool> {
 }
 
 fn local_key(home: &Path, config: &Value) -> Result<Option<Vec<u8>>> {
-    match home.join(".9router").symlink_metadata() {
+    match home.join(".styx-router").symlink_metadata() {
         Ok(meta) => check(
             meta.is_dir() && meta.uid() == unsafe { libc::geteuid() } && meta.mode() & 0o022 == 0,
         )?,
@@ -287,7 +287,7 @@ fn prerequisite(installed: bool, mitm: bool) -> Result<()> {
             .metadata()
             .is_ok_and(|m| m.is_file() && m.mode() & 0o111 != 0)
     }) {
-        return Err("Install curl so Antigravity can check whether 9Router is running.");
+        return Err("Install curl so Antigravity can check whether StyxRouter is running.");
     }
     Ok(())
 }
@@ -392,7 +392,7 @@ pub(super) async fn status(pool: &SqlitePool, port: u16) -> Result<Value> {
             .await
             .is_ok_and(|(_, allowed)| allowed == models);
     Ok(
-        json!({"installed":installed,"has9Router":valid && !mitm,"mitm":mitm,"canRestore":can_restore,"requiresKey":required,
+        json!({"installed":installed,"hasStyxRouter":valid && !mitm,"mitm":mitm,"canRestore":can_restore,"requiresKey":required,
         "profile":profile,"problem":problem,"legacyEndpoint":config["mode"]=="explicit","endpoint":endpoint(port),"revision":config["revision"].as_str(),"models":models,
         "configuredKey":config["keyId"].as_str().map(|id|json!({"id":id,"masked":if valid {"••••"} else {"Unavailable"}}))}),
     )
@@ -669,7 +669,7 @@ fn append_models(catalog: &mut Value, models: &[String], caps: &[Value]) -> Opti
     let mut additions = Vec::new();
     for (model, cap) in models.iter().zip(caps) {
         let id = wire(model);
-        let key = format!("9router/{id}");
+        let key = format!("styx-router/{id}");
         if native.contains_key(&key) || catalog["groupedModels"].get(&key).is_some() {
             continue;
         }
@@ -693,7 +693,7 @@ fn append_models(catalog: &mut Value, models: &[String], caps: &[Value]) -> Opti
             }
         }
         additions.push((key,json!({
-            "model":slot, "modelUrl":format!("gemini-api://{id}"), "displayName":format!("9Router · {model}"),
+            "model":slot, "modelUrl":format!("gemini-api://{id}"), "displayName":format!("StyxRouter · {model}"),
             "recommended":true,"maxTokens":context,"maxOutputTokens":output,"supportsImages":vision,
             "supportedMimeTypes":mime,"supportsThinking":reasoning,"supportsThoughtCirculation":reasoning,
             "apiProvider":"API_PROVIDER_GOOGLE_GEMINI","modelProvider":"MODEL_PROVIDER_GOOGLE",
@@ -942,7 +942,7 @@ async fn request(
         .or_else(|| method.strip_prefix("v1/"))
         .unwrap_or(method);
     if req.method() == Method::GET && path == "models" {
-        let models=allowed.iter().map(|id|json!({"name":format!("models/{}",wire(id)),"displayName":format!("9Router · {id}"),"supportedGenerationMethods":["generateContent","streamGenerateContent","countTokens"]})).collect::<Vec<_>>();
+        let models=allowed.iter().map(|id|json!({"name":format!("models/{}",wire(id)),"displayName":format!("StyxRouter · {id}"),"supportedGenerationMethods":["generateContent","streamGenerateContent","countTokens"]})).collect::<Vec<_>>();
         return response(StatusCode::OK, json!({"models":models}));
     }
     let Some((id, action)) = path.strip_prefix("models/").and_then(|p| p.split_once(':')) else {

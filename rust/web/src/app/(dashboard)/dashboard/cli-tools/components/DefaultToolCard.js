@@ -29,7 +29,7 @@ export default function DefaultToolCard({ toolId, tool, isExpanded, onToggle, ba
   }, [apiKeys, baseUrl, selectedApiKey]);
 
   const replaceVars = (text, key = previewKey(selectedApiKey)) => {
-    const keyToUse = key || (!cloudEnabled && !apiKeys?.length ? "sk_9router" : "your-api-key");
+    const keyToUse = key || (!cloudEnabled && !apiKeys?.length ? "sk_styx-router" : "your-api-key");
 
     // Add /v1 suffix only if not already present (DRY - avoid duplicate)
     const normalizedBaseUrl = baseUrl || "http://localhost:20128";

@@ -30,9 +30,9 @@ const CURSOR: &str = "cursor-cli";
 const DSH_KEY: &str = "NINEROUTER_HARNESS_API_KEY";
 const VIBE_KEY: &str = "NINEROUTER_VIBE_API_KEY";
 const AIDER_KEY: &str = "AIDER_OPENAI_API_KEY";
-const GOOSE: &str = "custom_9router";
+const GOOSE: &str = "custom_styx-router";
 const CONFLICT: &str =
-    "Settings changed outside 9Router. Check the files and refresh before retrying.";
+    "Settings changed outside StyxRouter. Check the files and refresh before retrying.";
 const FORMAT: &str =
     "Cannot safely merge the existing configuration. Check its syntax and permissions.";
 const FAILED: &str = "Could not access settings. Check permissions and refresh.";
@@ -40,8 +40,8 @@ const KEY_ERROR: &str = "Select an active API key for this endpoint.";
 const INVALID: &str = "Choose distinct chat models or combos and a default from the list.";
 const LIMIT: &str = "Use positive integer context and output limits.";
 const URL_ERROR: &str = "Use HTTPS or local HTTP without credentials, query or fragment.";
-const BLOCK: &str = "# >>> 9Router DeepSeek Harness";
-const END: &str = "# <<< 9Router DeepSeek Harness";
+const BLOCK: &str = "# >>> StyxRouter DeepSeek Harness";
+const END: &str = "# <<< StyxRouter DeepSeek Harness";
 const ROW: &str = "llm-pi-ai-nine-router";
 const DEFAULT: &str = "agent-default-model";
 type Result<T> = std::result::Result<T, &'static str>;
@@ -117,7 +117,7 @@ fn layout(home: &Path, tool: &str) -> Result<Vec<String>> {
             location("VIBE_HOME", home.join(".vibe")),
             &["config.toml", ".env"],
         ),
-        "aider" => (home.to_owned(), &[".aider.conf.yml", ".aider/9router.env"]),
+        "aider" => (home.to_owned(), &[".aider.conf.yml", ".aider/styx-router.env"]),
         "goose" => (
             env::var_os("GOOSE_PATH_ROOT")
                 .map(std::path::PathBuf::from)
@@ -130,7 +130,7 @@ fn layout(home: &Path, tool: &str) -> Result<Vec<String>> {
                         "goose"
                     })
                 }),
-            &["config.yaml", "custom_providers/custom_9router.json"],
+            &["config.yaml", "custom_providers/custom_styx-router.json"],
         ),
         "zed" => (
             root.join(if cfg!(windows) { "Zed" } else { "zed" }),
@@ -155,7 +155,7 @@ fn layout(home: &Path, tool: &str) -> Result<Vec<String>> {
     if tool != HARNESS {
         paths.push(home_relative(
             home,
-            &base.join(format!(".9router-{tool}.restore")),
+            &base.join(format!(".styx-router-{tool}.restore")),
         )?);
     }
     Ok(paths)
@@ -190,7 +190,7 @@ fn valid_key(key: &str) -> bool {
         && key
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || b"._~+/=-".contains(&b))
-        && !matches!(key, "sk_9router" | "your_api_key")
+        && !matches!(key, "sk_styx-router" | "your_api_key")
 }
 
 fn key_line(text: &str, key: &str) -> Result<Option<String>> {
@@ -308,14 +308,14 @@ fn load(home: &Path, id: &str, command: &str) -> Result<Snapshot> {
 pub(in super::super) async fn desktop_overview(pool: &SqlitePool, port: u16) -> Value {
     desktop::status(pool, port)
         .await
-        .map(|v| json!({"installed":v["installed"],"has9Router":v["has9Router"]}))
+        .map(|v| json!({"installed":v["installed"],"hasStyxRouter":v["hasStyxRouter"]}))
         .unwrap_or(Value::Null)
 }
 
 pub(in super::super) fn overview(home: &Path, results: &mut Value) {
     for &(id, command) in TOOLS {
         results[id] = load(home, id, command)
-            .map(|s| json!({"installed":s.installed,"has9Router":s.configured}))
+            .map(|s| json!({"installed":s.installed,"hasStyxRouter":s.configured}))
             .unwrap_or(Value::Null);
     }
 }
@@ -397,7 +397,7 @@ async fn dispatch(
         };
         let visible = public_url(&state.base);
         let private_path = !state.base.is_null() && state.base.as_str() != visible.as_deref();
-        let mut info = json!({"installed":state.installed,"has9Router":state.configured,"canRestore":state.restore,"revision":state.revision,"baseUrl":visible,"privatePath":private_path,"configuredKey":key,
+        let mut info = json!({"installed":state.installed,"hasStyxRouter":state.configured,"canRestore":state.restore,"revision":state.revision,"baseUrl":visible,"privatePath":private_path,"configuredKey":key,
             "config":{"model":state.default.as_str().and_then(cli_selection_id),"models":state.models.iter().map(summary).collect::<Result<Vec<_>>>()?}});
         if id == CURSOR
             && let Some(port) = port
@@ -708,20 +708,20 @@ fn vibe(text: &str, models: &[Value], base: &str, default: &str) -> Result<Strin
                 let entry = item.as_table().ok_or(FORMAT)?;
                 let get = |k: &str| entry.get(k).and_then(toml::Value::as_str);
                 check(
-                    get("name") != Some("9router")
+                    get("name") != Some("styx-router")
                         && get("api_key_env_var") != Some(VIBE_KEY)
-                        && get("provider") != Some("9router")
+                        && get("provider") != Some("styx-router")
                         && !models.iter().any(|m| {
                             get("alias").is_some_and(|a| {
-                                a == format!("9router/{}", m["id"].as_str().unwrap_or_default())
+                                a == format!("styx-router/{}", m["id"].as_str().unwrap_or_default())
                             })
                         }),
                 )?;
             }
         }
     }
-    let provider = json!([{"name":"9router","api_base":base,"api_key_env_var":VIBE_KEY,"api_style":"openai","backend":"generic","emits_finish_reason":true}]);
-    let entries=models.iter().map(|m|json!({"name":m["id"],"alias":format!("9router/{}",m["id"].as_str().unwrap_or_default()),"provider":"9router","max_output_tokens":m["maxTokens"]})).collect::<Vec<_>>();
+    let provider = json!([{"name":"styx-router","api_base":base,"api_key_env_var":VIBE_KEY,"api_style":"openai","backend":"generic","emits_finish_reason":true}]);
+    let entries=models.iter().map(|m|json!({"name":m["id"],"alias":format!("styx-router/{}",m["id"].as_str().unwrap_or_default()),"provider":"styx-router","max_output_tokens":m["maxTokens"]})).collect::<Vec<_>>();
     additions.insert(
         "providers".into(),
         toml::Value::try_from(provider).map_err(|_| FORMAT)?,
@@ -730,7 +730,7 @@ fn vibe(text: &str, models: &[Value], base: &str, default: &str) -> Result<Strin
         "models".into(),
         toml::Value::try_from(entries).map_err(|_| FORMAT)?,
     );
-    let active = format!("9router/{default}");
+    let active = format!("styx-router/{default}");
     let line = format!("active_model = {}\n", json!(active));
     let mut output = String::new();
     if !doc.contains_key("active_model") {
@@ -788,11 +788,11 @@ fn render(
         "zed" => {
             let mut doc = config_json(main, true)?;
             let providers = section(section(&mut doc, "language_models")?, "openai_compatible")?;
-            check(providers.get("9Router").is_none())?;
+            check(providers.get("StyxRouter").is_none())?;
             let list=models.iter().map(|m|json!({"name":m["id"],"display_name":m["id"],"max_tokens":m["contextWindow"],"capabilities":{"images":m["input"].as_array().is_some_and(|v|v.iter().any(|s|s=="image")),"chat_completions":true}})).collect::<Vec<_>>();
-            providers["9Router"] = json!({"api_url":base,"available_models":list});
+            providers["StyxRouter"] = json!({"api_url":base,"available_models":list});
             section(&mut doc, "agent")?["default_model"] =
-                json!({"provider":"9Router","model":default});
+                json!({"provider":"StyxRouter","model":default});
             return Ok(vec![Some(pretty(&doc))]);
         }
         "goose" => {
@@ -809,7 +809,7 @@ fn render(
                 ],
                 &[],
             )?;
-            let provider = json!({"name":GOOSE,"engine":"openai","display_name":"9Router","api_key_env":"CUSTOM_9ROUTER_API_KEY","base_url":base,"dynamic_models":false,"requires_auth":true,"supports_streaming":true,"models":list});
+            let provider = json!({"name":GOOSE,"engine":"openai","display_name":"StyxRouter","api_key_env":"CUSTOM_STYXROUTER_API_KEY","base_url":base,"dynamic_models":false,"requires_auth":true,"supports_streaming":true,"models":list});
             (cfg, pretty(&provider))
         }
         "aider" => {
@@ -971,7 +971,7 @@ fn harness(state: &Snapshot, s: &Value) -> Result<Vec<Option<String>>> {
     let env = block(original, &format!("{DSH_KEY}={key}"), false);
     check(key_line(&env, DSH_KEY)?.as_deref() == Some(key))?;
     let mut files = vec![Some(env)];
-    let provider = json!({"insert":[{"id":ROW,"name":"@deepseek-ai/dsh-llm-pi-ai/provider","config":{"provider":"nine-router","displayName":"9Router","api":"openai-completions","baseURL":s["baseUrl"],"apiKeyEnv":DSH_KEY,"models":s["models"]}}]});
+    let provider = json!({"insert":[{"id":ROW,"name":"@deepseek-ai/dsh-llm-pi-ai/provider","config":{"provider":"nine-router","displayName":"StyxRouter","api":"openai-completions","baseURL":s["baseUrl"],"apiKeyEnv":DSH_KEY,"models":s["models"]}}]});
     let default =
         json!({"id":DEFAULT,"config":{"provider":"nine-router","model":s["defaultModel"]}});
     let patch = format!("- {provider}\n- {default}");

@@ -484,12 +484,12 @@ pub(super) fn prepare(
     let mut payload = json!({
         "request_id":Uuid::new_v4().to_string(), "request_set_id":record, "chat_record_id":record,
         "session_id":short_hash(session), "stream":true, "chat_task":"FREE_INPUT", "is_reply":true,
-        "is_retry":false, "source":1, "version":"3", "session_type":"9router", "agent_id":"agent_common",
+        "is_retry":false, "source":1, "version":"3", "session_type":"styx-router", "agent_id":"agent_common",
         "task_id":"common", "code_language":"", "chat_prompt":"", "image_urls":null, "aliyun_user_type":"",
         "system":system, "messages":messages, "tools":tools, "parameters":{"max_tokens":limit},
         "chat_context":{"chatPrompt":"", "imageUrls":null, "features":[], "text":last,
             "extra":{"context":[],"modelConfig":{"key":key,"is_reasoning":config["is_reasoning"] == true},"originalContent":last}},
-        "model_config":config, "business":{"product":"9router", "version":env!("CARGO_PKG_VERSION"),
+        "model_config":config, "business":{"product":"styx-router", "version":env!("CARGO_PKG_VERSION"),
             "type":"agent", "stage":"start", "id":Uuid::new_v4().to_string(), "name":name,
             "begin_at":chrono::Utc::now().timestamp_millis()}
     });

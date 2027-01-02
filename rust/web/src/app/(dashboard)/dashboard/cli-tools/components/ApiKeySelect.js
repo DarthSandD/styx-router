@@ -48,7 +48,7 @@ export function cliKeyFor(keys, status, endpoint, currentUrl, choice, allowDefau
     }
     return configured.canKeep ? { keepConfiguredKey: true } : "";
   }
-  if (!allowDefault || currentUrl || status.has9Router !== false || status.configured) return "";
+  if (!allowDefault || currentUrl || status.hasStyxRouter !== false || status.configured) return "";
   return /^https?:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?\/v1$/.test(target) ? firstActiveKey(keys) : "";
 }
 

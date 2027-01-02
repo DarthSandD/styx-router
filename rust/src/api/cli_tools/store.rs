@@ -133,7 +133,7 @@ pub(super) fn lock_parent(home: &Path, path: &str, create: bool) -> io::Result<O
 // Blocks other Cowork writers across processes; the directory lock needs no new file.
 #[cfg(unix)]
 pub(super) fn lock_home(home: &Path) -> io::Result<Option<File>> {
-    let (dir, _) = match parent(home, ".9router-cowork-lock", false) {
+    let (dir, _) = match parent(home, ".styx-router-cowork-lock", false) {
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
         result => result?,
     };
@@ -259,7 +259,7 @@ fn replace_checked(
     if bytes.len() as u64 > MAX_CONFIG_BYTES {
         return Err(io::ErrorKind::InvalidData.into());
     }
-    let tmp = CString::new(format!(".9router-{}", uuid::Uuid::new_v4()))?;
+    let tmp = CString::new(format!(".styx-router-{}", uuid::Uuid::new_v4()))?;
     // O_CREAT | O_EXCL refuses existing names, including symlinks.
     let raw = unsafe { openat(fd, tmp.as_ptr(), CREATE, PRIVATE_MODE) };
     check(raw)?;
@@ -728,7 +728,7 @@ mod windows_write {
     }
 
     fn temporary(dir: &Dir) -> io::Result<Vec<u16>> {
-        wide(&dir.path.join(format!(".9router-{}", uuid::Uuid::new_v4())))
+        wide(&dir.path.join(format!(".styx-router-{}", uuid::Uuid::new_v4())))
     }
 
     fn stage(dir: &Dir, bytes: &[u8], user: &TokenUser, descriptor: &Local) -> io::Result<File> {
@@ -1006,7 +1006,7 @@ mod windows_write {
             for change in &changes {
                 let name = leaf(&change.path)?;
                 if let Some(bytes) = &change.before {
-                    let path = leaf(&format!("{name}.9router.bak"))?;
+                    let path = leaf(&format!("{name}.styx-router.bak"))?;
                     prepared.push(Change {
                         before: self.load(&path)?,
                         path,
@@ -1189,7 +1189,7 @@ impl Profile {
         let mut prepared = Vec::new();
         for change in changes {
             let name = leaf(&change.path)?;
-            let backup = leaf(&format!("{}.9router.bak", change.path))?;
+            let backup = leaf(&format!("{}.styx-router.bak", change.path))?;
             if read(dir, &name)? != change.before {
                 return Err(io::ErrorKind::InvalidData.into());
             }

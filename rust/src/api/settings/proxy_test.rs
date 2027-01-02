@@ -41,7 +41,7 @@ async fn probe(proxy: &str, target: Url) -> Result<StatusCode, TransportError> {
     let result = client(&target, &policy, true)
         .await?
         .head(target)
-        .header(reqwest::header::USER_AGENT, "9Router")
+        .header(reqwest::header::USER_AGENT, "StyxRouter")
         .send()
         .await
         .map_err(|err| {

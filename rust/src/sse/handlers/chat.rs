@@ -229,7 +229,7 @@ pub(super) async fn refresh_chat(
     }
 }
 
-const COMPACT_HEADER: &str = "x-9router-compact-model";
+const COMPACT_HEADER: &str = "x-styx-router-compact-model";
 const MAX_COMPACT_MODEL_LENGTH: usize = 512;
 
 fn native_passthrough(headers: &HeaderMap, body: &Value, provider: &str) -> bool {

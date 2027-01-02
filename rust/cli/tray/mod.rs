@@ -242,7 +242,7 @@ fn make_menu(
     runtime: &tokio::runtime::Runtime,
 ) -> io::Result<(tray_icon::TrayIcon, MenuItem)> {
     let menu = Menu::new();
-    let status = MenuItem::new(format!("9Router (Port {port})"), false, None);
+    let status = MenuItem::new(format!("StyxRouter (Port {port})"), false, None);
     let open = MenuItem::with_id("open", "Open Dashboard", true, None);
     let (title, enabled) = runtime.block_on(LoginEntry::menu());
     let login = MenuItem::with_id("login", title, enabled, None);
@@ -250,7 +250,7 @@ fn make_menu(
     menu.append_items(&[&status, &open, &login, &quit])
         .map_err(io::Error::other)?;
     let tray = TrayIconBuilder::new()
-        .with_tooltip(format!("9Router - Port {port}"))
+        .with_tooltip(format!("StyxRouter - Port {port}"))
         .with_menu(Box::new(menu))
         .with_menu_on_left_click(cfg!(target_os = "macos"))
         .with_icon(icon()?)

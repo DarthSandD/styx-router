@@ -863,9 +863,9 @@ fn saml_configured<'a>(get: impl Fn(&str) -> &'a Value) -> bool {
         return false;
     };
     let issuer = match get("samlIssuer") {
-        Value::Null => "urn:9router:sp",
+        Value::Null => "urn:styx-router:sp",
         value => match value.as_str() {
-            Some("") => "urn:9router:sp",
+            Some("") => "urn:styx-router:sp",
             Some(issuer) => issuer,
             None => return false,
         },
@@ -1198,7 +1198,7 @@ async fn patch_preferences(pool: &SqlitePool, mut patch: Value, local: bool) -> 
             if keep_cert {
                 fields.remove("samlCert");
             }
-            const DEFAULT_SAML_ISSUER: &str = "urn:9router:sp";
+            const DEFAULT_SAML_ISSUER: &str = "urn:styx-router:sp";
             let effective = |key: &str| fields.get(key).unwrap_or(&current[key]);
             let idp = effective("samlIdpEntityId");
             let entry = effective("samlEntryPoint");

@@ -181,7 +181,7 @@ pub(crate) fn supports(provider: &str) -> bool {
     PROVIDERS.contains(&provider)
 }
 
-/// Providers that never select a connection or return `x-9router-connection-id`.
+/// Providers that never select a connection or return `x-styx-router-connection-id`.
 pub(crate) fn is_no_auth(provider: &str) -> bool {
     provider == "veoaifree-web"
 }

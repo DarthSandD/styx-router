@@ -1217,7 +1217,7 @@ export default function TokenSaverClient() {
               </Button>}
             </div>
           ) : !headroomStatus.local ? (
-            <p className="text-sm text-text-muted">Manage Headroom on the computer running 9Router.</p>
+            <p className="text-sm text-text-muted">Manage Headroom on the computer running StyxRouter.</p>
           ) : headroomStatus.running === null ? (
             <p className="text-sm text-warning">Check the status again before managing Headroom.</p>
           ) : headroomManaged ? (
@@ -1344,7 +1344,7 @@ export default function TokenSaverClient() {
               </Button>
               <p className="text-xs text-text-muted">
                 Installs the npm package <code className="font-mono">pxpipe-proxy</code> into
-                the 9Router data directory. May take a few minutes.
+                the StyxRouter data directory. May take a few minutes.
               </p>
             </div>
           ) : (

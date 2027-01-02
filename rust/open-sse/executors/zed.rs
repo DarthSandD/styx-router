@@ -382,7 +382,7 @@ pub(super) async fn execute(
         .http
         .post(session.endpoint.clone())
         .header(ACCEPT, "application/x-ndjson, text/event-stream, */*")
-        .header("user-agent", "9router/zed")
+        .header("user-agent", "styx-router/zed")
         .header("x-zed-version", "0.200.0")
         .header("x-zed-client-supports-status-messages", "true")
         .header(

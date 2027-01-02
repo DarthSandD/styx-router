@@ -236,12 +236,12 @@ impl EmptyRetry {
         for msg in messages {
             if msg["role"] != "system" {
                 chat.push(msg);
-            } else if !msg["content"].as_str().unwrap_or_default().contains("[9router]") {
+            } else if !msg["content"].as_str().unwrap_or_default().contains("[styx-router]") {
                 trimmed.push(msg.clone());
             }
         }
         trimmed.push(serde_json::json!({"role":"system", "content":format!(
-            "[9router] Long session: {count} messages trimmed to the latest turn. Answer the current request; re-read files if needed."
+            "[styx-router] Long session: {count} messages trimmed to the latest turn. Answer the current request; re-read files if needed."
         )}));
         let anchor = chat.iter().rposition(|m| m["role"] == "user" || m["role"] == "tool")
             .unwrap_or_else(|| chat.len().saturating_sub(1));

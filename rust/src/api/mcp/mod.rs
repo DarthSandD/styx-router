@@ -246,7 +246,7 @@ async fn probe(pool: &SqlitePool, raw: &str, local: bool) -> Result<Value, Respo
         .post(url.clone())
         .headers(headers.clone())
         .json(&json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{
-            "protocolVersion":VERSION,"capabilities":{},"clientInfo":{"name":"9router","version":"1"}
+            "protocolVersion":VERSION,"capabilities":{},"clientInfo":{"name":"styx-router","version":"1"}
         }}))
         .send()
         .await

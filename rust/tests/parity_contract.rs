@@ -3191,7 +3191,7 @@ async fn check_codex_profiles(
     let read = || toml::from_str::<toml::Table>(&fs::read_to_string(&path).unwrap()).unwrap();
     let mut expected = toml::Table::new();
     expected.insert("model".into(), "gpt-5".into());
-    expected.insert("model_provider".into(), "9router".into());
+    expected.insert("model_provider".into(), "styx-router".into());
     assert_eq!(read(), expected);
 
     // Rust preserves unrelated TOML fields where Node replaces the whole file.
@@ -3579,7 +3579,7 @@ async fn saml_metadata_xml() {
         .await
         .unwrap();
     for (issuer, entity) in [
-        ("urn:9router:sp", Some("urn:9router:sp")),
+        ("urn:styx-router:sp", Some("urn:styx-router:sp")),
         ("urn:test:a&b\"<c>", Some("urn:test:a&amp;b&quot;&lt;c&gt;")),
         ("https://sp.invalid/?token=private-marker", None),
     ] {

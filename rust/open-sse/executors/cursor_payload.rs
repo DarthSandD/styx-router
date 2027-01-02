@@ -129,7 +129,7 @@ fn tool(out: &mut Proto, tool: &Value, agent: bool) -> Result {
             Some(schema) => v.value(schema, 0),
             None => v.bytes(5, &[]),
         })?;
-        out.text(4, "9router")?;
+        out.text(4, "styx-router")?;
         return out.text(5, name);
     }
     if let Some(schema) = parameters.or_else(|| tool.get("input_schema"))

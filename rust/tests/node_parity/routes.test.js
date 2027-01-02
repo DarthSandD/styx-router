@@ -12,7 +12,7 @@ const home = realpathSync(process.env.HOME);
 if (home !== realpathSync(homedir()) || process.env.DATA_DIR !== join(home, "parity-db")) {
   throw new Error("Expected a disposable home and database");
 }
-mkdirSync(join(home, ".9router"), { mode: 0o700 });
+mkdirSync(join(home, ".styx-router"), { mode: 0o700 });
 mkdirSync(process.env.DATA_DIR, { mode: 0o700 });
 
 test(item.id, async () => {

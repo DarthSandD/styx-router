@@ -170,7 +170,7 @@ fn text(item: &Value, commandcode: bool) -> Option<&str> {
     content.as_str()
 }
 
-const KIRO_EXAMPLES: &str = "_9router_kiro_examples";
+const KIRO_EXAMPLES: &str = "_styx-router_kiro_examples";
 
 // Replay and tool reconciliation must see only the original turns.
 impl RequestFormat {

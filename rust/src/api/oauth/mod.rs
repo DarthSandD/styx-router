@@ -1110,7 +1110,7 @@ impl MimoFlows {
         let machine = std::env::var("COMPUTERNAME").or_else(|_|std::env::var("HOSTNAME")).unwrap_or_else(|_|"unknown".into());
         let label: String = digest(&SHA256, format!("{os}-{machine}").as_bytes()).as_ref()[..4].iter().map(|b|format!("{b:02x}")).collect();
         url.query_pairs_mut().append_pair("pk", &pk).append_pair("redirect_uri", &redirect).append_pair("kn", "mimocode")
-            .append_pair("key_name", &format!("9router-xmd-{label}"));
+            .append_pair("key_name", &format!("styx-router-xmd-{label}"));
         let expires = tokio::time::Instant::now() + TTL;
         let stop = tokio_util::sync::CancellationToken::new();
         let data = json!({"state":state,"authorizeUrl":url.as_str(),"redirectUri":redirect,"port":addr.port()});

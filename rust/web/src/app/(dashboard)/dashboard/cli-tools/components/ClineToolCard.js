@@ -27,11 +27,11 @@ function configured(settings) {
 
 function validStatus(data) {
   if (typeof data?.installed !== "boolean" || "error" in data) return false;
-  if (!data.installed) return data.settings === null && data.has9Router === undefined;
-  const { settings, has9Router } = data;
-  if (typeof has9Router !== "boolean" || !settings || typeof settings !== "object" || Array.isArray(settings)) return false;
+  if (!data.installed) return data.settings === null && data.hasStyxRouter === undefined;
+  const { settings, hasStyxRouter } = data;
+  if (typeof hasStyxRouter !== "boolean" || !settings || typeof settings !== "object" || Array.isArray(settings)) return false;
   const { openAiBaseUrl, openAiModelId, actModeApiProvider, planModeApiProvider } = settings;
-  if (openAiBaseUrl !== undefined || openAiModelId !== undefined || has9Router) {
+  if (openAiBaseUrl !== undefined || openAiModelId !== undefined || hasStyxRouter) {
     return configured(settings) && typeof openAiModelId === "string" && !!openAiModelId.trim() &&
       endpointOrigin(openAiBaseUrl) === openAiBaseUrl;
   }
@@ -157,7 +157,7 @@ export default function ClineToolCard({ tool, isExpanded, onToggle, baseUrl, api
       const next = await readStatus();
       const settings = next?.settings;
       const matches = next?.installed && (reset
-        ? !next.has9Router && settings.actModeApiProvider === "cline" && settings.planModeApiProvider === "cline" &&
+        ? !next.hasStyxRouter && settings.actModeApiProvider === "cline" && settings.planModeApiProvider === "cline" &&
           !settings.openAiBaseUrl && !settings.openAiModelId
         : configured(settings) && settings.openAiBaseUrl === origin && settings.openAiModelId === model);
       setMessage(acknowledged && matches
@@ -233,7 +233,7 @@ export default function ClineToolCard({ tool, isExpanded, onToggle, baseUrl, api
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">Cline not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">

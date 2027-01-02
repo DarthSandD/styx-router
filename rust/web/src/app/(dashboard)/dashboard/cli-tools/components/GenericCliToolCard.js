@@ -55,11 +55,11 @@ function seedPiCaps(live, catalog, saved, id) {
 function readableStatus(id, data) {
   if (data?.error || typeof data?.installed !== "boolean") return false;
   if (!data.installed || (id !== "pi" && id !== "crush")) return true;
-  if (typeof data.has9Router !== "boolean") return false;
-  if (data.config === null) return !data.has9Router;
+  if (typeof data.hasStyxRouter !== "boolean") return false;
+  if (data.config === null) return !data.hasStyxRouter;
   const providers = data.config?.providers;
   if (!providers || typeof providers !== "object" || Array.isArray(providers)) return false;
-  const router = providers["9router"];
+  const router = providers["styx-router"];
   if (router === undefined) return true;
   return Array.isArray(router?.models) && router.models.every((model) => {
     const id = typeof model === "string" ? model : model?.id;
@@ -97,7 +97,7 @@ export default function GenericCliToolCard({
   const unavailableKey = keyBlocked(chosenKey, apiKeys);
   const [selectedModel, setSelectedModel] = useState(() => {
     const cfg = status?.config;
-    return cfg?.model || cfg?.openai?.model || cfg?.providers?.["9router"]?.models?.[0]?.id || "";
+    return cfg?.model || cfg?.openai?.model || cfg?.providers?.["styx-router"]?.models?.[0]?.id || "";
   });
   const initialPi = readPiModels(status?.config);
   const [selectedModels, setSelectedModels] = useState(() => initialPi?.ids || []);
@@ -147,7 +147,7 @@ export default function GenericCliToolCard({
         setSelectedModels(pi?.ids ?? []);
         setModelCaps(pi?.caps ?? {});
       } else {
-        const model = cfg?.model || cfg?.openai?.model || cfg?.providers?.["9router"]?.models?.[0]?.id;
+        const model = cfg?.model || cfg?.openai?.model || cfg?.providers?.["styx-router"]?.models?.[0]?.id;
         if (model) setSelectedModel((prev) => prev || model);
       }
     } catch {
@@ -199,8 +199,8 @@ export default function GenericCliToolCard({
     const cfg = status.config;
     if (typeof cfg.baseUrl === "string") return cfg.baseUrl;
     if (typeof cfg.openai?.base_url === "string") return cfg.openai.base_url;
-    if (typeof cfg.providers?.["9router"]?.base_url === "string") return cfg.providers["9router"].base_url;
-    if (typeof cfg.providers?.["9router"]?.baseUrl === "string") return cfg.providers["9router"].baseUrl;
+    if (typeof cfg.providers?.["styx-router"]?.base_url === "string") return cfg.providers["styx-router"].base_url;
+    if (typeof cfg.providers?.["styx-router"]?.baseUrl === "string") return cfg.providers["styx-router"].baseUrl;
     return "";
   };
 
@@ -209,7 +209,7 @@ export default function GenericCliToolCard({
 
   const getConfigStatus = () => {
     if (loadFailed || !status?.installed) return null;
-    if (!status.has9Router) return "not_configured";
+    if (!status.hasStyxRouter) return "not_configured";
     if (currentBaseUrl && matchKnownEndpoint(currentBaseUrl, { tunnelPublicUrl, tailscaleUrl })) {
       return "configured";
     }
@@ -220,10 +220,10 @@ export default function GenericCliToolCard({
 
   const piModelsLocked = isPi && (checking || applying || restoring);
   const blocked = checking || applying || restoring || (isPi && addingModels) || loadFailed || !status?.installed ||
-    (guarded && typeof status.has9Router !== "boolean");
-  const needsKey = requiresKey && (!selectedApiKey || selectedApiKey === "sk_9router");
+    (guarded && typeof status.hasStyxRouter !== "boolean");
+  const needsKey = requiresKey && (!selectedApiKey || selectedApiKey === "sk_styx-router");
   const cannotApply = blocked || unavailableKey || needsKey || (isPi && !selectedModels.length);
-  const canRemove = status?.has9Router === true && (!guarded || !!status.config?.providers?.["9router"]);
+  const canRemove = status?.hasStyxRouter === true && (!guarded || !!status.config?.providers?.["styx-router"]);
 
   const handleApply = async () => {
     if (cannotApply) return;
@@ -486,7 +486,7 @@ export default function GenericCliToolCard({
 
   const getManualConfigContent = () => {
     const effectiveUrl = getEffectiveBaseUrl();
-    const key = previewKey(selectedApiKey) || "sk_9router";
+    const key = previewKey(selectedApiKey) || "sk_styx-router";
     const mod = selectedModel || "provider/model-id";
 
     switch (tool.id) {
@@ -498,7 +498,7 @@ export default function GenericCliToolCard({
             content: JSON.stringify(
               {
                 providers: {
-                  "9router": {
+                  "styx-router": {
                     baseUrl: effectiveUrl,
                     apiKey: key,
                     api: "openai-completions",
@@ -516,7 +516,7 @@ export default function GenericCliToolCard({
         return [
           {
             filename: "~/.omp/agent/models.yml",
-            content: `providers:\n  9router:\n    baseUrl: ${effectiveUrl}\n    apiKey: ${key}\n    api: openai-completions\n    authHeader: true\n    disableStrictTools: true\n    discovery:\n      type: proxy`,
+            content: `providers:\n  styx-router:\n    baseUrl: ${effectiveUrl}\n    apiKey: ${key}\n    api: openai-completions\n    authHeader: true\n    disableStrictTools: true\n    discovery:\n      type: proxy`,
           },
         ];
       case "crush":
@@ -526,7 +526,7 @@ export default function GenericCliToolCard({
             content: JSON.stringify(
               {
                 providers: {
-                  "9router": {
+                  "styx-router": {
                     type: "openai-compat",
                     base_url: effectiveUrl,
                     api_key: key,
@@ -543,21 +543,21 @@ export default function GenericCliToolCard({
         return [
           {
             filename: "~/.forge/config.toml",
-            content: `# Forge config — managed by 9Router\n\n[openai]\napi_key = "${key}"\nbase_url = "${effectiveUrl}"\nmodel = "${mod}"`,
+            content: `# Forge config — managed by StyxRouter\n\n[openai]\napi_key = "${key}"\nbase_url = "${effectiveUrl}"\nmodel = "${mod}"`,
           },
         ];
       case "smelt":
         return [
           {
             filename: "~/.smelt/config.json",
-            content: JSON.stringify({ baseUrl: effectiveUrl, apiKey: key, model: mod, _managedBy: "9router" }, null, 2),
+            content: JSON.stringify({ baseUrl: effectiveUrl, apiKey: key, model: mod, _managedBy: "styx-router" }, null, 2),
           },
         ];
       case "codewhale":
         return [
           {
             filename: "~/.codewhale/config.toml",
-            content: `# CodeWhale config — managed by 9Router\n\n[openai]\nbase_url = "${effectiveUrl}"\napi_key = "${key}"\nmodel = "${mod}"`,
+            content: `# CodeWhale config — managed by StyxRouter\n\n[openai]\nbase_url = "${effectiveUrl}"\napi_key = "${key}"\nmodel = "${mod}"`,
           },
         ];
       default:
@@ -640,7 +640,7 @@ export default function GenericCliToolCard({
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">{tool.name} not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">
@@ -986,9 +986,9 @@ export function ManagedCliToolCard({ tool, apiKeys, activeProviders, ...endpoint
         (desktop && data.installed && (!Array.isArray(data.models) || !data.models.every(id => typeof id === "string") || !(data.revision === null || typeof data.revision === "string")))) {
         throw new Error(managedError(data) || "Open the dashboard on the computer running this tool.");
       }
-      const savedPath = !desktop && data.privatePath && data.has9Router;
+      const savedPath = !desktop && data.privatePath && data.hasStyxRouter;
       setUrl(desktop ? data.endpoint || "" : savedPath ? null : data.privatePath ? "" : data.baseUrl || "");
-      setKey(data.configuredKey?.id && (desktop || data.has9Router) ? { apiKeyId: data.configuredKey.id } : "");
+      setKey(data.configuredKey?.id && (desktop || data.hasStyxRouter) ? { apiKeyId: data.configuredKey.id } : "");
       setModels(desktop ? (data.models || []).map(id => ({ id })) : data.config.models.map(({ id, ...caps }) => ({ id, caps })));
       setPrimary(desktop ? "" : data.config.model || data.config.models[0]?.id || "");
       setState(data);
@@ -1011,9 +1011,9 @@ export function ManagedCliToolCard({ tool, apiKeys, activeProviders, ...endpoint
     setUrl(value);
     setKey("");
   }, []);
-  const keepEndpoint = url === null && state?.privatePath && state.has9Router;
+  const keepEndpoint = url === null && state?.privatePath && state.hasStyxRouter;
   const displayUrl = keepEndpoint ? `Saved endpoint · ${state.baseUrl || ""}/…` : url;
-  const keeping = !key && state?.has9Router && !!state.configuredKey && !state.configuredKey.id &&
+  const keeping = !key && state?.hasStyxRouter && !!state.configuredKey && !state.configuredKey.id &&
     (keepEndpoint || (!state.privatePath && state.baseUrl === url));
   const overLimit = desktop && models.length > tool.maxModels;
   const desktopReady = desktop && state?.profile && !state.mitm && !state.problem && models.length > 0 && !overLimit &&
@@ -1025,8 +1025,8 @@ export function ManagedCliToolCard({ tool, apiKeys, activeProviders, ...endpoint
     const payload = { revision: state.revision };
     if (desktop) {
       const note = restore
-        ? state.legacyEndpoint ? "Disable the manual Desktop endpoint and remove its private key?" : `Remove the 9Router startup block from ${state.profile} and its private Desktop key?`
-        : `Configure Antigravity in ${state.profile}? Google requests will pass through local 9Router to Google. Only selected custom models use your 9Router connection.${state.legacyEndpoint ? " This replaces your manual Desktop key." : ""}`;
+        ? state.legacyEndpoint ? "Disable the manual Desktop endpoint and remove its private key?" : `Remove the StyxRouter startup block from ${state.profile} and its private Desktop key?`
+        : `Configure Antigravity in ${state.profile}? Google requests will pass through local StyxRouter to Google. Only selected custom models use your StyxRouter connection.${state.legacyEndpoint ? " This replaces your manual Desktop key." : ""}`;
       if (!window.confirm(note)) return;
       if (!restore) Object.assign(payload, { profile: state.profile, models: models.map(m => m.id), keyId: key?.apiKeyId || null });
     } else if (!restore && !cursor) {
@@ -1044,11 +1044,11 @@ export function ManagedCliToolCard({ tool, apiKeys, activeProviders, ...endpoint
       });
       const data = await res.json();
       if (controller.signal.aborted) return;
-      if (!res.ok || (desktop ? data.canRestore !== !restore || (!restore && !data.has9Router) : data.success !== true)) {
+      if (!res.ok || (desktop ? data.canRestore !== !restore || (!restore && !data.hasStyxRouter) : data.success !== true)) {
         throw new Error(managedError(data) || data?.problem || "Could not confirm settings. Refresh before retrying.");
       }
       setFailed(false);
-      setMessage(desktop ? (restore ? "Settings restored. Quit and reopen Antigravity." : "Quit and reopen Antigravity, then select a 9Router model in the model picker.") : data.message);
+      setMessage(desktop ? (restore ? "Settings restored. Quit and reopen Antigravity." : "Quit and reopen Antigravity, then select a StyxRouter model in the model picker.") : data.message);
       await load();
     } catch (err) {
       if (controller.signal.aborted) return;
@@ -1100,7 +1100,7 @@ export function ManagedCliToolCard({ tool, apiKeys, activeProviders, ...endpoint
   return (
     <Card className="flex flex-col gap-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-medium">{busy ? "Checking settings…" : !state ? "Settings unavailable" : state.has9Router ? "Connected" : state.legacyEndpoint ? "Manual endpoint" : !state.installed ? "Not installed" : state.canRestore ? "Needs attention" : "Not configured"}</span>
+        <span className="font-medium">{busy ? "Checking settings…" : !state ? "Settings unavailable" : state.hasStyxRouter ? "Connected" : state.legacyEndpoint ? "Manual endpoint" : !state.installed ? "Not installed" : state.canRestore ? "Needs attention" : "Not configured"}</span>
         <Button variant="outline" size="sm" disabled={busy} onClick={() => { setMessage(""); load(); }}>Refresh</Button>
       </div>
       {message && <p role={failed ? "alert" : "status"} className={failed ? "text-red-500" : "text-green-600"}>{message}</p>}
@@ -1116,16 +1116,16 @@ export function ManagedCliToolCard({ tool, apiKeys, activeProviders, ...endpoint
         <span className="text-xs font-medium text-text-muted">Endpoint</span>
         {desktop ? <>
           <code className="break-all text-xs">{state.endpoint}</code>
-          {state.profile && !state.problem && <p className="text-xs text-text-muted">Apply adds a reversible startup block to <strong>{state.profile}</strong>. Google requests pass through local 9Router to Google. Only selected custom models use your 9Router connection. No DNS or certificate changes.</p>}
+          {state.profile && !state.problem && <p className="text-xs text-text-muted">Apply adds a reversible startup block to <strong>{state.profile}</strong>. Google requests pass through local StyxRouter to Google. Only selected custom models use your StyxRouter connection. No DNS or certificate changes.</p>}
           {state.legacyEndpoint && <p className="text-xs text-warning">Apply replaces the manual Desktop key. Restore removes the manual endpoint without changing your login profile.</p>}
-          <label className="flex flex-col gap-1 text-xs">9Router API key
+          <label className="flex flex-col gap-1 text-xs">StyxRouter API key
             <select className="rounded-lg border border-border bg-surface p-2" value={key?.apiKeyId || ""} onChange={e => setKey(e.target.value ? { apiKeyId: e.target.value } : "")}>
               <option value="">{state.requiresKey || state.configuredKey ? "Select an active key" : "No key required"}</option>
               {key?.apiKeyId && !apiKeys.some(item => item.id === key.apiKeyId) && <option value={key.apiKeyId} disabled>Key unavailable</option>}
               {apiKeys.map(item => <option key={item.id} value={item.id} disabled={keyBlocked({ apiKeyId: item.id }, apiKeys)}>{item.name || item.id}</option>)}
             </select>
           </label>
-          {keyBlocked(key, apiKeys) && <p role="alert" className="text-xs text-warning">Select an active 9Router key.</p>}
+          {keyBlocked(key, apiKeys) && <p role="alert" className="text-xs text-warning">Select an active StyxRouter key.</p>}
         </> : <BaseUrlSelect {...endpoints} value={displayUrl} onChange={changeUrl} />}
         {keepEndpoint && <p className="text-xs text-text-muted">The full saved path stays on this computer. Select a new endpoint to change it.</p>}
         {!desktop && !tool.nativeKey && <>

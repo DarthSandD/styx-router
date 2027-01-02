@@ -468,7 +468,7 @@ async fn probe(raw: &str, endpoint: Option<Url>) -> Result<StatusCode, &'static 
             let target = Url::parse(PROXY_TARGET).map_err(|_| INVALID_PROXY_URL)?;
             let policy = NetworkPolicy { proxy: Some(raw), ..Default::default() };
             let http = client(&target, &policy, true).await.map_err(|_| PROXY_UNAVAILABLE)?;
-            http.head(target).header("User-Agent", "9Router")
+            http.head(target).header("User-Agent", "StyxRouter")
         };
         request.send().await.map(|reply| reply.status()).map_err(|err| {
             if err.is_timeout() { timeout_error } else { connection_error }
@@ -816,7 +816,7 @@ async fn deploy_relay(db: &SqlitePool, kind: &str, body: &Value, project: &str) 
                 let org = deploy_text(&body["orgDomain"]).split('.').next().ok_or_else(relay_blocked)?;
                 if domain != format!("{name}.{org}.deno.net") { return Err(relay_blocked()); }
                 let base = "https://api.deno.com/v2";
-                let app = deploy_result(http.post(format!("{base}/apps")).bearer_auth(token).json(&json!({"slug":name,"labels":{"custom.kind":"9router-relay"},"config":{"runtime":{"type":"dynamic","entrypoint":"main.ts"}}}))).await?;
+                let app = deploy_result(http.post(format!("{base}/apps")).bearer_auth(token).json(&json!({"slug":name,"labels":{"custom.kind":"styx-router-relay"},"config":{"runtime":{"type":"dynamic","entrypoint":"main.ts"}}}))).await?;
                 let id = deployment_id(&app["id"])?;
                 let revision = deploy_result(http.post(format!("{base}/apps/{id}/deploy")).bearer_auth(token).json(&json!({"assets":{"main.ts":{"kind":"file","content":source,"encoding":"utf-8"}}}))).await?;
                 let id = deployment_id(&revision["id"])?;
@@ -921,7 +921,7 @@ fn netlify_archive(source: &[u8]) -> Result<Vec<u8>, Response> {
 async fn deploy_netlify(http: &reqwest::Client, name: &str, domain: &str, token: &str, source: &str) -> Result<(), Response> {
     use sha2::{Digest, Sha256};
     const API: &str = "https://api.netlify.com/api/v1";
-    const INDEX: &str = "<!doctype html><title>9Router relay</title>";
+    const INDEX: &str = "<!doctype html><title>StyxRouter relay</title>";
     if domain != format!("{name}.netlify.app") { return Err(relay_blocked()); }
     let zip = netlify_archive(source.as_bytes())?;
     let sha256 = format!("{:x}",Sha256::digest(&zip));

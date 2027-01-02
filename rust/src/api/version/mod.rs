@@ -268,7 +268,7 @@ async fn update(
     if !production() {
         return action(
             StatusCode::FORBIDDEN,
-            "Update is only available in production build (9router CLI)",
+            "Update is only available in production build (styx-router CLI)",
         );
     }
     if !peer.as_ref().is_some_and(|Extension(p)| p.local && !p.via_proxy && p.socket.is_some_and(|ip| ip.is_loopback()))

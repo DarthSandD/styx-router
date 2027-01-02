@@ -38,9 +38,9 @@ pub(super) async fn identity(client: &reqwest::Client, access: &str) -> Result<V
             .bearer_auth(format!("workos:{jwt}"))
             .header("HTTP-Referer", "https://cline.bot")
             .header("X-Title", "Cline")
-            .header("User-Agent", format!("9Router/{VERSION}"))
+            .header("User-Agent", format!("StyxRouter/{VERSION}"))
             .header("X-Platform", std::env::consts::OS)
-            .header("X-Client-Type", "9router")
+            .header("X-Client-Type", "styx-router")
             .header("X-Client-Version", VERSION)
             .header("X-Core-Version", VERSION)
             .header("X-Is-Multiroot", "false"),

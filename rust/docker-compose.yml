@@ -1,5 +1,5 @@
 services:
-  9router:
+  styx-router:
     build: &router-build
       context: .
       target: runtime

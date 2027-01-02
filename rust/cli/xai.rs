@@ -17,11 +17,11 @@ use url::Url;
 const BODY_LIMIT: usize = 128 * 1024 * 1024;
 const RESPONSE_LIMIT: usize = 1024 * 1024;
 const IMAGE_LIMIT: u64 = (BODY_LIMIT / 4 * 3) as u64;
-const CONNECTION: &str = "x-9router-connection-id";
+const CONNECTION: &str = "x-styx-router-connection-id";
 
-/// Generate a Grok Imagine video via your 9router gateway (requires a connected xAI account — Grok Build OAuth or API key).
+/// Generate a Grok Imagine video via your styx-router gateway (requires a connected xAI account — Grok Build OAuth or API key).
 #[derive(Parser)]
-#[command(bin_name = "9router xai video", args_override_self = true)]
+#[command(bin_name = "styx-router xai video", args_override_self = true)]
 struct Video {
     /// Video description (required)
     #[arg(long)]
@@ -67,7 +67,7 @@ struct Video {
 pub fn run() -> i32 {
     let mut args = env::args_os().skip(2);
     if args.next().as_deref() != Some(std::ffi::OsStr::new("video")) {
-        eprintln!("Usage: 9router xai video --prompt <text> [options]");
+        eprintln!("Usage: styx-router xai video --prompt <text> [options]");
         return 1;
     }
     // JS accepts only separate values and checks unknown options even after help.

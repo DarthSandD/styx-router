@@ -14,7 +14,7 @@ use rcgen::{
 use std::path::{Path, PathBuf};
 use time::{Duration, OffsetDateTime};
 
-pub(crate) const ROOT_CA_SUBJECT: &str = "9Router MITM Root CA";
+pub(crate) const ROOT_CA_SUBJECT: &str = "StyxRouter MITM Root CA";
 const EXPIRY_GRACE: Duration = Duration::days(30);
 const ROOT_CA_LIFETIME: Duration = Duration::days(365 * 10);
 
@@ -49,7 +49,7 @@ pub(crate) fn generate_root_ca() -> Result<RootCa, rcgen::Error> {
     let key = KeyPair::generate()?;
     let mut dn = DistinguishedName::new();
     dn.push(DnType::CommonName, ROOT_CA_SUBJECT);
-    dn.push(DnType::OrganizationName, "9Router");
+    dn.push(DnType::OrganizationName, "StyxRouter");
     dn.push(DnType::CountryName, "US");
     let now = OffsetDateTime::now_utc();
     let mut params = CertificateParams::new(Vec::<String>::new())?;

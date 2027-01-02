@@ -4,7 +4,7 @@
 use serde_json::Value;
 
 /// Official Antigravity Hub Desktop fingerprint captured from macOS arm64.
-/// Keep this static even when 9Router runs on another OS: the provider
+/// Keep this static even when StyxRouter runs on another OS: the provider
 /// profile intentionally matches the Hub client, not the server host.
 pub(crate) const ANTIGRAVITY_IDE_VERSION: &str = "2.33.0";
 

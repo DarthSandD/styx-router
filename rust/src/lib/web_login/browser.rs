@@ -45,10 +45,10 @@ fn resolve_writable_data_dir() -> PathBuf {
     }
     if let Some(home) = home_dir() {
         if !home.as_os_str().is_empty() {
-            candidates.push(home.join(".9router"));
+            candidates.push(home.join(".styx-router"));
         }
     }
-    candidates.push(std::env::temp_dir().join("9router"));
+    candidates.push(std::env::temp_dir().join("styx-router"));
     for candidate in candidates {
         if writable_dir(&candidate) {
             return candidate;

@@ -1,5 +1,5 @@
 // Port of src/mitm/config.js: which intercepted domain/URL belongs to which
-// tool, and how a tool's raw model id maps onto a 9Router alias.
+// tool, and how a tool's raw model id maps onto a StyxRouter alias.
 use serde_json::Value;
 
 pub(crate) fn get_tool_for_host(host: &str) -> Option<&'static str> {

@@ -96,7 +96,7 @@ pub(super) fn save(home: &Path, body: &Value, reset: bool) -> Result<Value> {
         };
         let response = json!({"success": true, "profile": profile(&name, model)});
         let mut changed = false;
-        for (key, value) in [("model", model), ("model_provider", "9router")] {
+        for (key, value) in [("model", model), ("model_provider", "styx-router")] {
             if let Some(current) = doc.get(key) {
                 if current.as_str().ok_or(SAVE_FAILED)? == value {
                     continue;

@@ -36,12 +36,12 @@ async function readStatus() {
     if (data?.error != null) return null;
     if (data?.installed === false) return { installed: false };
     const auth = data?.settings?.auth;
-    if (data?.installed !== true || typeof data.has9Router !== "boolean" || !Array.isArray(auth)
-      || !auth.every(name => typeof name === "string" && name.trim()) || auth.includes("9router")) return null;
+    if (data?.installed !== true || typeof data.hasStyxRouter !== "boolean" || !Array.isArray(auth)
+      || !auth.every(name => typeof name === "string" && name.trim()) || auth.includes("styx-router")) return null;
     // Custom URLs may not match the server's router-name heuristic.
     const configured = auth.includes("openai-compatible");
-    if (data.has9Router && !configured) return null;
-    return { installed: true, configured, has9Router: data.has9Router, configuredKey: data.configuredKey,
+    if (data.hasStyxRouter && !configured) return null;
+    return { installed: true, configured, hasStyxRouter: data.hasStyxRouter, configuredKey: data.configuredKey,
       baseUrl: data.settings.baseUrl || "", model: data.settings.model || "" };
   } catch {
     return null;
@@ -74,7 +74,7 @@ export default function KiloToolCard({ tool, isExpanded, onToggle, baseUrl, apiK
   const canApply = canWrite && endpoint && keyToUse && selectedModel.trim();
   const canReset = canWrite && status.configured && !resetConfirmed;
   const configStatus = !status?.installed || writeUncertain || message?.type === "error" || applying || restoring || checking
-    ? null : status.has9Router ? "configured" : !status.configured ? "not_configured" : null;
+    ? null : status.hasStyxRouter ? "configured" : !status.configured ? "not_configured" : null;
 
   useEffect(() => {
     setSelectedApiKey({ endpoint, key: "" });
@@ -89,7 +89,7 @@ export default function KiloToolCard({ tool, isExpanded, onToggle, baseUrl, apiK
     setMessage(previous => previous?.type === "success" ? null : previous);
     setStatus(null);
     const latest = await readStatus();
-    if (latest?.has9Router) setResetConfirmed(false);
+    if (latest?.hasStyxRouter) setResetConfirmed(false);
     setSelectedApiKey({});
     setSelectedModel(latest?.model || "");
     setStatus(latest);
@@ -146,7 +146,7 @@ export default function KiloToolCard({ tool, isExpanded, onToggle, baseUrl, apiK
       setChecking(true);
       const latest = await readStatus();
       // Reset can preserve unrelated options under openai-compatible.
-      const matches = latest?.installed && (reset ? !latest.has9Router : latest.configured);
+      const matches = latest?.installed && (reset ? !latest.hasStyxRouter : latest.configured);
       setStatus(latest);
       if (rejection) return;
       if (!acknowledged || !matches) {
@@ -235,7 +235,7 @@ export default function KiloToolCard({ tool, isExpanded, onToggle, baseUrl, apiK
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">Kilo Code not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">

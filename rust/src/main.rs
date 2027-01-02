@@ -426,7 +426,7 @@ async fn serve(args: Cli) -> Result<(), Box<dyn Error + Send + Sync>> {
     let tray_mode = interface == Interface::Tray;
     let interactive = interface == Interface::Terminal;
     let terminal = std::io::stdout().is_terminal();
-    let startup_spinner = terminal.then(|| StartupSpinner::start(format!("Starting 9router v{}...", cli::CLI_VERSION)));
+    let startup_spinner = terminal.then(|| StartupSpinner::start(format!("Starting styx-router v{}...", cli::CLI_VERSION)));
     router9::api::init_console(args.log);
     let dir = cli::data_dir()?;
     let listener = match TcpListener::bind((args.host.as_str(), args.port)).await {
@@ -553,10 +553,10 @@ async fn serve(args: Cli) -> Result<(), Box<dyn Error + Send + Sync>> {
     let dashboard = cli::dashboard_address(addr);
     // A service launcher may close its output pipe as soon as it sees the bound port.
     if !terminal {
-        let _ = writeln!(std::io::stdout(), "9router listening on http://{addr}");
+        let _ = writeln!(std::io::stdout(), "styx-router listening on http://{addr}");
     }
     if tray_mode {
-        let _ = writeln!(std::io::stdout(), "\n🚀 9router v{}", cli::CLI_VERSION);
+        let _ = writeln!(std::io::stdout(), "\n🚀 styx-router v{}", cli::CLI_VERSION);
         let _ = writeln!(std::io::stdout(), "Server: http://{dashboard}");
     }
     #[cfg(not(any(windows, target_os = "linux", all(target_os = "macos", any(target_arch = "aarch64", target_arch = "x86_64")))))]
@@ -773,7 +773,7 @@ async fn start_background(addr: SocketAddr, no_browser: bool) -> std::io::Result
     }
     let mut child = cmd.spawn()?;
     let pipe = child.stdout.take().ok_or_else(|| std::io::Error::other("Missing startup pipe"))?;
-    let expected = format!("9router listening on http://{addr}");
+    let expected = format!("styx-router listening on http://{addr}");
     let mut lines = BufReader::new(pipe).lines();
     let ready = timeout(Duration::from_secs(60), async {
         while let Some(line) = lines.next_line().await? {
@@ -787,7 +787,7 @@ async fn start_background(addr: SocketAddr, no_browser: bool) -> std::io::Result
     }
     let pid = child.id().ok_or_else(|| std::io::Error::other("Background server exited"))?;
     drop(child);
-    println!("\n🔔 9Router is now running in background (PID: {pid})");
+    println!("\n🔔 StyxRouter is now running in background (PID: {pid})");
     println!("   Server: http://{}", cli::dashboard_address(addr));
     println!("\n💡 You can close this terminal. Right-click tray icon to quit.\n");
     Ok(())

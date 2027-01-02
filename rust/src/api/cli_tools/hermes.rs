@@ -231,7 +231,7 @@ impl<'a> Document<'a> {
             format!(" in profile \"{name}\"")
         };
         Ok(
-            json!({"success":true,"profile":name,"removed":removed,"kept":kept,"message":format!("9router model blocks removed{scope}")}),
+            json!({"success":true,"profile":name,"removed":removed,"kept":kept,"message":format!("styx-router model blocks removed{scope}")}),
         )
     }
 
@@ -617,7 +617,7 @@ fn save_profile(
             "success": true,
             "message": message,
             "profile": {"name": name, "dir": profile_dir, "isDefault": default},
-            "stt9Router": doc.owned(AUDIO),
+            "sttStyxRouter": doc.owned(AUDIO),
             "configPath": profile_dir.join(YAML)
         })
     };

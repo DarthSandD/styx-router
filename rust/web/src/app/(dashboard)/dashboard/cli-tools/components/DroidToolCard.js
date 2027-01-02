@@ -27,11 +27,11 @@ export default function DroidToolCard({
 }) {
   function validStatus(data) {
     if (typeof data?.installed !== "boolean" || "error" in data) return false;
-    if (!data.installed) return data.settings === null && data.has9Router === undefined;
-    if (data.settings === null) return data.has9Router === false;
+    if (!data.installed) return data.settings === null && data.hasStyxRouter === undefined;
+    if (data.settings === null) return data.hasStyxRouter === false;
     const models = data.settings?.customModels;
-    return Array.isArray(models) && data.has9Router === (models.length > 0) && models.every((m) =>
-      typeof m?.id === "string" && /^custom:9Router-(0|[1-9]\d*)$/.test(m.id) &&
+    return Array.isArray(models) && data.hasStyxRouter === (models.length > 0) && models.every((m) =>
+      typeof m?.id === "string" && /^custom:StyxRouter-(0|[1-9]\d*)$/.test(m.id) &&
       (m.model === null || typeof m.model === "string") &&
       (m.baseUrl === null || typeof m.baseUrl === "string") &&
       (m.index === null || (Number.isSafeInteger(m.index) && m.index >= 0))
@@ -55,18 +55,18 @@ export default function DroidToolCard({
 
   const endpoint = customBaseUrl || baseUrl || "";
   const target = !endpoint || endpoint.endsWith("/v1") ? endpoint : `${endpoint}/v1`;
-  const currentBaseUrl = droidStatus?.settings?.customModels?.find((m) => m.id?.startsWith("custom:9Router"))?.baseUrl || "";
+  const currentBaseUrl = droidStatus?.settings?.customModels?.find((m) => m.id?.startsWith("custom:StyxRouter"))?.baseUrl || "";
   const selectedApiKey = cliKeyFor(apiKeys, droidStatus, target, currentBaseUrl,
     keySelection?.target === target ? keySelection.key : "", !customBaseUrl);
   const hasUnknownModel = droidStatus?.settings?.customModels?.some((m) => !m.model?.trim());
-  const canConfigure = !!selectedApiKey && selectedApiKey !== "sk_9router" && !!droidStatus && !hasUnknownModel && !restoring && !applying && !checkingDroid;
+  const canConfigure = !!selectedApiKey && selectedApiKey !== "sk_styx-router" && !!droidStatus && !hasUnknownModel && !restoring && !applying && !checkingDroid;
   const canApply = canConfigure && droidStatus.installed && modelList.length > 0;
 
   const getConfigStatus = () => {
     if (!droidStatus || hasUnknownModel) return "unknown";
     if (!droidStatus.installed) return null;
-    // Check for any 9Router model entry (support multi-model: custom:9Router-0, custom:9Router-1, ...)
-    const currentConfig = droidStatus.settings?.customModels?.find(m => m.id?.startsWith("custom:9Router"));
+    // Check for any StyxRouter model entry (support multi-model: custom:StyxRouter-0, custom:StyxRouter-1, ...)
+    const currentConfig = droidStatus.settings?.customModels?.find(m => m.id?.startsWith("custom:StyxRouter"));
     if (!currentConfig) return "not_configured";
     return matchKnownEndpoint(currentConfig.baseUrl, { tunnelPublicUrl, tailscaleUrl, cloudUrl: cloudEnabled ? CLOUD_URL : null }) ? "configured" : "other";
   };
@@ -137,11 +137,11 @@ export default function DroidToolCard({
     setModalOpen(false);
   };
 
-  const canReset = droidStatus?.has9Router && !checkingDroid && !applying && !restoring;
+  const canReset = droidStatus?.hasStyxRouter && !checkingDroid && !applying && !restoring;
 
   const writeSettings = async (reset) => {
     if (checkingRef.current || !(reset ? canReset : canApply)) return;
-    if (reset && !window.confirm("Remove all 9Router models from Factory Droid, including any hidden models?")) return;
+    if (reset && !window.confirm("Remove all StyxRouter models from Factory Droid, including any hidden models?")) return;
     checkingRef.current = true;
     const setPending = reset ? setRestoring : setApplying;
     setPending(true);
@@ -173,16 +173,16 @@ export default function DroidToolCard({
       }
       const models = status.settings?.customModels;
       // GET omits external models but preserves their positions in the global index.
-      const matches = reset ? status.has9Router === false : models?.length === modelList.length &&
+      const matches = reset ? status.hasStyxRouter === false : models?.length === modelList.length &&
         new Set(modelList).size === modelList.length &&
-        models.every((m, i) => m.id === `custom:9Router-${i}` && m.model?.trim() &&
+        models.every((m, i) => m.id === `custom:StyxRouter-${i}` && m.model?.trim() &&
           m.model === modelList[i] && m.index !== null && (i === 0 || m.index > models[i - 1].index));
       if (!matches) {
         setMessage({ type: "error", text: "Could not verify the requested model list. Review the current Droid settings before making another change." });
         return;
       }
       if (!reset) rememberEndpoint(target, { tunnelPublicUrl, tailscaleUrl });
-      setMessage({ type: "success", text: reset ? "Settings reset successfully!" : "9Router models saved successfully!" });
+      setMessage({ type: "success", text: reset ? "Settings reset successfully!" : "StyxRouter models saved successfully!" });
     } catch {
       setDroidStatus(null);
     } finally {
@@ -198,7 +198,7 @@ export default function DroidToolCard({
     const settingsContent = {
       customModels: modelList.map((m, i) => ({
         model: m,
-        id: `custom:9Router-${i}`,
+        id: `custom:StyxRouter-${i}`,
         index: i,
         baseUrl: target,
         apiKey: previewKey(selectedApiKey),
@@ -248,7 +248,7 @@ export default function DroidToolCard({
         <div className="mt-4 pt-4 border-t border-border flex flex-col gap-4">
           {hasUnknownModel && (
             <p role="status" className="text-xs text-yellow-600 dark:text-yellow-400">
-              Some model IDs are hidden. Apply and Manual Config are disabled to avoid overwriting them. Review your Droid settings or reset all 9Router models.
+              Some model IDs are hidden. Apply and Manual Config are disabled to avoid overwriting them. Review your Droid settings or reset all StyxRouter models.
             </p>
           )}
           {checkingDroid && (
@@ -274,7 +274,7 @@ export default function DroidToolCard({
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">Factory Droid CLI not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">
@@ -321,12 +321,12 @@ export default function DroidToolCard({
                 />
               </div>
               {/* Current configured */}
-              {droidStatus?.settings?.customModels?.find(m => m.id?.startsWith("custom:9Router"))?.baseUrl && (
+              {droidStatus?.settings?.customModels?.find(m => m.id?.startsWith("custom:StyxRouter"))?.baseUrl && (
                 <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[8rem_auto_1fr] sm:items-center sm:gap-2">
                   <span className="text-xs font-medium text-text-muted sm:text-right">Current</span>
                   <span className="material-symbols-outlined hidden text-text-muted sm:inline" style={{ fontSize: "14px" }}>arrow_forward</span>
                   <span className="flex h-9 min-w-0 items-center truncate rounded-full px-3 text-xs text-text-muted lg-inset">
-                    {droidStatus.settings.customModels.find(m => m.id?.startsWith("custom:9Router")).baseUrl}
+                    {droidStatus.settings.customModels.find(m => m.id?.startsWith("custom:StyxRouter")).baseUrl}
                   </span>
                 </div>
               )}

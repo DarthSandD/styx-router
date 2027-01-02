@@ -382,10 +382,10 @@ fn cline_auth(
     };
     req.header("http-referer", "https://cline.bot")
         .header("x-title", "Cline")
-        .header("user-agent", format!("9Router/{version}"))
+        .header("user-agent", format!("StyxRouter/{version}"))
         .header("x-platform", platform)
         .header("x-platform-version", "unknown")
-        .header("x-client-type", "9router")
+        .header("x-client-type", "styx-router")
         .header("x-client-version", version)
         .header("x-core-version", version)
         .header("x-is-multiroot", "false")
@@ -472,7 +472,7 @@ fn catalog_request(
         };
         return req
             .bearer_auth(secret)
-            .header("x-msh-platform", "9router")
+            .header("x-msh-platform", "styx-router")
             .header("x-msh-version", env!("CARGO_PKG_VERSION"))
             .header("x-msh-device-name", "unknown")
             .header("x-msh-device-model", format!("{os} {arch}"))

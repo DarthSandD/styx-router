@@ -45,7 +45,7 @@ async fn send(build: impl Fn() -> RequestBuilder) -> Result<(u16, Value), FlowEr
 
 pub(super) async fn start(client: &Client) -> Result<(Value, Proof), FlowError> {
     let host = std::env::var("HOSTNAME").ok().filter(|s| !s.is_empty());
-    let payload = json!({"cliVersion":"9router", "host":host.as_deref().unwrap_or("9router"), "profile":"prod"});
+    let payload = json!({"cliVersion":"styx-router", "host":host.as_deref().unwrap_or("styx-router"), "profile":"prod"});
     let (status, body) = send(|| client.post(DEVICE).json(&payload)).await?;
     if !(200..300).contains(&status) {
         tracing::warn!(target: "OAUTH", status, "OpenDesign device authorization rejected");

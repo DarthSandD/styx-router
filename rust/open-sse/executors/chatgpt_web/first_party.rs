@@ -17,9 +17,9 @@ use url::Url;
 use uuid::Uuid;
 
 const CHATGPT_ORIGIN: &str = "https://chatgpt.com";
-pub(super) const FIRST_PARTY_BRIDGE_KEY: &str = "__ninerouterChatGptFirstPartyV1";
-const FIRST_PARTY_ABORT_KEY: &str = "__ninerouterChatGptAbortV1";
-const FIRST_PARTY_REQUEST_KEY: &str = "__ninerouterChatGptRequestV1";
+pub(super) const FIRST_PARTY_BRIDGE_KEY: &str = "__styx-routerChatGptFirstPartyV1";
+const FIRST_PARTY_ABORT_KEY: &str = "__styx-routerChatGptAbortV1";
+const FIRST_PARTY_REQUEST_KEY: &str = "__styx-routerChatGptRequestV1";
 const MAX_ASSET_SOURCE_BYTES: usize = 24 * 1024 * 1024;
 const MAX_CONVERSATION_RESPONSE_BYTES: usize = 16 * 1024 * 1024;
 const ASSET_FETCH_TIMEOUT: Duration = Duration::from_secs(20);

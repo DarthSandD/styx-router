@@ -21,7 +21,7 @@ fn builtin(id: &str) -> Value {
         "openrouter" | "api-airforce" => {
             json!({"HTTP-Referer": "https://endpoint-proxy.local", "X-Title": "Endpoint Proxy"})
         }
-        "chatgpt" => json!({"User-Agent": "9Router"}),
+        "chatgpt" => json!({"User-Agent": "StyxRouter"}),
         "codebuddy-cn" => {
             json!({"User-Agent": "CLI/2.108.1 CodeBuddy/2.108.1", "X-Product": "SaaS", "X-IDE-Type": "CLI", "X-IDE-Name": "CLI", "x-requested-with": "XMLHttpRequest", "x-codebuddy-request": "1"})
         }

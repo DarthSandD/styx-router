@@ -306,7 +306,7 @@ function launch(binary, update = null, recovery = null, version = pkg.version) {
   };
   for (const signal of signals) process.on(signal, forward);
   child.on("error", error => {
-    console.error("9router: native process error", error.code);
+    console.error("styx-router: native process error", error.code);
     process.exitCode = 1;
   });
   child.once("close", async (code, signal) => {
@@ -318,7 +318,7 @@ function launch(binary, update = null, recovery = null, version = pkg.version) {
         process.exitCode = 0;
         launch(original);
       } catch {
-        console.error("9router: automatic recovery failed; installation and database backups preserved");
+        console.error("styx-router: automatic recovery failed; installation and database backups preserved");
         process.exitCode = 1;
       }
       return;
@@ -330,11 +330,11 @@ function launch(binary, update = null, recovery = null, version = pkg.version) {
           fs.rmSync(update.stage, { recursive: true, force: true });
         }
       }
-      catch { console.error("9router: could not remove the unused staged update"); }
+      catch { console.error("styx-router: could not remove the unused staged update"); }
     }
     if (update && !signal && code === UPDATE_EXIT) {
       activateUpdate(update).then(({ binary, recover }) => launch(binary, null, recover, recover ? update.version : pkg.version)).catch(() => {
-        console.error("9router: update interrupted; check the preserved installation and backup before restarting");
+        console.error("styx-router: update interrupted; check the preserved installation and backup before restarting");
         process.exitCode = 1;
       });
       return;
@@ -433,7 +433,7 @@ async function copyDatabase(action, source, destination, { exact = false } = {})
       const tables = handle.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(row => row.name);
       if (String(schema?.value) !== "1" || !(legacy ? coreTables : requiredTables).every(t => tables.includes(t)) ||
           handle.prepare("PRAGMA quick_check(1)").get()?.quick_check !== "ok") {
-        throw new Error("Expected an intact 9Router SQLite v1 database");
+        throw new Error("Expected an intact StyxRouter SQLite v1 database");
       }
     };
     validate(db, repair);
@@ -731,7 +731,7 @@ async function activateUpdate(update) {
     // Inspect both names even if the helper was interrupted after the atomic exchange.
     sameDirectory(root, to);
     sameDirectory(stage, from);
-    if (result.error || result.status !== 0) console.error("9router: release exchanged; directory sync not confirmed");
+    if (result.error || result.status !== 0) console.error("styx-router: release exchanged; directory sync not confirmed");
   }
   let backup;
   let published = null;
@@ -772,7 +772,7 @@ async function activateUpdate(update) {
     verifyOriginal(root);
     if (verifiedTarget(key, { full: true }) !== oldBinary) throw new Error("Original installation changed");
     verifyNativeVersion(oldBinary);
-    console.error("9router: update failed; original installation restored or retained");
+    console.error("styx-router: update failed; original installation restored or retained");
     return oldBinary;
   }
   try {
@@ -858,7 +858,7 @@ if (require.main === module) {
     if (["--backup-db", "--restore-db"].includes(process.argv[2])) {
       if (process.argv.length !== 5) throw new Error("Expected source and new destination");
       copyDatabase(...process.argv.slice(2, 5)).catch(error => {
-        console.error("9router: database copy failed", error.code || "Check the source, Node version and new destination.");
+        console.error("styx-router: database copy failed", error.code || "Check the source, Node version and new destination.");
         process.exitCode = 1;
       });
     } else if (process.argv[2] === "--stage-update") {
@@ -866,10 +866,10 @@ if (require.main === module) {
       console.log(stageUpdate(...process.argv.slice(3)));
     } else {
       prepareUpdate().catch(() => {
-        console.error("9router: candidate unavailable; keeping installed version");
+        console.error("styx-router: candidate unavailable; keeping installed version");
         return null;
       }).then(update => launch(binary, update)).catch(() => {
-        console.error("9router: could not launch the verified installation");
+        console.error("styx-router: could not launch the verified installation");
         process.exitCode = 1;
       });
     }
@@ -878,9 +878,9 @@ if (require.main === module) {
     const incomplete = /^(?:No trusted native release|No approved web distribution|Missing approved web files|Empty web directory|Unexpected or missing entries)/.test(error.message);
     if (missing || incomplete) {
       const reason = missing ? "Missing native or web package files" : error.message;
-      console.error(`9router: ${reason}. Reinstall the official package for your platform: npm i -g ${installed.name}@latest --prefer-online`);
+      console.error(`styx-router: ${reason}. Reinstall the official package for your platform: npm i -g ${installed.name}@latest --prefer-online`);
     } else {
-      console.error("9router:", error.path ? `Cannot access package files (${error.code})` : error.message);
+      console.error("styx-router:", error.path ? `Cannot access package files (${error.code})` : error.message);
     }
     process.exitCode = 1;
   }

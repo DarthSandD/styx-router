@@ -37,12 +37,12 @@ pub(super) fn managed_endpoint(value: &Value) -> bool {
         && matches!(url.path().trim_end_matches('/'), "" | "/v1")
         && match url.host_str() {
             Some("localhost" | "127.0.0.1" | "[::1]") => url.port() == Some(20128),
-            Some("9router") => true,
+            Some("styx-router") => true,
             _ => false,
         }
 }
 fn ours(v: &Value) -> bool {
-    v.as_str().is_some_and(|s| s.starts_with("9router/"))
+    v.as_str().is_some_and(|s| s.starts_with("styx-router/"))
 }
 pub(super) fn string(v: &Value) -> Option<&str> {
     v.as_str()
@@ -84,9 +84,9 @@ fn models(b: &Value) -> Result<Vec<&str>> {
     Ok(ids)
 }
 
-const HEADER: &str = "x-9router-compact-model";
+const HEADER: &str = "x-styx-router-compact-model";
 const HEADERS: &str = "ANTHROPIC_CUSTOM_HEADERS";
-const SAVE: &str = "_9routerCompactRestore";
+const SAVE: &str = "_styx-routerCompactRestore";
 
 fn custom_claude_headers(c: &Value) -> bool {
     let Some(env) = c["env"].as_object() else {
@@ -191,8 +191,8 @@ pub(super) const UNVERIFIED: &str = "Cannot safely reset: settings ownership cou
 pub(super) const HEADER_CONFLICT: &str = "Cannot safely preserve custom headers";
 pub(super) const DESTINATION_CONFLICT: &str = "Cannot change destination while retaining existing credentials";
 const KILO_MODEL: &str = "kilocode.defaultModel";
-const KILO_MARK: &str = "_9routerKiloModelV1";
-const TRACK: &str = "_9routerManagedV1";
+const KILO_MARK: &str = "_styx-routerKiloModelV1";
+const TRACK: &str = "_styx-routerManagedV1";
 const BASE: &str = "ANTHROPIC_BASE_URL";
 const TOKEN: &str = "ANTHROPIC_AUTH_TOKEN";
 const FABLE: &str = "ANTHROPIC_DEFAULT_FABLE_MODEL";
@@ -304,7 +304,7 @@ fn claude(c: &mut Value, aux: &mut Value, b: &Value, reset: bool) -> Result<&'st
         }
         if k == TOKEN {
             let token = v.as_str().ok_or(INVALID)?.trim();
-            if token.is_empty() || ["sk_9router", "your_api_key", "<API_KEY_FROM_DASHBOARD>", "sk-..."]
+            if token.is_empty() || ["sk_styx-router", "your_api_key", "<API_KEY_FROM_DASHBOARD>", "sk-..."]
                 .iter().any(|placeholder| token.eq_ignore_ascii_case(placeholder))
             {
                 continue;
@@ -521,10 +521,10 @@ fn opencode(
     if reset {
         let message = target
             .map(|id| format!("Model \"{id}\" removed"))
-            .unwrap_or_else(|| "9Router settings removed from OpenCode".into());
+            .unwrap_or_else(|| "StyxRouter settings removed from OpenCode".into());
         let next = if let Some(id) = target {
             let Some(entries) = c
-                .pointer_mut("/provider/9router/models")
+                .pointer_mut("/provider/styx-router/models")
                 .and_then(Value::as_object_mut)
             else {
                 return Ok(message);
@@ -532,18 +532,18 @@ fn opencode(
             if entries.shift_remove(id).is_none() {
                 return Ok(message);
             }
-            entries.keys().next().map(|id| format!("9router/{id}"))
+            entries.keys().next().map(|id| format!("styx-router/{id}"))
         } else {
             None
         };
         let removed_provider = next.is_none();
         let affected = |v: &Value| {
             ours(v)
-                && (removed_provider || v.as_str().and_then(|s| s.strip_prefix("9router/")) == target)
+                && (removed_provider || v.as_str().and_then(|s| s.strip_prefix("styx-router/")) == target)
         };
         if removed_provider {
             if let Some(p) = c.get_mut("provider") {
-                remove(p, "9router");
+                remove(p, "styx-router");
             }
         }
         if affected(&c["model"]) {
@@ -569,7 +569,7 @@ fn opencode(
     const MODE: &str = "subagent";
     let ids = models(b)?;
     let p = object(&mut c["provider"])?
-        .entry("9router")
+        .entry("styx-router")
         .or_insert_with(|| json!({"npm":"@ai-sdk/openai-compatible"}));
     object(p)?;
     let opts = object(&mut p["options"])?;
@@ -597,7 +597,7 @@ fn opencode(
         json!("")
     } else {
         json!(format!(
-            "9router/{}",
+            "styx-router/{}",
             string(&b["activeModel"]).unwrap_or(ids[0])
         ))
     };
@@ -606,12 +606,12 @@ fn opencode(
     explorer.entry("description").or_insert_with(|| json!(DESCRIPTION));
     explorer.entry("mode").or_insert_with(|| json!(MODE));
     let model = string(&b["subagentModel"]).unwrap_or(ids[0]);
-    explorer.insert("model".into(), json!(format!("9router/{model}")));
+    explorer.insert("model".into(), json!(format!("styx-router/{model}")));
     Ok("OpenCode settings applied successfully!".into())
 }
 
 fn is_droid_id(id: &str) -> bool {
-    id.strip_prefix("custom:9Router-").is_some_and(|index| {
+    id.strip_prefix("custom:StyxRouter-").is_some_and(|index| {
         index == "0"
             || (!index.starts_with('0')
                 && !index.starts_with('+')
@@ -621,7 +621,7 @@ fn is_droid_id(id: &str) -> bool {
 
 fn openclaw_primary(agent: &mut Value, id: Option<&str>, default: bool) -> Result<()> {
     if let Some(id) = id {
-        let value = json!(format!("9router/{id}"));
+        let value = json!(format!("styx-router/{id}"));
         let model = &mut agent["model"];
         if model.is_object() || (default && model.is_null()) {
             object(model)?.insert("primary".into(), value);
@@ -686,7 +686,7 @@ fn openclaw(c: &mut Value, b: &Value, url: &str, key: &str, reset: bool) -> Resu
             fallbacks.iter().map(|v| string(v).map(str::trim).ok_or(UNVERIFIED)),
         );
         for selection in selections {
-            if let Some(id) = selection?.strip_prefix("9router/") {
+            if let Some(id) = selection?.strip_prefix("styx-router/") {
                 // Reset must not orphan a dependent fallback.
                 if reset {
                     return Err(UNVERIFIED);
@@ -697,7 +697,7 @@ fn openclaw(c: &mut Value, b: &Value, url: &str, key: &str, reset: bool) -> Resu
             }
         }
     }
-    let previous = &c["models"]["providers"]["9router"];
+    let previous = &c["models"]["providers"]["styx-router"];
     let moving = !reset && openclaw_moving(previous, url, key)?;
     if !reset {
         object(&mut c["agents"]["defaults"]["models"])?;
@@ -705,14 +705,14 @@ fn openclaw(c: &mut Value, b: &Value, url: &str, key: &str, reset: bool) -> Resu
     if let Some(v) = c.pointer_mut("/agents/defaults/models") {
         let entries = v.as_object_mut().ok_or(INVALID)?;
         let before = entries.len();
-        entries.retain(|k, _| k.strip_prefix("9router/").is_none_or(|id| seen.contains(id)));
+        entries.retain(|k, _| k.strip_prefix("styx-router/").is_none_or(|id| seen.contains(id)));
         if reset {
             if before != entries.len() {
                 prune(&mut c["agents"]["defaults"], "models");
             }
         } else {
             for id in &ids {
-                let entry = entries.entry(format!("9router/{id}")).or_insert_with(|| json!({}));
+                let entry = entries.entry(format!("styx-router/{id}")).or_insert_with(|| json!({}));
                 if moving && !entry.as_object().is_some_and(|m| m.keys().all(|k| k == "alias" && m.get(k).is_some_and(Value::is_string))) {
                     return Err(DESTINATION_CONFLICT);
                 }
@@ -721,12 +721,12 @@ fn openclaw(c: &mut Value, b: &Value, url: &str, key: &str, reset: bool) -> Resu
     }
     if reset {
         if let Some(v) = c.get_mut("models") {
-            if let Some(p) = v.get_mut("providers").filter(|p| p.get("9router").is_some()) {
-                remove(p, "9router");
+            if let Some(p) = v.get_mut("providers").filter(|p| p.get("styx-router").is_some()) {
+                remove(p, "styx-router");
                 prune(v, "providers");
             }
         }
-        return Ok("9Router settings removed successfully");
+        return Ok("StyxRouter settings removed successfully");
     }
     object(&mut c["models"])?;
     openclaw_provider(&mut c["models"], ids, url, key, moving)?;
@@ -753,7 +753,7 @@ pub(super) fn openclaw_agent(doc: &mut Value, b: &Value, agent: &Value) -> Resul
         .ok_or(INVALID)?;
     let url = versioned(endpoint(&b["baseUrl"])?);
     let key = string(&b["apiKey"]).unwrap_or("your_api_key");
-    let moving = openclaw_moving(&doc["providers"]["9router"], &url, key)?;
+    let moving = openclaw_moving(&doc["providers"]["styx-router"], &url, key)?;
     openclaw_provider(doc, vec![model.to_owned()], &url, key, moving)
 }
 
@@ -761,7 +761,7 @@ fn openclaw_provider(
     doc: &mut Value, ids: Vec<String>, url: &str, key: &str, moving: bool,
 ) -> Result<()> {
     let providers = object(&mut doc["providers"])?;
-    let provider = object(providers.entry("9router").or_insert_with(|| json!({})))?;
+    let provider = object(providers.entry("styx-router").or_insert_with(|| json!({})))?;
     let mut old = std::collections::HashMap::new();
     if let Some(models) = provider.remove("models") {
         let Value::Array(models) = models else { return Err(INVALID) };
@@ -825,7 +825,7 @@ fn cline_gateway_origin(value: &Value, addr: std::net::SocketAddr) -> bool {
     let host = url.host_str().unwrap_or_default();
     let bare = host.strip_prefix('[').and_then(|h| h.strip_suffix(']')).unwrap_or(host);
     let local = bare.eq_ignore_ascii_case("localhost")
-        || bare.eq_ignore_ascii_case("9router")
+        || bare.eq_ignore_ascii_case("styx-router")
         || bare.parse::<std::net::IpAddr>().is_ok_and(|ip| ip.is_loopback());
     matches!(url.scheme(), "http" | "https")
         && local
@@ -868,7 +868,7 @@ pub(super) fn adopt_cline(
     let unclaimed = !reset
         && !aux["openAiApiKey"]
             .as_str()
-            .is_some_and(|s| !s.is_empty() && s != "sk_9router");
+            .is_some_and(|s| !s.is_empty() && s != "sk_styx-router");
     if !(ours || same || unclaimed) {
         return Ok(());
     }
@@ -885,7 +885,7 @@ const KILO_AUTH: &str = "openai-compatible";
 const KILO_CUSTOM: &str = "kilocode.customProvider";
 
 pub(super) fn verify_kilo(c: &Value, aux: &Value, next: Option<&str>) -> Result<()> {
-    if c.get("9router").is_some() {
+    if c.get("styx-router").is_some() {
         return Err(UNVERIFIED);
     }
     if next.is_some() && c.get(KILO_AUTH).is_none() && aux.get(KILO_CUSTOM).is_none() {
@@ -894,7 +894,7 @@ pub(super) fn verify_kilo(c: &Value, aux: &Value, next: Option<&str>) -> Result<
     let entry = &c[KILO_AUTH];
     let custom = &aux[KILO_CUSTOM];
     if entry["type"] != "api-key"
-        || custom["name"] != "9Router"
+        || custom["name"] != "StyxRouter"
         || endpoint(&entry["baseUrl"]).is_err()
         || custom["baseURL"] != entry["baseUrl"]
         || string(&entry["apiKey"]).is_none()
@@ -939,7 +939,7 @@ pub(super) fn update(
     let key = match id {
         "openclaw" | "droid" => supplied.unwrap_or("your_api_key"),
         "pi" => {
-            let previous = &c["providers"]["9router"];
+            let previous = &c["providers"]["styx-router"];
             if reset && custom_pi_headers(previous) {
                 return Err(HEADER_CONFLICT);
             }
@@ -955,7 +955,7 @@ pub(super) fn update(
         }
         _ => supplied
             .map(str::trim)
-            .filter(|k| *k != "sk_9router")
+            .filter(|k| *k != "sk_styx-router")
             .unwrap_or(fallback),
     }
     .to_owned();
@@ -989,7 +989,7 @@ pub(super) fn update(
             remove(&mut c[TRACK], "openAiBaseUrl");
             prune(c, TRACK);
             remove(aux, TRACK);
-            "9Router settings removed from Cline"
+            "StyxRouter settings removed from Cline"
         }
         "kilo" if reset => {
             verify_kilo(c, aux, None)?;
@@ -1007,7 +1007,7 @@ pub(super) fn update(
             }
             prune(c, KILO_AUTH);
             prune(aux, KILO_CUSTOM);
-            "9Router settings removed from Kilo Code"
+            "StyxRouter settings removed from Kilo Code"
         }
         "cline" | "kilo" => {
             let (Some(model), Some(key)) = (model, supplied) else {
@@ -1081,18 +1081,18 @@ pub(super) fn update(
                 c[KILO_AUTH]["apiKey"] = json!(key);
                 c[KILO_AUTH]["baseUrl"] = json!(url);
                 c[KILO_AUTH]["model"] = json!(model);
-                aux[KILO_CUSTOM]["name"] = json!("9Router");
+                aux[KILO_CUSTOM]["name"] = json!("StyxRouter");
                 aux[KILO_CUSTOM]["baseURL"] = json!(url);
                 aux[KILO_CUSTOM]["apiKey"] = json!(key);
                 "Kilo Code settings applied successfully!"
             }
         }
-        "smelt" if reset && c["_managedBy"] != "9router" => "No managed settings to reset",
+        "smelt" if reset && c["_managedBy"] != "styx-router" => "No managed settings to reset",
         "smelt" if reset => {
             for k in ["baseUrl", "apiKey", "model", "_managedBy"] {
                 remove(c, k);
             }
-            "Smelt 9Router settings removed"
+            "Smelt StyxRouter settings removed"
         }
         "smelt" => {
             c["baseUrl"] = json!(url);
@@ -1102,31 +1102,31 @@ pub(super) fn update(
                     .or_else(|| string(&c["model"]))
                     .unwrap_or(DEFAULT_MODEL)
             );
-            c["_managedBy"] = json!("9router");
+            c["_managedBy"] = json!("styx-router");
             "Smelt settings applied successfully!"
         }
         "pi" | "crush" if reset => {
             if let Some(p) = c
                 .get_mut("providers")
-                .filter(|p| p.get("9router").is_some())
+                .filter(|p| p.get("styx-router").is_some())
             {
-                remove(p, "9router");
+                remove(p, "styx-router");
                 prune(c, "providers");
             }
             if id == "pi" {
-                "9Router removed from Pi"
+                "StyxRouter removed from Pi"
             } else {
-                "9Router removed from Crush"
+                "StyxRouter removed from Crush"
             }
         }
         "crush" => {
             let m = model.unwrap_or(DEFAULT_MODEL);
-            object(&mut c["providers"])?.insert("9router".into(),json!({"type":"openai-compat","base_url":url,"api_key":key,"models":[{"id":m,"name":m,"context_window":128000}]}));
+            object(&mut c["providers"])?.insert("styx-router".into(),json!({"type":"openai-compat","base_url":url,"api_key":key,"models":[{"id":m,"name":m,"context_window":128000}]}));
             "Crush settings applied successfully!"
         }
         "pi" => {
             let p = object(&mut c["providers"])?
-                .entry("9router")
+                .entry("styx-router")
                 .or_insert_with(|| json!({}));
             object(p)?;
             if p.get("models").is_some_and(|v| !v.is_array()) {
@@ -1152,20 +1152,20 @@ pub(super) fn update(
             if string(&p["api"]).is_none() {
                 p["api"] = json!("openai-completions");
             }
-            "Pi settings applied! Use /model in Pi to select the 9Router model."
+            "Pi settings applied! Use /model in Pi to select the StyxRouter model."
         }
         "copilot" => {
             let list = c.as_array_mut().ok_or(INVALID)?;
             if reset {
-                list.retain(|m| m["name"] != "9Router");
-                "9Router removed from Copilot config"
+                list.retain(|m| m["name"] != "StyxRouter");
+                "StyxRouter removed from Copilot config"
             } else {
                 if !b["models"].is_array() {
                     return Err("baseUrl and models are required");
                 }
                 let entries:Vec<_>=models(b)?.into_iter().map(|m|json!({"id":m,"name":m,"url":format!("{base}/chat/completions#models.ai.azure.com"),"toolCalling":true,"vision":false,"maxInputTokens":128000,"maxOutputTokens":16000})).collect();
-                let item = json!({"name":"9Router","vendor":"azure","apiKey":key,"models":entries});
-                if let Some(v) = list.iter_mut().find(|m| m["name"] == "9Router") {
+                let item = json!({"name":"StyxRouter","vendor":"azure","apiKey":key,"models":entries});
+                if let Some(v) = list.iter_mut().find(|m| m["name"] == "StyxRouter") {
                     *v = item;
                 } else {
                     list.push(item);
@@ -1175,7 +1175,7 @@ pub(super) fn update(
         }
         "droid" => {
             if reset && !c["customModels"].as_array().is_some_and(|a| !a.is_empty()) {
-                return Ok("9Router settings removed successfully".into());
+                return Ok("StyxRouter settings removed successfully".into());
             }
             let list = object(c)?
                 .entry("customModels")
@@ -1187,12 +1187,12 @@ pub(super) fn update(
                 if list.is_empty() {
                     remove(c, "customModels");
                 }
-                "9Router settings removed successfully"
+                "StyxRouter settings removed successfully"
             } else {
                 let ids = models(b)?;
                 let start = list.len();
                 for (i, m) in ids.iter().enumerate() {
-                    list.push(json!({"model":m,"id":format!("custom:9Router-{i}"),"index":i,"baseUrl":url,"apiKey":key,"displayName":m,"maxOutputTokens":131072,"noImageSupport":false,"provider":"openai"}));
+                    list.push(json!({"model":m,"id":format!("custom:StyxRouter-{i}"),"index":i,"baseUrl":url,"apiKey":key,"displayName":m,"maxOutputTokens":131072,"noImageSupport":false,"provider":"openai"}));
                 }
                 if b["activeModel"] != "" {
                     let index = ids.iter().position(|m| b["activeModel"] == *m).unwrap_or(0);

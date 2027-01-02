@@ -2,19 +2,19 @@ import pkg from "../../../package.json" with { type: "json" };
 
 // App configuration
 export const APP_CONFIG = {
-  name: "9Router Proxy",
+  name: "StyxRouter Proxy",
   description: "AI Infrastructure Management",
   version: pkg.version,
 };
 
 // GitHub configuration
 export const GITHUB_CONFIG = {
-  changelogUrl: "https://raw.githubusercontent.com/decolua/9router/refs/heads/master/CHANGELOG.md",
-  donateUrl: "https://9router.com/api/donate",
+  changelogUrl: "https://raw.githubusercontent.com/DarthSandD/styx-router/refs/heads/master/CHANGELOG.md",
+  donateUrl: "https://styx-router.com/api/donate",
 };
 
 // Updater configuration
-const npmPackageName = "9router-rs";
+const npmPackageName = "styx-router-rs";
 export const UPDATER_CONFIG = {
   npmPackageName,
   installCmd: `npm i -g ${npmPackageName}`,

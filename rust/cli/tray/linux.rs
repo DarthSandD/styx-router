@@ -81,14 +81,14 @@ impl LoginEntry {
         })).ok_or_else(|| io::Error::other("Unsupported application path"))?;
         let body = format!(r#"[Desktop Entry]
 Type=Application
-Name=9Router
-Comment=9Router API Proxy
+Name=StyxRouter
+Comment=StyxRouter API Proxy
 Exec="{executable}" --tray --skip-update
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
 "#);
-        let path = folder.join("9router.desktop");
+        let path = folder.join("styx-router.desktop");
         let present = match path.symlink_metadata() {
             Err(e) if e.kind() == io::ErrorKind::NotFound => LoginState::Missing,
             Err(e) => return Err(e),
@@ -98,7 +98,7 @@ X-GNOME-Autostart-enabled=true
                     let invalid = || io::Error::other("Unrecognized auto-start entry");
                     let exec = text.lines().find_map(|line| line.strip_prefix("Exec=")).ok_or_else(invalid)?;
                     let (node, script) = exec.strip_suffix(" --tray --skip-update").and_then(|s| s.split_once(' ')).ok_or_else(invalid)?;
-                    if !node.ends_with("/node") || !script.ends_with("/node_modules/9router/cli.js")
+                    if !node.ends_with("/node") || !script.ends_with("/node_modules/styx-router/cli.js")
                         || [node, script].iter().any(|v| !v.starts_with('/') || !v.bytes().all(|b| b.is_ascii_alphanumeric() || b"/._-+".contains(&b))
                             || v.split('/').skip(1).any(|part| matches!(part, "" | "." | "..")))
                         || text != body.replacen(&format!("\"{executable}\""), &format!("{node} {script}"), 1)
@@ -123,7 +123,7 @@ X-GNOME-Autostart-enabled=true
             if current.present != LoginState::Missing || current.path != entry.path || current.body != entry.body {
                 return Err(io::Error::other("Auto-start entry changed during setup"));
             }
-            let tmp = folder.join(format!(".9router.{}.tmp", uuid::Uuid::new_v4()));
+            let tmp = folder.join(format!(".styx-router.{}.tmp", uuid::Uuid::new_v4()));
             let mut file = fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&tmp)?;
             let result = file.write_all(entry.body.as_bytes()).and_then(|_| file.sync_all())
                 .and_then(|_| fs::hard_link(&tmp, &entry.path));
@@ -198,16 +198,16 @@ impl ksni::Tray for Item {
     const MENU_ON_ACTIVATE: bool = true;
 
     fn id(&self) -> String {
-        "9router".into()
+        "styx-router".into()
     }
 
     fn title(&self) -> String {
-        format!("9Router (Port {})", self.port)
+        format!("StyxRouter (Port {})", self.port)
     }
 
     fn tool_tip(&self) -> ksni::ToolTip {
         ksni::ToolTip {
-            title: format!("9Router - Port {}", self.port),
+            title: format!("StyxRouter - Port {}", self.port),
             description: "Server is running".into(),
             ..Default::default()
         }

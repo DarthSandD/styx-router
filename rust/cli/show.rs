@@ -22,7 +22,7 @@ pub(super) const TOOLS: &[(&str, &str, &str)] = &[
 
 /// Read local settings offline. API keys are masked. OMP supports block and inline mappings and lists.
 #[derive(Parser)]
-#[command(bin_name = "9router show", disable_help_flag = true)]
+#[command(bin_name = "styx-router show", disable_help_flag = true)]
 struct Show {
     /// claude, codex, opencode, droid, crush, kilo, cline, pi, omp or all
     tool: Vec<String>,
@@ -183,8 +183,8 @@ fn inspect_codex(path: &Path, record: &mut Value, menu: bool) -> Result<(), &'st
     const INVALID: &str = "Invalid Codex configuration";
     let raw = read_checked(path, LIMIT, "Cannot safely read Codex configuration", INVALID)?;
     let cfg = raw.parse::<toml::Table>().map_err(|_| INVALID)?;
-    let active = cfg.get("model_provider").and_then(toml::Value::as_str) == Some("9router");
-    let provider = cfg.get("model_providers").and_then(|v| v.get("9router"));
+    let active = cfg.get("model_provider").and_then(toml::Value::as_str) == Some("styx-router");
+    let provider = cfg.get("model_providers").and_then(|v| v.get("styx-router"));
     if menu {
         record["active"] = json!(active);
         record["configured"] = json!(active || provider.is_some_and(toml::Value::is_table));
@@ -215,7 +215,7 @@ fn inspect_codex(path: &Path, record: &mut Value, menu: bool) -> Result<(), &'st
 }
 
 fn is_droid_id(id: &str) -> bool {
-    id.strip_prefix("custom:9Router-").is_some_and(|index| {
+    id.strip_prefix("custom:StyxRouter-").is_some_and(|index| {
         index == "0"
             || (!index.starts_with('0')
                 && !index.starts_with('+')
@@ -405,7 +405,7 @@ pub(crate) fn parse_omp(raw: &str) -> Result<Value, &'static str> {
             cfg
         }
     };
-    let provider = &cfg["providers"]["9router"];
+    let provider = &cfg["providers"]["styx-router"];
     for obj in [&cfg, &cfg["providers"], provider, &provider["discovery"]] {
         if !obj.is_null() && !obj.is_object() { return Err(INVALID); }
     }
@@ -420,7 +420,7 @@ fn inspect_omp(path: &Path, record: &mut Value, menu: bool) -> Result<(), &'stat
     const INVALID: &str = "Invalid or unsupported OMP configuration";
     let raw = read_checked(path, OmpYaml::LIMIT, UNSAFE, INVALID)?;
     let cfg = parse_omp(&raw)?;
-    let provider = &cfg["providers"]["9router"];
+    let provider = &cfg["providers"]["styx-router"];
     if menu {
         record["configured"] = json!(provider.is_object());
         return Ok(());
@@ -474,7 +474,7 @@ fn inspect_tool(id: &str, files: &[PathBuf], record: &mut Value, menu: bool) -> 
             (&e["ANTHROPIC_BASE_URL"], &e["ANTHROPIC_AUTH_TOKEN"])
         }
         "opencode" => {
-            let p = &cfg["provider"]["9router"];
+            let p = &cfg["provider"]["styx-router"];
             add("main", &cfg["model"]);
             add("explorer", &cfg["agent"]["explorer"]["model"]);
             if let Some(map) = p["models"].as_object() {
@@ -483,7 +483,7 @@ fn inspect_tool(id: &str, files: &[PathBuf], record: &mut Value, menu: bool) -> 
                     &json!(map.keys().cloned().collect::<Vec<_>>().join(", ")),
                 );
             }
-            active = Some(text(&cfg["model"]).is_some_and(|m| m.starts_with("9router/")));
+            active = Some(text(&cfg["model"]).is_some_and(|m| m.starts_with("styx-router/")));
             (&p["options"]["baseURL"], &p["options"]["apiKey"])
         }
         "cline" => {
@@ -503,7 +503,7 @@ fn inspect_tool(id: &str, files: &[PathBuf], record: &mut Value, menu: bool) -> 
                 .into_iter()
                 .flatten()
                 .filter(|m| m["id"].as_str().is_some_and(|id| {
-                    if menu { is_droid_id(id) } else { id.starts_with("custom:9Router") }
+                    if menu { is_droid_id(id) } else { id.starts_with("custom:StyxRouter") }
                 }))
                 .collect();
             extra_keys.extend(rows.iter().filter_map(|m| text(&m["apiKey"])));
@@ -516,7 +516,7 @@ fn inspect_tool(id: &str, files: &[PathBuf], record: &mut Value, menu: bool) -> 
             (&p["baseUrl"], &p["apiKey"])
         }
         "pi" | "crush" => {
-            let p = &cfg["providers"]["9router"];
+            let p = &cfg["providers"]["styx-router"];
             let ids: Vec<_> = p["models"]
                 .as_array()
                 .into_iter()
@@ -609,11 +609,11 @@ fn print_record(r: &Value) {
         .filter_map(text)
         .collect::<Vec<_>>();
     if r["configured"] != true {
-        println!("• {name}: not configured for 9router ({})", files[0]);
+        println!("• {name}: not configured for styx-router ({})", files[0]);
         return;
     }
     let note = if r["active"] == false {
-        "  \x1b[33m(9router present but not the active provider)\x1b[0m"
+        "  \x1b[33m(styx-router present but not the active provider)\x1b[0m"
     } else {
         ""
     };
@@ -634,7 +634,7 @@ fn print_record(r: &Value) {
 pub fn run() -> i32 {
     use clap::CommandFactory;
 
-    const INVALID: &str = "Invalid show arguments. See 9router show --help";
+    const INVALID: &str = "Invalid show arguments. See styx-router show --help";
     let args: Vec<_> = env::args_os().skip(1).collect();
     if args.iter().skip(1).any(|arg| {
         arg.to_str().is_none_or(|s| {

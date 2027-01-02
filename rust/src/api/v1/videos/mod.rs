@@ -770,7 +770,7 @@ async fn handle(
             let connection = HeaderValue::from_str(&saved.connection.id)
                 .map_err(|_| Failure(500, "Invalid video connection".into()))?;
             let mut response = terminal_response(&provider, &target, status);
-            response.headers_mut().insert("x-9router-connection-id", connection);
+            response.headers_mut().insert("x-styx-router-connection-id", connection);
             return Ok(response);
         }
         Job {
@@ -1005,7 +1005,7 @@ async fn execute(
                 }
                 response
                     .headers_mut()
-                    .insert("x-9router-connection-id", connection);
+                    .insert("x-styx-router-connection-id", connection);
                 return Ok(response);
             }
             Err(e) if matches!(e.0, 401 | 403 | 429) => {

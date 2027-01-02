@@ -8,7 +8,7 @@ use serde_json::{Value,json};
 use std::{collections::HashMap, net::IpAddr, sync::Arc, time::{Duration,Instant}};
 use tokio::sync::Mutex;
 
-const RESET_HINT: &str = "Forgot password? Reset to default via 9Router CLI → Settings → Reset Password to Default.";
+const RESET_HINT: &str = "Forgot password? Reset to default via StyxRouter CLI → Settings → Reset Password to Default.";
 const DELAYS: [u64;4] = [30,120,600,1800];
 const WINDOW: Duration = Duration::from_secs(3600);
 const MAX_FAILS: usize = 5;

@@ -15,12 +15,12 @@ use uuid::Uuid;
 
 type Object = Map<String, Value>;
 type Checked<T> = Result<T, Issue>;
-const DROID_ID_PREFIX: &str = "custom:9Router-";
+const DROID_ID_PREFIX: &str = "custom:StyxRouter-";
 const EXPLORER_DESCRIPTION: &str = "Fast explorer subagent for codebase exploration";
 const EXPLORER_MODE: &str = "subagent";
-const ROUTER: &str = "9router";
+const ROUTER: &str = "styx-router";
 const COMPAT: &str = "openai-compatible";
-const CLINE_TRACK: &str = "_9routerManagedV1";
+const CLINE_TRACK: &str = "_styx-routerManagedV1";
 const CLINE_MODES: [(&str, &str, &str); 2] = [
     ("actModeApiProvider", "openAiModelId", "actModeOpenAiBaseUrl"),
     ("planModeApiProvider", "planModeOpenAiModelId", "planModeOpenAiBaseUrl"),
@@ -59,7 +59,7 @@ impl OmpYaml {
     pub(crate) const MAX_FIELD_BYTES: usize = 256;
 }
 pub(crate) struct CodexConfig;
-const CODEX_NOTICE: &str = "Codex: model, provider, subagent settings and credentials. Managed fields backup: config.toml.9router.bak. Reset restores unchanged managed fields only.";
+const CODEX_NOTICE: &str = "Codex: model, provider, subagent settings and credentials. Managed fields backup: config.toml.styx-router.bak. Reset restores unchanged managed fields only.";
 
 #[derive(Debug, PartialEq, Eq)]
 enum Issue {
@@ -324,7 +324,7 @@ fn validate(target: Target, root: &Object, apply: Option<&Choice<'_>>, reset_ori
             if let Some(agent) = child(root, "agent")? {
                 if let Some(explorer) = child(agent, "explorer")? {
                     if apply.is_some()
-                        || string(explorer, "model")?.is_some_and(|m| m.starts_with("9router/"))
+                        || string(explorer, "model")?.is_some_and(|m| m.starts_with("styx-router/"))
                     {
                         fields(
                             explorer,
@@ -503,7 +503,7 @@ fn managed_endpoint(value: Option<&str>, expected: Option<&str>) -> bool {
         return raw.strip_prefix(origin).is_some_and(|path| matches!(path, "" | "/" | "/v1" | "/v1/"));
     }
     if !matches!(url.scheme(), "http" | "https")
-        || !matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "9router"))
+        || !matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "styx-router"))
         || url.port().map(|p| p.to_string()).as_deref() != Some(super::DEFAULT_PORT)
     {
         return false;
@@ -519,10 +519,10 @@ fn reset_notice(target: Target) -> &'static str {
         Target::Kilo => "Kilo: remove managed fields only with matching --api-key and --model.",
         Target::ClineState => "Cline: reset only when both modes use the shared URL and match --model and --api-key.",
         Target::Codex => CODEX_NOTICE,
-        Target::Omp => "OMP: remove only providers.9router in models.yml.",
-        Target::Opencode => "OpenCode: remove the 9router provider and its main and explorer model selections.",
-        Target::Droid => "Droid: remove custom models with reserved 9Router IDs.",
-        Target::Crush | Target::Pi => "Remove only the 9router provider, including its models and key.",
+        Target::Omp => "OMP: remove only providers.styx-router in models.yml.",
+        Target::Opencode => "OpenCode: remove the styx-router provider and its main and explorer model selections.",
+        Target::Droid => "Droid: remove custom models with reserved StyxRouter IDs.",
+        Target::Crush | Target::Pi => "Remove only the styx-router provider, including its models and key.",
         Target::ClineSecrets => "Cline: remove the managed shared OpenAI key.",
     }
 }
@@ -530,11 +530,11 @@ fn reset_notice(target: Target) -> &'static str {
 fn describe_reset(target: Target) {
     eprintln!("{}", reset_notice(target));
     if target == Target::ClineState {
-        eprintln!("Reset requires matching ownership records and the supplied URL, otherwise HTTP(S) localhost, 127.0.0.1, [::1] or 9router on port {}, root or /v1 only. Command-line arguments may be visible to other processes.", super::DEFAULT_PORT);
+        eprintln!("Reset requires matching ownership records and the supplied URL, otherwise HTTP(S) localhost, 127.0.0.1, [::1] or styx-router on port {}, root or /v1 only. Command-line arguments may be visible to other processes.", super::DEFAULT_PORT);
         return;
     }
     if matches!(target, Target::Claude | Target::Kilo) {
-        eprintln!("Managed URL: supplied gateway, otherwise HTTP(S) localhost, 127.0.0.1, [::1] or 9router on port {}, root or /v1 only. Other URLs are skipped.", super::DEFAULT_PORT);
+        eprintln!("Managed URL: supplied gateway, otherwise HTTP(S) localhost, 127.0.0.1, [::1] or styx-router on port {}, root or /v1 only. Other URLs are skipped.", super::DEFAULT_PORT);
     }
     if matches!(target, Target::Claude | Target::Kilo) {
         eprintln!("Shared settings are skipped unless an existing --api-key matches. Command-line arguments may be visible to other processes.");
@@ -626,8 +626,8 @@ fn transform(
                     modalities.insert("input".into(), json!(["text", "image"]));
                     modalities.insert("output".into(), json!(["text"]));
                 }
-                root.insert("model".into(), json!(format!("9router/{}", a.model)));
-                let explorer = format!("9router/{}", a.explorer.unwrap_or(a.model));
+                root.insert("model".into(), json!(format!("styx-router/{}", a.model)));
+                let explorer = format!("styx-router/{}", a.explorer.unwrap_or(a.model));
                 let agent = object(object(root, "agent")?, "explorer")?;
                 agent.entry("description").or_insert_with(|| EXPLORER_DESCRIPTION.into());
                 agent.entry("mode").or_insert_with(|| EXPLORER_MODE.into());
@@ -636,14 +636,14 @@ fn transform(
                 if root.contains_key("provider") {
                     object(root, "provider")?.shift_remove(ROUTER);
                 }
-                if string(root, "model")?.is_some_and(|s| s.starts_with("9router/")) {
+                if string(root, "model")?.is_some_and(|s| s.starts_with("styx-router/")) {
                     root.shift_remove("model");
                 }
                 if root.contains_key("agent") {
                     let agent = object(root, "agent")?;
                     if agent.contains_key("explorer")
                         && string(object(agent, "explorer")?, "model")?
-                            .is_some_and(|s| s.starts_with("9router/"))
+                            .is_some_and(|s| s.starts_with("styx-router/"))
                     {
                         let explorer = object(agent, "explorer")?;
                         explorer.shift_remove("model");
@@ -824,7 +824,7 @@ fn server_model(tool: Target, data: &Value) -> Option<&str> {
     let settings = &data["settings"];
     let model = match tool {
         Target::Codex => data["codex"]["activeModel"].as_str().filter(|m| CodexConfig::valid(m))?,
-        Target::Opencode => config["model"].as_str()?.strip_prefix("9router/")?,
+        Target::Opencode => config["model"].as_str()?.strip_prefix("styx-router/")?,
         Target::Droid => {
             let mut found = None;
             for row in settings["customModels"].as_array()? {
@@ -858,7 +858,7 @@ fn server_model(tool: Target, data: &Value) -> Option<&str> {
 
 /// Configure selected CLI tools. Confirm interactively or explicitly with --yes.
 #[derive(Parser)]
-#[command(bin_name = "9router connect", disable_help_flag = true)]
+#[command(bin_name = "styx-router connect", disable_help_flag = true)]
 struct Options {
     /// Confirm changes to the specified tools without prompting. Requires --tools.
     #[arg(long, requires = "tools", conflicts_with_all = ["save", "print_env"])]
@@ -945,7 +945,7 @@ fn input_byte() -> Result<u8, &'static str> {
 }
 
 fn prompt_password() -> Result<String, &'static str> {
-    prompt_hidden("9router dashboard password (hidden):")
+    prompt_hidden("styx-router dashboard password (hidden):")
 }
 
 fn prompt_hidden(label: &str) -> Result<String, &'static str> {
@@ -1030,7 +1030,7 @@ fn selection(raw: &str) -> Result<Vec<(&'static str, Target, Vec<PathBuf>)>, &'s
             other => other,
         };
         if id != "all" && !TOOLS.iter().any(|t| t.0 == id) {
-            return Err("Unknown or unsupported tool. See 9router connect --help");
+            return Err("Unknown or unsupported tool. See styx-router connect --help");
         }
         selected.push(id.to_owned());
     }
@@ -1140,7 +1140,7 @@ fn put(path: &Path, before: Option<&[u8]>, bytes: &[u8], cline: bool) -> Checked
     }
     dirs.recursive(true).create(dir)?;
     safe_path(path)?;
-    let tmp = dir.join(format!(".9router-{}", Uuid::new_v4()));
+    let tmp = dir.join(format!(".styx-router-{}", Uuid::new_v4()));
     let mut file = opts.create_new(true).write(true).open(&tmp)?;
     let result = (|| -> Checked<()> {
         file.write_all(bytes)?;
@@ -1332,7 +1332,7 @@ fn configure(
     for change in changes.iter().filter(|_| choice.is_some()) {
         if let Some(old) = &change.before {
             let mut name = change.path.as_os_str().to_owned();
-            name.push(".bak-9router");
+            name.push(".bak-styx-router");
             let backup = PathBuf::from(name);
             match backup.symlink_metadata() {
                 Err(e) if e.kind() == io::ErrorKind::NotFound => put(&backup, None, old, false)?,
@@ -1492,7 +1492,7 @@ const STORE_ERROR: &str = "Cannot save dashboard password in the OS credential s
 mod login_store {
     use std::{ffi::c_void, ptr};
     type Ref = *mut c_void;
-    const SERVICE: &[u8] = b"9router.connect";
+    const SERVICE: &[u8] = b"styx-router.connect";
     const NOT_FOUND: i32 = -25300;
 
     #[link(name = "Security", kind = "framework")]
@@ -1561,7 +1561,7 @@ mod login_store {
         fn CredFree(value: *mut Credential);
     }
     pub fn access(origin: &str, save: Option<&str>) -> Result<Option<String>, ()> {
-        let mut target: Vec<u16> = format!("9router.connect:{origin}\0").encode_utf16().collect();
+        let mut target: Vec<u16> = format!("styx-router.connect:{origin}\0").encode_utf16().collect();
         // CredWrite copies the input; CredRead allocates one block released by CredFree.
         unsafe {
             if let Some(password) = save {
@@ -1593,11 +1593,11 @@ mod login_store {
         let mut cmd = Command::new("/usr/bin/secret-tool");
         cmd.stderr(Stdio::null()).env_remove("NINE_ROUTER_PASSWORD");
         if save.is_some() {
-            cmd.args(["store", "--label=9Router dashboard"]).stdin(Stdio::piped()).stdout(Stdio::null());
+            cmd.args(["store", "--label=StyxRouter dashboard"]).stdin(Stdio::piped()).stdout(Stdio::null());
         } else {
             cmd.arg("lookup").stdin(Stdio::null()).stdout(Stdio::piped());
         }
-        cmd.args(["service", "9router.connect", "origin", origin]);
+        cmd.args(["service", "styx-router.connect", "origin", origin]);
         if let Some(password) = save {
             let mut child = cmd.spawn().map_err(|_| ())?;
             let sent = child.stdin.take().ok_or(())?.write_all(password.as_bytes());
@@ -1633,7 +1633,7 @@ async fn credentials(
             }
         },
     };
-    let name = opts.key_name.as_deref().unwrap_or("cli-9router");
+    let name = opts.key_name.as_deref().unwrap_or("cli-styx-router");
     if name.is_empty() || name.len() > 64 || name.chars().any(char::is_control) {
         return Err("Invalid key name");
     }
@@ -1794,7 +1794,7 @@ impl super::Terminal<'_> {
         let origin = format!("http://{addr}");
         let mut body = if bulk { json!({"applyToAll":true}) } else if claw { json!({}) } else { json!({"profile":profile}) };
         let (question, action) = if reset {
-            (format!("Remove 9Router model settings from {title}?"), "RESET")
+            (format!("Remove StyxRouter model settings from {title}?"), "RESET")
         } else {
             let default = claw.then_some("cc/claude-sonnet-4-5-20250929");
             let Some(model) = self.setup_model(&title, default).await? else { return Ok(()) };
@@ -1916,14 +1916,14 @@ impl super::Terminal<'_> {
                 if reset {
                     describe_reset(*target);
                 } else if let Some((label, _)) = tier {
-                    println!("Set the {label} model and preserve other tiers. First backup: .bak-9router");
+                    println!("Set the {label} model and preserve other tiers. First backup: .bak-styx-router");
                 } else if *target == Target::Codex {
                     println!("{CODEX_NOTICE}");
                 } else if *target == Target::Omp {
-                    println!("Only providers.9router in models.yml will change. First backup: .bak-9router");
+                    println!("Only providers.styx-router in models.yml will change. First backup: .bak-styx-router");
                 } else {
                     println!(
-                        "This may overwrite or remove models and shared credentials, including non-9router values. First backup: .bak-9router"
+                        "This may overwrite or remove models and shared credentials, including non-styx-router values. First backup: .bak-styx-router"
                     );
                 }
                 let origin = format!("http://{addr}");
@@ -1940,7 +1940,7 @@ impl super::Terminal<'_> {
                     }
                     if matches!(*target, Target::Claude | Target::Kilo | Target::ClineState) {
                         if !self.hidden_input_available() { continue; }
-                        remove_key = self.hidden_line("Current 9Router API key").await?;
+                        remove_key = self.hidden_line("Current StyxRouter API key").await?;
                         if !remove_key.as_deref().is_some_and(valid_key) { continue; }
                         if *target != Target::Claude {
                             let value = self.read_prompt("Current model:", true).await?;
@@ -2152,10 +2152,10 @@ async fn execute(mut opts: Options) -> Result<i32, &'static str> {
             eprintln!("{CODEX_NOTICE}");
         }
         if tools.iter().all(|t| t.1 == Target::Omp) {
-            eprintln!("Replace only providers.9router in models.yml. First backup: .bak-9router");
+            eprintln!("Replace only providers.styx-router in models.yml. First backup: .bak-styx-router");
         } else if tools.iter().any(|t| t.1 != Target::Codex) {
             eprintln!(
-                "Replace selected provider settings, models and shared credentials (including non-9router values). First backup outside Codex: .bak-9router"
+                "Replace selected provider settings, models and shared credentials (including non-styx-router values). First backup outside Codex: .bak-styx-router"
             );
         }
     }
@@ -2165,7 +2165,7 @@ async fn execute(mut opts: Options) -> Result<i32, &'static str> {
     if opts.reset && tools.iter().any(|t| matches!(t.1, Target::Claude | Target::Kilo | Target::ClineState)) {
         if opts.api_key.is_none() {
             if opts.yes { return Err("Supply --api-key to confirm reset ownership"); }
-            opts.api_key = Some(prompt_hidden("Current 9Router API key (hidden):")?);
+            opts.api_key = Some(prompt_hidden("Current StyxRouter API key (hidden):")?);
         }
         if !opts.api_key.as_deref().is_some_and(valid_key) { return Err("Invalid API key"); }
         if tools.iter().any(|t| matches!(t.1, Target::Kilo | Target::ClineState)) {
@@ -2323,13 +2323,13 @@ async fn execute(mut opts: Options) -> Result<i32, &'static str> {
             Ok(true) => {
                 updated.push(id);
                 if let Some(applied) = &choice {
-                    let mut command = String::from("9router connect");
+                    let mut command = String::from("styx-router connect");
                     if matches!(target, Target::Claude | Target::Kilo | Target::ClineState) {
                         if origin.bytes().all(|b| b.is_ascii_alphanumeric() || b":/.-_[]".contains(&b)) {
                             command.push_str(&format!(" \"{origin}\""));
                         } else {
                             println!("{id}: updated");
-                            eprintln!("{id}: run 9router connect with the exact gateway origin as a shell-escaped argument followed by --reset --tools {id}. Enter the original model if prompted.");
+                            eprintln!("{id}: run styx-router connect with the exact gateway origin as a shell-escaped argument followed by --reset --tools {id}. Enter the original model if prompted.");
                             continue;
                         }
                     }
@@ -2362,7 +2362,7 @@ async fn execute(mut opts: Options) -> Result<i32, &'static str> {
         }
         println!("Restart the tools to apply.");
         if !opts.reset {
-            println!("Remove 9Router settings (not a full backup restore):");
+            println!("Remove StyxRouter settings (not a full backup restore):");
             if updated.iter().any(|id| matches!(*id, "claude" | "kilo" | "cline")) {
                 println!("Claude, Kilo and Cline require the original API key at the hidden prompt. Reset does not contact the server.");
             }
@@ -2382,7 +2382,7 @@ pub async fn run() -> i32 {
     let opts = match Options::try_parse_from(env::args_os().skip(1)) {
         Ok(opts) => opts,
         Err(_) => {
-            eprintln!("Invalid connect arguments. See 9router connect --help");
+            eprintln!("Invalid connect arguments. See styx-router connect --help");
             return 1;
         }
     };

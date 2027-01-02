@@ -460,7 +460,7 @@ fn filter_result(frame: &mut Value) {
                 })
                 .unwrap_or(out.len());
             out.truncate(end);
-            out.push_str(&format!("\n\n... [truncated {} chars by 9router bridge. Page is large; ask user to scroll/navigate to a specific section, or click an element with the refs shown above]", original.saturating_sub(kept)));
+            out.push_str(&format!("\n\n... [truncated {} chars by styx-router bridge. Page is large; ask user to scroll/navigate to a specific section, or click an element with the refs shown above]", original.saturating_sub(kept)));
         }
         block["text"] = Value::String(out);
     }
@@ -526,7 +526,7 @@ fn collapse(text: &str) -> String {
             let omitted = end - i - KEEP_HEAD - KEEP_TAIL;
             out.push_str(&lines[i..siblings[KEEP_HEAD]].join("\n"));
             out.push_str(&format!(
-                "\n{indent}... [{omitted} similar \"{name}\" items omitted by 9router bridge]\n"
+                "\n{indent}... [{omitted} similar \"{name}\" items omitted by styx-router bridge]\n"
             ));
             out.push_str(&lines[siblings[siblings.len() - KEEP_TAIL]..end].join("\n"));
         } else {
@@ -732,7 +732,7 @@ impl Session {
                 };
                 json!({
                     "protocolVersion":version,"capabilities":{"tools":{}},
-                    "serverInfo":{"name":"9router-catalog","version":env!("CARGO_PKG_VERSION")},
+                    "serverInfo":{"name":"styx-router-catalog","version":env!("CARGO_PKG_VERSION")},
                     "instructions":"Catalog only. Tool execution is disabled."
                 })
             }

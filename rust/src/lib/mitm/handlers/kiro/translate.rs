@@ -1,7 +1,7 @@
 // Port of the pure data-transform half of src/mitm/handlers/kiro.js:
 // CodeWhisperer (AWS) request shape → OpenAI messages[], and OpenAI SSE
 // chunks → Kiro's binary EventStream events. No I/O here — the HTTP
-// dispatch to 9Router's own /v1/chat/completions lives in `mod.rs`.
+// dispatch to StyxRouter's own /v1/chat/completions lives in `mod.rs`.
 use super::event_stream::{build_frame, initial_response_frame};
 use bytes::Bytes;
 use serde_json::{Value, json};

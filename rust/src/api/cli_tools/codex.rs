@@ -6,8 +6,8 @@ use super::{
 use toml::{Table, Value as Item};
 
 const CONFIG: &str = ".codex/config.toml";
-const BACKUP: &str = ".codex/config.toml.9router.bak";
-const PROVIDER: &str = "9router";
+const BACKUP: &str = ".codex/config.toml.styx-router.bak";
+const PROVIDER: &str = "styx-router";
 const REQUIRED: &str = "baseUrl, apiKey and model are required";
 const ROOT: &[&str] = &["model", "model_provider"];
 const AGENT_KEYS: &[&str] = &["default_subagent_model", "subagent"];
@@ -270,7 +270,7 @@ fn update(doc: &mut Table, body: &Value) -> Result<()> {
     let mut headers = Table::new();
     headers.insert("Authorization".into(), format!("Bearer {key}").into());
     let mut provider = Table::new();
-    provider.insert("name".into(), "9Router".into());
+    provider.insert("name".into(), "StyxRouter".into());
     provider.insert("base_url".into(), versioned(base).into());
     provider.insert("wire_api".into(), "responses".into());
     provider.insert("http_headers".into(), Item::Table(headers));
@@ -297,7 +297,7 @@ fn save_settings(home: &Path, body: &Value, reset: bool) -> Result<(Value, bool)
         return Ok((json!({"success":true,"message":"No config file to reset"}), false));
     }
     let saved = store::load(home, BACKUP).map_err(|_| FAILED)?;
-    let removed = json!({"success":true,"message":"9Router settings removed successfully"});
+    let removed = json!({"success":true,"message":"StyxRouter settings removed successfully"});
     let mut doc: Table = before
         .as_deref()
         .map(parse)
@@ -313,7 +313,7 @@ fn save_settings(home: &Path, body: &Value, reset: bool) -> Result<(Value, bool)
         if active == Some(PROVIDER) || providers.is_some_and(|p| p.contains_key(PROVIDER)) {
             return Err(UNVERIFIED);
         }
-        return Ok((json!({"success":true,"message":"No 9Router settings to reset"}), false));
+        return Ok((json!({"success":true,"message":"No StyxRouter settings to reset"}), false));
     }
     if let Some(agents) = doc.get("agents") {
         let agents = agents.as_table().ok_or(INVALID)?;
@@ -380,7 +380,7 @@ fn save_settings(home: &Path, body: &Value, reset: bool) -> Result<(Value, bool)
         {
             return Ok((json!({
                 "success": true,
-                "message": "Codex settings restored; 9Router configuration retained",
+                "message": "Codex settings restored; StyxRouter configuration retained",
             }), changed));
         }
         return Ok((removed, changed));

@@ -19,12 +19,12 @@ function configState(status) {
   if (!status || status.error || typeof status.installed !== "boolean") return "unknown";
   if (!status.installed) return "missing";
   const info = status.codex;
-  if (typeof status.has9Router !== "boolean" || !info ||
+  if (typeof status.hasStyxRouter !== "boolean" || !info ||
       [info.isActive, info.hasBaseUrl, info.hasSubagentModel].some(value => typeof value !== "boolean") ||
       [info.activeModel, info.subagentModel].some(value => value !== null && (typeof value !== "string" || !value.trim())) ||
-      (!status.has9Router && (info.isActive || info.hasBaseUrl)) ||
+      (!status.hasStyxRouter && (info.isActive || info.hasBaseUrl)) ||
       (!info.hasSubagentModel && info.subagentModel)) return "unknown";
-  if (!status.has9Router) return "not_configured";
+  if (!status.hasStyxRouter) return "not_configured";
   return info.isActive && info.hasBaseUrl ? "configured" : "other";
 }
 
@@ -198,7 +198,7 @@ export default function CodexToolCard({ tool, isExpanded, onToggle, baseUrl, api
   };
 
   const saveSettings = async (reset) => {
-    if (busy.current || checkingCodex || (reset ? !codexStatus?.has9Router : !canApply)) return;
+    if (busy.current || checkingCodex || (reset ? !codexStatus?.hasStyxRouter : !canApply)) return;
     if (reset && !window.confirm("Restore the previous Codex settings?")) return;
     busy.current = true;
     const setPending = reset ? setRestoring : setApplying;
@@ -226,7 +226,7 @@ export default function CodexToolCard({ tool, isExpanded, onToggle, baseUrl, api
         return;
       }
       if (!res.ok || (await res.json())?.success !== true) throw new Error();
-      setMessage({ type: "success", text: reset ? "Reset completed. Restoring model settings can leave 9Router configured. Check the current status." : "Settings applied successfully!" });
+      setMessage({ type: "success", text: reset ? "Reset completed. Restoring model settings can leave StyxRouter configured. Check the current status." : "Settings applied successfully!" });
     } catch {
       setMessage({ type: "error", text: "Could not confirm the change. Check the current settings before trying again." });
     } finally {
@@ -242,16 +242,16 @@ export default function CodexToolCard({ tool, isExpanded, onToggle, baseUrl, api
   };
 
   const getManualConfigs = () => {
-    let configContent = `# 9Router Configuration for Codex CLI
+    let configContent = `# StyxRouter Configuration for Codex CLI
 model = ${JSON.stringify(mainModel || "<MODEL>")}
-model_provider = "9router"
+model_provider = "styx-router"
 
-[model_providers.9router]
-name = "9Router"
+[model_providers.styx-router]
+name = "StyxRouter"
 base_url = "<ENDPOINT>/v1"
 wire_api = "responses"
 
-[model_providers.9router.http_headers]
+[model_providers.styx-router.http_headers]
 Authorization = "Bearer <API_KEY_FROM_DASHBOARD>"
 `;
     if (subagentOverride) {
@@ -312,7 +312,7 @@ default_subagent_model = ${JSON.stringify(subagentOverride)}
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">Codex CLI not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">
@@ -436,7 +436,7 @@ default_subagent_model = ${JSON.stringify(subagentOverride)}
                 <Button variant="primary" size="md" onClick={() => saveSettings(false)} disabled={!canApply} loading={applying}>
                   <span className="material-symbols-outlined text-[14px] mr-1">save</span>Apply
                 </Button>
-                <Button variant="secondary" size="md" onClick={() => saveSettings(true)} disabled={!codexStatus.has9Router || restoring || applying} loading={restoring}>
+                <Button variant="secondary" size="md" onClick={() => saveSettings(true)} disabled={!codexStatus.hasStyxRouter || restoring || applying} loading={restoring}>
                   <span className="material-symbols-outlined text-[14px] mr-1">restore</span>Reset
                 </Button>
                 <Button variant="ghost" size="md" onClick={() => setShowManualConfigModal(true)}>

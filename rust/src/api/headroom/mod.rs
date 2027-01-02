@@ -449,7 +449,7 @@ mod windows_owner {
     }
 
     fn name(key: Uuid) -> Vec<u16> {
-        format!("Local\\9router-headroom-{key}\0").encode_utf16().collect()
+        format!("Local\\styx-router-headroom-{key}\0").encode_utf16().collect()
     }
 
     fn created(process: RawHandle) -> Option<u64> {
@@ -641,7 +641,7 @@ fn valid_json(headers: &axum::http::HeaderMap) -> bool {
 }
 
 async fn approve(State(pool): State<SqlitePool>, Extension(peer): Extension<Peer>, headers: axum::http::HeaderMap, body: Bytes) -> Response {
-    if !host(&peer, &headers, true) { return failure(StatusCode::FORBIDDEN, "Approve on the 9Router host"); }
+    if !host(&peer, &headers, true) { return failure(StatusCode::FORBIDDEN, "Approve on the StyxRouter host"); }
     if !valid_json(&headers) { return failure(StatusCode::UNSUPPORTED_MEDIA_TYPE, "Expected JSON"); }
     let input = serde_json::from_slice::<Value>(&body).unwrap_or_default();
     let Some(url) = input["url"].as_str().filter(|_| input["approve"] == true) else {
@@ -710,7 +710,7 @@ async fn status(
 async fn extras(Extension(peer): Extension<Peer>, headers: axum::http::HeaderMap, Query(query): Query<HashMap<String, String>>) -> Response {
     if query.get("log").is_some_and(|v| v == "1") {
         if !peer.local || peer.via_proxy || !crate::api::cli_tools::cowork_origin(&peer, &headers, false) {
-            return failure(StatusCode::FORBIDDEN, "Manage Headroom packages on the 9Router host.");
+            return failure(StatusCode::FORBIDDEN, "Manage Headroom packages on the StyxRouter host.");
         }
         let log = log_tail().iter().cloned().collect::<Vec<_>>().join("\n");
         return response(StatusCode::OK, json!({"log":log}));
@@ -865,7 +865,7 @@ async fn launch(
         return Err(error(
             StatusCode::BAD_REQUEST,
             "EXTERNAL_PROXY",
-            "External Headroom proxies must be started outside 9Router",
+            "External Headroom proxies must be started outside StyxRouter",
         ));
     }
     let ipv6 = url.host_str() == Some("[::1]");

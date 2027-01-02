@@ -21,7 +21,7 @@ const MAX_JSON: usize = 32 * 1024 * 1024;
 const MAX_LINE: usize = 8 * 1024 * 1024;
 const CONTINUATION: &str = "CONTINUATION";
 // The real Antigravity Hub desktop client's own fingerprint; Google's backend gates the
-// product license on this (sending 9Router's own identity here gets SUBSCRIPTION_REQUIRED).
+// product license on this (sending StyxRouter's own identity here gets SUBSCRIPTION_REQUIRED).
 const AGENT: &str = "antigravity/hub/2.33.0 darwin/arm64";
 // The real Antigravity client always opens its system prompt with this identity; a
 // request missing it reads as not-the-real-client to Google's traffic-shape checks.
@@ -36,7 +36,7 @@ const REFUSAL_BASE: Duration = Duration::from_secs(2 * 60);
 const REFUSAL_MAX: Duration = Duration::from_secs(30 * 60);
 const STRIKE_WINDOW: Duration = Duration::from_secs(60 * 60);
 const MAX_REFUSALS: usize = 500;
-const REPLAY: &str = "9router is not resending it to Antigravity";
+const REPLAY: &str = "styx-router is not resending it to Antigravity";
 
 type RefusalKey = [u8; 32];
 struct Refusal {

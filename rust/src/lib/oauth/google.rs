@@ -27,7 +27,7 @@ fn proof_time() -> i64 {
 }
 
 fn client_secret(provider: Provider) -> Result<String, FlowError> {
-    // Reverse-engineered native-app OAuth secret, the same public constant 9router's
+    // Reverse-engineered native-app OAuth secret, the same public constant styx-router's
     // JS build ships as a literal in open-sse/providers/shared.js / registry/google-ai-plan.js.
     Ok(match provider {
         Provider::Antigravity => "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",

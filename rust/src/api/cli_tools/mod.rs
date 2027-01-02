@@ -419,7 +419,7 @@ async fn mitm_start(
     }
     if !mitm_check_privilege(&pwd) {
         let message = if cfg!(windows) {
-            "Administrator required — restart 9Router as Administrator"
+            "Administrator required — restart StyxRouter as Administrator"
         } else {
             "Root or sudo password required to start MITM"
         };
@@ -505,7 +505,7 @@ async fn mitm_patch(
     }
     if !mitm_check_privilege(&pwd) {
         let message = if cfg!(windows) {
-            "Administrator required — restart 9Router as Administrator"
+            "Administrator required — restart StyxRouter as Administrator"
         } else {
             "Root or sudo password required to modify DNS"
         };
@@ -927,7 +927,7 @@ fn cowork_defaults() -> Value {
 }
 
 // Display-only tool names; never translated into Claude tool execution permissions.
-const COWORK_TOOL_METADATA: &str = "_9routerToolNames";
+const COWORK_TOOL_METADATA: &str = "_styx-routerToolNames";
 
 fn cowork_tool_names<'a>(prefix: &str, tools: impl Iterator<Item = &'a str>) -> Vec<Value> {
     let mut seen = std::collections::HashSet::new();
@@ -1081,7 +1081,7 @@ fn cowork_settings(tool: &Tool, home: &Path) -> io::Result<Value> {
             "inferenceModels":models.iter().map(|name| json!({"name":name})).collect::<Vec<_>>(),
             "managedMcpServers":servers});
     }
-    Ok(json!({"installed":true,"config":public,"has9Router":cowork_enabled(&config),"configPath":path,
+    Ok(json!({"installed":true,"config":public,"hasStyxRouter":cowork_enabled(&config),"configPath":path,
         "cowork":{"appliedId":id,"baseUrl":base,"models":models,"provider":provider,
             "plugins":plugins,"localPlugins":local_plugins,"customPlugins":custom},
         "defaultPlugins":defaults,
@@ -1125,7 +1125,7 @@ fn status(tool: &Tool, home: &Path) -> Value {
         return result;
     }
     match tool.id {
-        "cowork" => result["has9Router"] = json!(cowork_status(home).ok()),
+        "cowork" => result["hasStyxRouter"] = json!(cowork_status(home).ok()),
         "hermes" => hermes_flags(home, "default", &mut result),
         "deepseek-tui" | "grok-build" | "jcode" => {
             let path = if tool.id == "jcode" {
@@ -1325,8 +1325,8 @@ fn codex_status(config: io::Result<Option<Vec<u8>>>) -> Value {
     });
     let readable = parsed.is_some();
     let doc = parsed.unwrap_or_default();
-    let active = doc.get("model_provider").and_then(Item::as_str) == Some("9router");
-    let provider = doc.get("model_providers").and_then(|v| v.get("9router"));
+    let active = doc.get("model_provider").and_then(Item::as_str) == Some("styx-router");
+    let provider = doc.get("model_providers").and_then(|v| v.get("styx-router"));
     let configured = readable.then_some(active || provider.is_some_and(Item::is_table));
     let has_base_url = provider
         .and_then(|p| p.get("base_url"))
@@ -1347,7 +1347,7 @@ fn codex_status(config: io::Result<Option<Vec<u8>>>) -> Value {
     // Rebuild only the dashboard's TOML fields; provider headers can contain credentials.
     let mut view = toml::Table::new();
     if active {
-        view.insert("model_provider".into(), Item::String("9router".into()));
+        view.insert("model_provider".into(), Item::String("styx-router".into()));
     }
     if let Some(id) = model {
         view.insert("model".into(), Item::String(id.into()));
@@ -1365,11 +1365,11 @@ fn codex_status(config: io::Result<Option<Vec<u8>>>) -> Value {
             settings.insert("base_url".into(), Item::String(url));
         }
         let mut providers = toml::Table::new();
-        providers.insert("9router".into(), Item::Table(settings));
+        providers.insert("styx-router".into(), Item::Table(settings));
         view.insert("model_providers".into(), Item::Table(providers));
     }
     let config = if view.is_empty() { None } else { toml::to_string(&view).ok() };
-    json!({"installed": true, "config": config, "has9Router": configured, "codex": {
+    json!({"installed": true, "config": config, "hasStyxRouter": configured, "codex": {
         "activeModel": model,
         "subagentModel": selected,
         "isActive": active,
@@ -1380,7 +1380,7 @@ fn codex_status(config: io::Result<Option<Vec<u8>>>) -> Value {
 
 fn omp_status(bytes: &[u8]) -> Option<(bool, Option<String>)> {
     let cfg = crate::cli::show::parse_omp(std::str::from_utf8(bytes).ok()?).ok()?;
-    let provider = &cfg["providers"]["9router"];
+    let provider = &cfg["providers"]["styx-router"];
     let endpoint = provider["baseUrl"].as_str().and_then(yaml_endpoint);
     Some((provider.is_object(), endpoint))
 }
@@ -1410,8 +1410,8 @@ fn text_status(tool: &Tool, home: &Path, found: bool) -> Value {
             Ok(None) => (Some(false), None),
             Err(_) => (None, None),
         };
-        let config = endpoint.map(|url| json!({"providers":{"9router":{"baseUrl":url}}}));
-        return json!({"installed":true,"config":config,"configPath":null,"has9Router":configured});
+        let config = endpoint.map(|url| json!({"providers":{"styx-router":{"baseUrl":url}}}));
+        return json!({"installed":true,"config":config,"configPath":null,"hasStyxRouter":configured});
     }
     let mut status = json!({"installed":true,"config":null});
     let text = match &config {
@@ -1425,7 +1425,7 @@ fn text_status(tool: &Tool, home: &Path, found: bool) -> Value {
 
 fn router_url(value: &Value) -> bool {
     value.as_str().is_some_and(|url| {
-        ["localhost", "127.0.0.1", "9router"]
+        ["localhost", "127.0.0.1", "styx-router"]
             .iter()
             .any(|part| url.contains(*part))
     })
@@ -1433,7 +1433,7 @@ fn router_url(value: &Value) -> bool {
 
 fn droid_model_id(model: &Value) -> Option<&str> {
     let id = model["id"].as_str()?;
-    let index = id.strip_prefix("custom:9Router-")?;
+    let index = id.strip_prefix("custom:StyxRouter-")?;
     (index.parse::<usize>().ok()?.to_string() == index).then_some(id)
 }
 
@@ -1442,12 +1442,12 @@ fn configured(id: &str, doc: &Value) -> bool {
         "claude" => doc["env"]["ANTHROPIC_BASE_URL"]
             .as_str()
             .is_some_and(|s| !s.is_empty()),
-        "openclaw" => doc["models"]["providers"]["9router"].is_object(),
+        "openclaw" => doc["models"]["providers"]["styx-router"].is_object(),
         "smelt" => {
-            doc["_managedBy"] == "9router"
+            doc["_managedBy"] == "styx-router"
                 || doc["baseUrl"].as_str().is_some_and(|s| s.contains("20128"))
         }
-        "opencode" => doc["provider"]["9router"].is_object(),
+        "opencode" => doc["provider"]["styx-router"].is_object(),
         "droid" => doc["customModels"]
             .as_array()
             .is_some_and(|models| models.iter().any(|m| droid_model_id(m).is_some())),
@@ -1459,7 +1459,7 @@ fn configured(id: &str, doc: &Value) -> bool {
             let entry = doc
                 .get("openai-compatible")
                 .filter(|v| v.is_object())
-                .unwrap_or(&doc["9router"]);
+                .unwrap_or(&doc["styx-router"]);
             let url = entry
                 .get("baseUrl")
                 .filter(|v| v.as_str().is_some_and(|s| !s.is_empty()));
@@ -1470,7 +1470,7 @@ fn configured(id: &str, doc: &Value) -> bool {
             doc["providers"].as_object().is_some_and(|providers| {
                 providers.iter().any(|(name, provider)| {
                     provider[field].as_str().is_some_and(|url| {
-                        !url.is_empty() && (name == "9router" || url.contains("20128"))
+                        !url.is_empty() && (name == "styx-router" || url.contains("20128"))
                     })
                 })
             })
@@ -1555,7 +1555,7 @@ fn cli_selection_id(id: &str) -> Option<&str> {
 }
 
 fn opencode_selection(value: &Value) -> Option<Option<&str>> {
-    match value.as_str().and_then(|m| m.strip_prefix("9router/")) {
+    match value.as_str().and_then(|m| m.strip_prefix("styx-router/")) {
         Some(id) => Some(Some(cli_selection_id(id)?)),
         None if value.is_null() || value.is_string() => Some(None),
         None => None,
@@ -1673,7 +1673,7 @@ fn openclaw_agent_dir<'a>(home: &Path, agent: &'a Value) -> Option<&'a Path> {
 fn openclaw_current_model(home: &Path, agent: &Value) -> Option<String> {
     let dir = openclaw_agent_dir(home, agent)?;
     let doc = read_home_config(home, &dir.join("models.json")).ok()??;
-    openclaw_id(&doc["providers"]["9router"]["models"][0]["id"]).map(str::to_owned)
+    openclaw_id(&doc["providers"]["styx-router"]["models"][0]["id"]).map(str::to_owned)
 }
 
 fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
@@ -1687,7 +1687,7 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
                 .lines()
                 .find_map(|line| {
                     let (name, value) = line.split_once(':')?;
-                    if name.trim().eq_ignore_ascii_case("x-9router-compact-model") {
+                    if name.trim().eq_ignore_ascii_case("x-styx-router-compact-model") {
                         identifier(value)
                     } else {
                         None
@@ -1711,7 +1711,7 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
             }
         }
         "opencode" => {
-            let provider = &doc["provider"]["9router"];
+            let provider = &doc["provider"]["styx-router"];
             let models = &provider["models"];
             if !models.is_null() && !models.is_object() {
                 return;
@@ -1739,9 +1739,9 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
                     .iter()
                     .map(|id| (id.to_string(), json!({})))
                     .collect();
-                data["provider"]["9router"] = json!({"models": map, "options": {"baseURL": url}});
+                data["provider"]["styx-router"] = json!({"models": map, "options": {"baseURL": url}});
             }
-            data["model"] = json!(active.map(|id| format!("9router/{id}")));
+            data["model"] = json!(active.map(|id| format!("styx-router/{id}")));
         }
         "cline" => {
             for key in ["actModeApiProvider", "planModeApiProvider", "openAiModelId"] {
@@ -1779,7 +1779,7 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
             data["customModels"] = json!(models);
         }
         "pi" => {
-            let provider = &doc["providers"]["9router"];
+            let provider = &doc["providers"]["styx-router"];
             data["providers"] = json!({});
             if provider.is_object() {
                 let models: Vec<_> = provider["models"]
@@ -1788,7 +1788,7 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
                     .flatten()
                     .filter_map(pi_public_model)
                     .collect();
-                data["providers"]["9router"] = json!({"models": models, "baseUrl":public_url(&provider["baseUrl"])});
+                data["providers"]["styx-router"] = json!({"models": models, "baseUrl":public_url(&provider["baseUrl"])});
             }
         }
         "crush" | "openclaw" => {
@@ -1805,7 +1805,7 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
                     let Some(id) = identifier(name) else {
                         continue;
                     };
-                    if id != "9router"
+                    if id != "styx-router"
                         && (claw
                             || !provider[field]
                                 .as_str()
@@ -1813,7 +1813,7 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
                     {
                         continue;
                     }
-                    if !claw && id == "9router" && name != id {
+                    if !claw && id == "styx-router" && name != id {
                         return;
                     }
                     let models = &provider["models"];
@@ -1862,8 +1862,8 @@ fn json_details(tool: &Tool, home: &Path, doc: &Value, status: &mut Value) {
         "smelt" => {
             data =
                 json!({"baseUrl": public_url(&doc["baseUrl"]), "model": model_id(&doc["model"])});
-            if doc["_managedBy"] == "9router" {
-                data["_managedBy"] = json!("9router");
+            if doc["_managedBy"] == "styx-router" {
+                data["_managedBy"] = json!("styx-router");
             }
         }
         _ => return,
@@ -1883,7 +1883,7 @@ fn json_status(tool: &Tool, home: &Path, found: bool) -> Value {
         return status;
     }
     // Project only allowlisted fields; never return raw configuration or paths.
-    status["has9Router"] = match config {
+    status["hasStyxRouter"] = match config {
         Ok(Some(doc)) if doc.is_object() => {
             json_details(tool, home, &doc, &mut status);
             // An incomplete selection must not look like a fresh, writable configuration.
@@ -2006,7 +2006,7 @@ fn grok_settings(doc: &Value) -> Value {
         let section = &doc["model"][key];
         let mut view = toml_model(section);
         if view.is_object() {
-            let name = key.replacen("9router", "9Router", 1).replacen('-', " ", 1);
+            let name = key.replacen("styx-router", "StyxRouter", 1).replacen('-', " ", 1);
             view["name"] = json!(section["name"].as_str().filter(|v| *v == name.as_str()));
             view["api_backend"] = json!(model_id(&section["api_backend"]));
             view["context_window"] = json!(section["context_window"].as_u64().filter(|v| *v > 0));
@@ -2014,12 +2014,12 @@ fn grok_settings(doc: &Value) -> Value {
         view
     };
     let mut settings = json!({
-        "model":slot("9router"), "default":model_id(&doc["models"]["default"]),
+        "model":slot("styx-router"), "default":model_id(&doc["models"]["default"]),
         "subagentMappings":{}, "subagentModels":{}
     });
     for kind in GROK_SUBAGENTS {
         let mapping = model_id(&doc["subagents"]["models"][kind]);
-        let key = format!("9router-{kind}");
+        let key = format!("styx-router-{kind}");
         settings["subagentMappings"][kind] = json!(mapping);
         settings["subagentModels"][kind] = if mapping == Some(key.as_str()) {
             slot(&key)
@@ -2032,7 +2032,7 @@ fn grok_settings(doc: &Value) -> Value {
 
 fn toml_details(id: &str, text: Option<&str>, field: &str, result: &mut Value) {
     result["configPath"] = Value::Null;
-    result["has9Router"] = Value::Null;
+    result["hasStyxRouter"] = Value::Null;
     let Some(text) = text else { return };
     let Ok(doc) = toml::from_str::<Value>(text) else { return };
     let configured = match id {
@@ -2055,10 +2055,10 @@ fn toml_details(id: &str, text: Option<&str>, field: &str, result: &mut Value) {
         }
         "jcode" => {
             let providers = &doc["providers"];
-            let profile = &providers["9router"];
+            let profile = &providers["styx-router"];
             result[field] = json!({"providers":{}});
             if profile.is_object() {
-                result[field]["providers"]["9router"] = json!({
+                result[field]["providers"]["styx-router"] = json!({
                     "default_model":model_id(&profile["default_model"]),
                     "base_url":public_url(&profile["base_url"]),
                     "type":model_id(&profile["type"]),
@@ -2073,11 +2073,11 @@ fn toml_details(id: &str, text: Option<&str>, field: &str, result: &mut Value) {
             if doc["openai"].is_object() {
                 result[field] = json!({"openai":toml_model(&doc["openai"])});
             }
-            text.contains("managed by 9Router") || text.contains("localhost:20128")
+            text.contains("managed by StyxRouter") || text.contains("localhost:20128")
         }
         _ => return,
     };
-    result["has9Router"] = json!(configured);
+    result["hasStyxRouter"] = json!(configured);
 }
 
 // Only inspect the simple mappings emitted by the CLI writers.
@@ -2212,13 +2212,13 @@ fn hermes_flags(home: &Path, name: &str, result: &mut Value) {
     let path = format!("{}/config.yaml", hermes_root(name));
     result["profile"] = json!({"name": name, "isDefault": name == "default", "dir": null});
     result["configPath"] = Value::Null;
-    result["has9Router"] = Value::Null;
-    result["has9RouterStt"] = Value::Null;
+    result["hasStyxRouter"] = Value::Null;
+    result["hasStyxRouterStt"] = Value::Null;
     if let Ok(text) = read_text(home, &path) {
         let (settings, configured, audio) = hermes_yaml(&text);
         result["settings"] = settings;
-        result["has9Router"] = json!(configured);
-        result["has9RouterStt"] = json!(audio);
+        result["hasStyxRouter"] = json!(configured);
+        result["hasStyxRouterStt"] = json!(audio);
     }
 }
 
@@ -2366,17 +2366,17 @@ async fn copilot_settings(
         let path = copilot_path(home);
         let config = read_home_config(home, &path);
         let entry = match &config {
-            Ok(Some(Value::Array(entries))) => entries.iter().find(|e| e["name"] == "9Router"),
+            Ok(Some(Value::Array(entries))) => entries.iter().find(|e| e["name"] == "StyxRouter"),
             _ => None,
         };
         let known = matches!(config, Ok(Some(Value::Array(_))) | Ok(None));
         let first = entry.map(|e| &e["models"][0]).unwrap_or(&Value::Null);
-        let safe = entry.map(|e| json!([{"name": "9Router", "models": model_list(&e["models"])}]));
+        let safe = entry.map(|e| json!([{"name": "StyxRouter", "models": model_list(&e["models"])}]));
         Ok(json!({
             "installed": true,
             "configPath": null,
             "config": safe,
-            "has9Router": known.then_some(entry.is_some()),
+            "hasStyxRouter": known.then_some(entry.is_some()),
             "currentModel": model_id(&first["id"]),
             "currentUrl": public_url(&first["url"]),
         }))
@@ -2465,7 +2465,7 @@ async fn hermes_profiles() -> Reply {
                 profile["dir"] = Value::Null;
                 profile["model"] = flags["settings"]["model"]["default"].clone();
                 profile["baseUrl"] = flags["settings"]["model"]["base_url"].clone();
-                profile["has9Router"] = flags["has9Router"].take();
+                profile["hasStyxRouter"] = flags["hasStyxRouter"].take();
             }
         }
         Ok(json!({"profiles": profiles}))

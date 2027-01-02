@@ -182,7 +182,7 @@ pub(super) fn callback_base(
         let port = match bound {
             Some(axum::Extension(crate::api::BoundPort(port))) => port,
             None => crate::cli::Cli::try_parse()
-                .or_else(|_| crate::cli::Cli::try_parse_from(["9router"]))
+                .or_else(|_| crate::cli::Cli::try_parse_from(["styx-router"]))
                 .ok()?.port,
         };
         Some(format!("http://localhost:{port}"))

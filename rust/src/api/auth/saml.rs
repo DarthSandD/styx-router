@@ -13,7 +13,7 @@ use sha2::{Digest, Sha256};
 use sqlx::SqlitePool;
 use url::Url;
 
-const ISSUER: &str = "urn:9router:sp";
+const ISSUER: &str = "urn:styx-router:sp";
 const METADATA: &str = "/api/auth/saml/metadata";
 
 pub(super) fn router() -> Router<AuthState> {

@@ -45,11 +45,11 @@ export default function OpenClawToolCard({
     : agent.currentModel || "";
   const editAgent = (id, value) => setAgentDrafts(prev => ({ ...prev, [id]: value }));
 
-  const currentBaseUrl = openclawStatus?.settings?.models?.providers?.["9router"]?.baseUrl || "";
+  const currentBaseUrl = openclawStatus?.settings?.models?.providers?.["styx-router"]?.baseUrl || "";
 
   const getConfigStatus = () => {
     if (!openclawStatus?.installed) return null;
-    const currentProvider = openclawStatus.settings?.models?.providers?.["9router"];
+    const currentProvider = openclawStatus.settings?.models?.providers?.["styx-router"];
     if (!currentProvider) return "not_configured";
     return matchKnownEndpoint(currentProvider.baseUrl, { tunnelPublicUrl, tailscaleUrl }) ? "configured" : "other";
   };
@@ -87,9 +87,9 @@ export default function OpenClawToolCard({
     setAgentModalFor(null);
     setModalOpen(false);
     const settings = openclawStatus?.installed && openclawStatus.settings;
-    const provider = settings?.models?.providers?.["9router"];
+    const provider = settings?.models?.providers?.["styx-router"];
     const primary = settings?.agents?.defaults?.model?.primary;
-    setSelectedModel(provider && primary ? primary.replace(/^9router\//, "") : "");
+    setSelectedModel(provider && primary ? primary.replace(/^styx-router\//, "") : "");
   }, [openclawStatus]);
 
   const checkOpenclawStatus = async (confirmedUrl = "") => {
@@ -99,11 +99,11 @@ export default function OpenClawToolCard({
     try {
       const res = await fetch("/api/cli-tools/openclaw-settings", { cache: "no-store", redirect: "error" });
       const data = await res.json();
-      const provider = data?.settings?.models?.providers?.["9router"];
+      const provider = data?.settings?.models?.providers?.["styx-router"];
       const primary = data?.settings?.agents?.defaults?.model?.primary;
       if (!res.ok || typeof data?.installed !== "boolean" || data.error
-        || (data.installed && typeof data.has9Router !== "boolean")
-        || (data.has9Router && (!provider || typeof provider !== "object" || Array.isArray(provider)))
+        || (data.installed && typeof data.hasStyxRouter !== "boolean")
+        || (data.hasStyxRouter && (!provider || typeof provider !== "object" || Array.isArray(provider)))
         || (provider?.baseUrl != null && typeof provider.baseUrl !== "string")
         || (primary != null && typeof primary !== "string")
         || (data.agents != null && (!Array.isArray(data.agents) || data.agents.some(agent =>
@@ -112,7 +112,7 @@ export default function OpenClawToolCard({
       }
       if (request !== statusRequest.current) return;
       setOpenclawStatus(data);
-      if (!data.installed || !data.has9Router || provider.baseUrl !== confirmedUrl) {
+      if (!data.installed || !data.hasStyxRouter || provider.baseUrl !== confirmedUrl) {
         setSelectedApiKey("");
       }
     } catch {
@@ -217,13 +217,13 @@ export default function OpenClawToolCard({
       agents: {
         defaults: {
           model: {
-            primary: `9router/${selectedModel || "provider/model-id"}`,
+            primary: `styx-router/${selectedModel || "provider/model-id"}`,
           },
         },
       },
       models: {
         providers: {
-          "9router": {
+          "styx-router": {
             baseUrl: getEffectiveBaseUrl(),
             apiKey: previewKey(keyToUse) || "<API_KEY_FROM_DASHBOARD>",
             api: "openai-completions",
@@ -296,7 +296,7 @@ export default function OpenClawToolCard({
                   <span className="material-symbols-outlined text-yellow-500">warning</span>
                   <div className="flex-1">
                     <p className="font-medium text-yellow-600 dark:text-yellow-400">Open Claw CLI not detected locally</p>
-                    <p className="text-sm text-text-muted">Manual configuration is still available if 9router is deployed on a remote server.</p>
+                    <p className="text-sm text-text-muted">Manual configuration is still available if styx-router is deployed on a remote server.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 pl-9">
@@ -329,12 +329,12 @@ export default function OpenClawToolCard({
                 </div>
 
                 {/* Current configured */}
-                {openclawStatus?.settings?.models?.providers?.["9router"]?.baseUrl && (
+                {openclawStatus?.settings?.models?.providers?.["styx-router"]?.baseUrl && (
                   <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[8rem_auto_1fr] sm:items-center sm:gap-2">
                     <span className="text-xs font-medium text-text-muted sm:text-right">Current</span>
                     <span className="material-symbols-outlined hidden text-text-muted sm:inline" style={{ fontSize: "14px" }}>arrow_forward</span>
                     <span className="flex h-9 min-w-0 items-center truncate rounded-full px-3 text-xs text-text-muted lg-inset">
-                      {openclawStatus.settings.models.providers["9router"].baseUrl}
+                      {openclawStatus.settings.models.providers["styx-router"].baseUrl}
                     </span>
                   </div>
                 )}
@@ -383,7 +383,7 @@ export default function OpenClawToolCard({
                 <Button variant="primary" size="md" onClick={() => writeSettings(false)} disabled={restoring || !selectedModel || !keyToUse} loading={applying}>
                   <span className="material-symbols-outlined text-[14px] mr-1">save</span>Apply
                 </Button>
-                <Button variant="secondary" size="md" onClick={() => writeSettings(true)} disabled={applying || !openclawStatus?.has9Router} loading={restoring}>
+                <Button variant="secondary" size="md" onClick={() => writeSettings(true)} disabled={applying || !openclawStatus?.hasStyxRouter} loading={restoring}>
                   <span className="material-symbols-outlined text-[14px] mr-1">restore</span>Reset
                 </Button>
                 <Button variant="ghost" size="md" onClick={() => setShowManualConfigModal(true)}>
