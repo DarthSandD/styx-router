@@ -69,7 +69,7 @@ async fn export_database(
         )
     };
     // Database export still requires a password for verified CLI requests.
-    let mut values = headers.get_all("x-9r-password").iter();
+    let mut values = headers.get_all("x-styx-password").iter();
     let Some(password) = values.next().and_then(|v| v.to_str().ok()) else {
         return denied();
     };
@@ -1563,7 +1563,7 @@ mod tests {
                 }
             }
         }
-        let export = read(Request::get("/api/settings/database").header("x-9r-password", PASSWORD))
+        let export = read(Request::get("/api/settings/database").header("x-styx-password", PASSWORD))
             .await
             .unwrap();
         assert_eq!(export.status(), StatusCode::OK);
